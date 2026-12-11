@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#a31320">
-<meta name="description" content="Ma discothèque — gestion de collection de vinyles">
+<meta name="description" content="Vinylothèque — gestion de collection de vinyles">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Ma Discothèque — Rock Vinyl</title>
+<title>Vinylothèque</title>
 <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#090a0d;--panel:#14161b;--panel2:#1b1e25;--line:#30333c;--red:#c51e2b;--red2:#f04450;--txt:#f4f2ef;--muted:#a4a7b0;--gold:#d8b56d}
@@ -30,7 +30,7 @@ dialog{background:#171a20;color:var(--txt);border:1px solid #444;border-radius:1
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="mark"></div><div><h1>Ma <span>Discothèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div></div></header>
+<header><div class="brand"><div class="mark"></div><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div></div></header>
 <main>
 <section class="stats">
  <div class="stat"><b id="count">0</b><small>Disques</small></div>
@@ -69,7 +69,7 @@ dialog{background:#171a20;color:var(--txt);border:1px solid #444;border-radius:1
 </div>
 <div id="collection" class="collection"></div>
 </main>
-<footer>MA DISCOTHÈQUE • Tes disques, ton inventaire. Les données restent sur ton appareil.</footer>
+<footer>VINYLOTHÈQUE • Tes disques, ton inventaire. Les données restent sur ton appareil.</footer>
 <dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="close" id="detailClose">×</button></div><div id="detailBody"></div></dialog>
 <script>
 const KEY='ma-discotheque-rock-v1', WISH_KEY='ma-discotheque-rock-wishlist-v1';
@@ -88,7 +88,7 @@ function render(){
  const q=$('filter').value.toLowerCase().trim(),sort=$('sort').value;
  let list=records.filter(r=>[r.album,r.artist,r.year,r.labelName,r.catalog,r.loanedTo,r.pressing].join(' ').toLowerCase().includes(q));
  list.sort((a,b)=>sort==='album'?a.album.localeCompare(b.album,'fr'):sort==='year'?(Number(a.year||9999)-Number(b.year||9999)):sort==='recent'?b.created-a.created:a.artist.localeCompare(b.artist,'fr')||a.album.localeCompare(b.album,'fr'));
- $('collection').innerHTML=list.length?list.map(r=>`<article class="album"><div>${r.cover?`<img loading="lazy" src="${esc(r.cover)}" alt="Pochette de ${esc(r.album)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}<div class="placeholder" style="${r.cover?'display:none':''}">♫</div></div><div class="albumbody"><h3 title="${esc(r.album)}">${esc(r.album)}</h3><div class="artist">${esc(r.artist)}</div><div class="meta">${esc(r.year||'Année inconnue')}${r.catalog?' • '+esc(r.catalog):''}</div><div class="chips">${r.format?`<span class="chip">${esc(r.format)}</span>`:''}${r.loanedTo?`<span class="chip">Prêté à ${esc(r.loanedTo)}</span>`:''}</div><div class="actions"><button class="btn small" onclick="showDetail('${r.id}')">Détails</button><button class="btn small" style="color:#ff9da4" onclick="removeRecord('${r.id}')">Supprimer</button><button class="btn small" onclick="editRecord('${r.id}')">Modifier</button></div></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1"><b>${q?'Aucun résultat':'Ta collection commence ici'}</b>${q?'Essaie un autre mot-clé.':'Ajoute ton premier vinyle pour voir apparaître sa pochette.'}</div>`;
+ $('collection').innerHTML=list.length?list.map(r=>`<article class="album"><div>${r.cover?`<img loading="lazy" src="${esc(r.cover)}" alt="Pochette de ${esc(r.album)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}<div class="placeholder" style="${r.cover?'display:none':''}">♫</div></div><div class="albumbody"><h3 title="${esc(r.album)}">${esc(r.album)}</h3><div class="artist">${esc(r.artist)}</div><div class="meta">${esc(r.year||'Année inconnue')}${r.catalog?' • '+esc(r.catalog):''}</div><div class="chips">${r.format?`<span class="chip">${esc(r.format)}</span>`:''}${r.loanedTo?`<span class="chip">Prêté à ${esc(r.loanedTo)}</span>`:''}</div><div class="actions"><button class="btn small" onclick="showDetail('${r.id}')">Détail</button></div></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1"><b>${q?'Aucun résultat':'Ta collection commence ici'}</b>${q?'Essaie un autre mot-clé.':'Ajoute ton premier vinyle pour voir apparaître sa pochette.'}</div>`;
 }
 function showForm(r=null){
  editing=r?.id||null;selectedResultIndexes.clear();lastSearchItems=[];$('multiActions').style.display='none';$('formPanel').style.display='block';$('formTitle').textContent=r?'Modifier le disque':'Ajouter un disque';$('results').innerHTML='';selectedCover=r?.cover||'';
@@ -208,7 +208,7 @@ function exportExcel(){
  const wb=XLSX.utils.book_new();
  const headers=['Album','Artiste','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'];
  const rows=records.map(r=>[r.album,r.artist,r.year,r.labelName,r.format||'33 tours',r.pressing,r.catalog,r.loanedTo]);
- const summary=[['Ma Discothèque Rock'],['Nombre de disques',records.length],['Nombre d’artistes',new Set(records.map(r=>(r.artist||'').toLowerCase())).size],['33 tours',records.filter(r=>(r.format||'33 tours')==='33 tours').length],['45 tours',records.filter(r=>r.format==='45 tours').length],['Disques prêtés',records.filter(r=>(r.loanedTo||'').trim()).length],[],headers,...rows];
+ const summary=[['Vinylothèque'],['Nombre de disques',records.length],['Nombre d’artistes',new Set(records.map(r=>(r.artist||'').toLowerCase())).size],['33 tours',records.filter(r=>(r.format||'33 tours')==='33 tours').length],['45 tours',records.filter(r=>r.format==='45 tours').length],['Disques prêtés',records.filter(r=>(r.loanedTo||'').trim()).length],[],headers,...rows];
  const summarySheet=XLSX.utils.aoa_to_sheet(summary);summarySheet['!autofilter']={ref:'A8:H'+(8+records.length)};summarySheet['!cols']=[{wch:30},{wch:24},{wch:10},{wch:20},{wch:14},{wch:24},{wch:24},{wch:22}];XLSX.utils.book_append_sheet(wb,summarySheet,'Récapitulatif');
  const groups={};for(const r of records){const name=(r.artist||'Sans artiste').trim();(groups[name]??=[]).push([r.album,r.year,r.labelName,r.format||'33 tours',r.pressing,r.catalog,r.loanedTo]);}
  for(const [artist,data] of Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0],'fr'))){let sheet=artist.replace(/[\\/?*\[\]:]/g,' ').slice(0,31)||'Artiste';let base=sheet,n=2;while(wb.SheetNames.includes(sheet))sheet=(base.slice(0,27)+' '+n++).slice(0,31);const artistSheet=XLSX.utils.aoa_to_sheet([['Album','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'],...data]);artistSheet['!autofilter']={ref:'A1:G'+(data.length+1)};artistSheet['!cols']=[{wch:34},{wch:10},{wch:22},{wch:14},{wch:24},{wch:24},{wch:22}];XLSX.utils.book_append_sheet(wb,artistSheet,sheet)}

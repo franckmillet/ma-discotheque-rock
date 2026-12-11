@@ -1,11 +1,11 @@
 {
-  "name": "Ma Discothèque — Rock Vinyl",
-  "short_name": "Discothèque",
+  "name": "Vinylothèque",
+  "short_name": "Vinylothèque",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090a0d",
   "theme_color": "#a31320",
-  "description": "Gestion de collection de vinyles",
+  "description": "Vinylothèque — gestion de collection de vinyles",
   "icons": [
     {
       "src": "./icon.svg",
