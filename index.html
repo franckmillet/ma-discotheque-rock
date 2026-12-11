@@ -7,6 +7,7 @@
 <meta name="description" content="Ma discothèque — gestion de collection de vinyles">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Ma Discothèque — Rock Vinyl</title>
+<script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#090a0d;--panel:#14161b;--panel2:#1b1e25;--line:#30333c;--red:#c51e2b;--red2:#f04450;--txt:#f4f2ef;--muted:#a4a7b0;--gold:#d8b56d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b1016 0,#111116 36%,var(--bg) 72%);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -34,33 +35,34 @@ dialog{background:#171a20;color:var(--txt);border:1px solid #444;border-radius:1
 <section class="stats">
  <div class="stat"><b id="count">0</b><small>Disques</small></div>
  <div class="stat"><b id="artists">0</b><small>Artistes</small></div>
- <div class="stat"><b id="value">—</b><small>Valeur saisie</small></div>
+ <div class="stat"><b id="loaned">0</b><small>Disques prêtés</small></div>
 </section>
 <div class="toolbar">
  <button class="btn primary" id="addBtn">＋ Ajouter un vinyle</button>
- <button class="btn" id="exportBtn">Exporter</button>
+ <button class="btn" id="exportBtn">Exporter Excel</button>
+ <button class="btn" id="backupBtn">Sauvegarde JSON</button>
  <button class="btn" id="importBtn">Importer</button>
+ <button class="btn" id="wishlistBtn">♥ Albums recherchés</button>
  <input type="file" id="importFile" accept="application/json" hidden>
 </div>
 <section class="panel" id="formPanel">
  <h2 id="formTitle">Ajouter un disque</h2>
  <div class="formgrid">
-  <div class="field wide"><label>Rechercher une pochette automatiquement</label><div class="coverSearch"><input id="lookup" placeholder="Album + artiste (ex. The Wall Pink Floyd)"><button class="btn" id="lookupBtn">Chercher</button></div><p class="hint">Recherche dans le catalogue iTunes. Choisis une pochette pour préremplir les informations.</p><div class="results" id="results"></div></div>
+  <div class="field wide"><label>Rechercher une pochette automatiquement</label><div class="coverSearch"><input id="lookup" placeholder="Album + artiste (ex. The Wall Pink Floyd)"><button class="btn" id="lookupBtn">Chercher</button></div><p class="hint">Recherche dans iTunes et MusicBrainz. Le label et la référence peuvent être récupérés selon l’édition.</p><div class="results" id="results"></div></div>
   <div class="field"><label for="album">Album *</label><input id="album" required placeholder="Titre de l'album"></div>
   <div class="field"><label for="artist">Artiste *</label><input id="artist" required placeholder="Artiste / groupe"></div>
   <div class="field"><label for="year">Année</label><input id="year" type="number" min="1900" max="2100" placeholder="1979"></div>
-  <div class="field"><label for="format">Format / pressage</label><input id="format" placeholder="LP, réédition, 180 g…"></div>
+  <div class="field"><label for="format">Format</label><select id="format"><option value="33 tours" selected>33 tours</option><option value="45 tours">45 tours</option></select></div>
+  <div class="field"><label for="pressing">Pressage / édition</label><input id="pressing" placeholder="Réédition, 180 g, couleur…"></div>
   <div class="field"><label for="labelName">Label</label><input id="labelName" placeholder="Harvest, EMI…"></div>
   <div class="field"><label for="catalog">Référence catalogue</label><input id="catalog" placeholder="2C 068-96918"></div>
-  <div class="field"><label for="condition">État du disque</label><select id="condition"><option>Non renseigné</option><option>Mint (M)</option><option>Near Mint (NM)</option><option>Very Good Plus (VG+)</option><option>Very Good (VG)</option><option>Good Plus (G+)</option><option>Good (G)</option><option>À remplacer</option></select></div>
-  <div class="field"><label for="sleeve">État de la pochette</label><select id="sleeve"><option>Non renseigné</option><option>Mint (M)</option><option>Near Mint (NM)</option><option>Very Good Plus (VG+)</option><option>Very Good (VG)</option><option>Good Plus (G+)</option><option>Good (G)</option></select></div>
-  <div class="field"><label for="price">Prix payé (€)</label><input id="price" type="number" min="0" step=".01" placeholder="15"></div>
   <div class="field wide"><label for="cover">Pochette de l'album</label><input id="cover" placeholder="URL de la pochette (facultatif)"><div class="toolbar" style="margin:8px 0 0"><button class="btn small" type="button" id="photoBtn">＋ Choisir une photo dans le téléphone</button><input type="file" id="photoFile" accept="image/*" hidden></div><p class="hint" id="photoHint">Tu peux aussi ajouter une photo depuis ta galerie. Elle sera enregistrée dans l'application.</p><img id="photoPreview" alt="Aperçu de la pochette choisie" style="display:none;width:110px;height:110px;object-fit:cover;border-radius:8px;margin-top:8px"></div>
-  <div class="field wide"><label for="notes">Notes</label><textarea id="notes" rows="2" placeholder="Édition, provenance, particularités…"></textarea></div>
+  <div class="field wide"><label for="loanedTo">Prêté à</label><input id="loanedTo" placeholder="Nom de la personne (laisser vide si le disque est chez toi)"></div>
  </div>
- <div class="toolbar"><button class="btn primary" id="saveBtn">Enregistrer le disque</button><button class="btn" id="cancelBtn">Annuler</button></div>
+ <div class="toolbar"><button class="btn primary" id="saveBtn">Enregistrer le disque</button><button class="btn" id="toWishlistBtn">♥ Ajouter aux albums recherchés</button><button class="btn" id="cancelBtn">Fermer</button></div>
  <p class="hint">Les informations et les pochettes sont conservées sur cet appareil. Les photos sont compressées pour limiter la place utilisée. Fais régulièrement un export de sauvegarde.</p>
 </section>
+<section class="panel" id="wishlistPanel" style="display:none"><h2>Albums recherchés</h2><p class="hint">Ta liste des albums à trouver. Quand tu en achètes un, ajoute-le à ta collection.</p><div id="wishlistList"></div></section>
 <div class="filters">
  <input id="filter" placeholder="⌕ Rechercher dans ma collection…">
  <select id="sort"><option value="artist">Artiste A → Z</option><option value="album">Album A → Z</option><option value="year">Année</option><option value="recent">Ajout récent</option></select>
@@ -70,44 +72,71 @@ dialog{background:#171a20;color:var(--txt);border:1px solid #444;border-radius:1
 <footer>MA DISCOTHÈQUE • Tes disques, ton inventaire. Les données restent sur ton appareil.</footer>
 <dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="close" id="detailClose">×</button></div><div id="detailBody"></div></dialog>
 <script>
-const KEY='ma-discotheque-rock-v1';
-let records=load(), editing=null, selectedCover='';
+const KEY='ma-discotheque-rock-v1', WISH_KEY='ma-discotheque-rock-wishlist-v1';
+let records=load(), wishlist=loadWishlist(), editing=null, selectedCover='', lastMBResults=[];
 const $=id=>document.getElementById(id);
-function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function load(){try{const data=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(data))return [];let changed=false;const migrated=data.map(r=>{const x={...r};if(!x.format||!['33 tours','45 tours'].includes(x.format)){const old=x.format||'';x.pressing=x.pressing||old;x.format=/45/.test(old)?'45 tours':'33 tours';changed=true;}if(x.loanedTo===undefined){x.loanedTo='';changed=true;}for(const k of ['price','condition','sleeve','notes'])if(k in x){delete x[k];changed=true;}return x;});if(changed)localStorage.setItem(KEY,JSON.stringify(migrated));return migrated}catch(e){return []}}
+function loadWishlist(){try{return JSON.parse(localStorage.getItem(WISH_KEY)||'[]')}catch(e){return []}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+function persistWishlist(){localStorage.setItem(WISH_KEY,JSON.stringify(wishlist));renderWishlist();}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(n){return Number(n||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})}
 function render(){
  $('count').textContent=records.length;
- $('artists').textContent=new Set(records.map(r=>r.artist.toLowerCase())).size;
- const total=records.reduce((s,r)=>s+Number(r.price||0),0);$('value').textContent=total?money(total):'—';
+ $('artists').textContent=new Set(records.map(r=>(r.artist||'').toLowerCase())).size;
+ $('loaned').textContent=records.filter(r=>(r.loanedTo||'').trim()).length;
  const q=$('filter').value.toLowerCase().trim(),sort=$('sort').value;
- let list=records.filter(r=>[r.album,r.artist,r.year,r.labelName,r.catalog].join(' ').toLowerCase().includes(q));
+ let list=records.filter(r=>[r.album,r.artist,r.year,r.labelName,r.catalog,r.loanedTo,r.pressing].join(' ').toLowerCase().includes(q));
  list.sort((a,b)=>sort==='album'?a.album.localeCompare(b.album,'fr'):sort==='year'?(Number(a.year||9999)-Number(b.year||9999)):sort==='recent'?b.created-a.created:a.artist.localeCompare(b.artist,'fr')||a.album.localeCompare(b.album,'fr'));
- $('collection').innerHTML=list.length?list.map(r=>`<article class="album"><div>${r.cover?`<img loading="lazy" src="${esc(r.cover)}" alt="Pochette de ${esc(r.album)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}<div class="placeholder" style="${r.cover?'display:none':''}">♫</div></div><div class="albumbody"><h3 title="${esc(r.album)}">${esc(r.album)}</h3><div class="artist">${esc(r.artist)}</div><div class="meta">${esc(r.year||'Année inconnue')}${r.catalog?' • '+esc(r.catalog):''}</div><div class="chips">${r.condition&&r.condition!=='Non renseigné'?`<span class="chip">${esc(r.condition)}</span>`:''}${r.format?`<span class="chip">${esc(r.format)}</span>`:''}</div><div class="actions"><button class="btn small" onclick="showDetail('${r.id}')">Détails</button><button class="btn small" onclick="editRecord('${r.id}')">Modifier</button></div></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1"><b>${q?'Aucun résultat':'Ta collection commence ici'}</b>${q?'Essaie un autre mot-clé.':'Ajoute ton premier vinyle pour voir apparaître sa pochette.'}</div>`;
+ $('collection').innerHTML=list.length?list.map(r=>`<article class="album"><div>${r.cover?`<img loading="lazy" src="${esc(r.cover)}" alt="Pochette de ${esc(r.album)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}<div class="placeholder" style="${r.cover?'display:none':''}">♫</div></div><div class="albumbody"><h3 title="${esc(r.album)}">${esc(r.album)}</h3><div class="artist">${esc(r.artist)}</div><div class="meta">${esc(r.year||'Année inconnue')}${r.catalog?' • '+esc(r.catalog):''}</div><div class="chips">${r.format?`<span class="chip">${esc(r.format)}</span>`:''}${r.loanedTo?`<span class="chip">Prêté à ${esc(r.loanedTo)}</span>`:''}</div><div class="actions"><button class="btn small" onclick="showDetail('${r.id}')">Détails</button><button class="btn small" onclick="editRecord('${r.id}')">Modifier</button><button class="btn small" style="color:#ff9da4" onclick="removeRecord('${r.id}')">Supprimer</button></div></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1"><b>${q?'Aucun résultat':'Ta collection commence ici'}</b>${q?'Essaie un autre mot-clé.':'Ajoute ton premier vinyle pour voir apparaître sa pochette.'}</div>`;
 }
-function showForm(r=null){editing=r?.id||null;$('formPanel').style.display='block';$('formTitle').textContent=r?'Modifier le disque':'Ajouter un disque';$('results').innerHTML='';selectedCover=r?.cover||'';['album','artist','year','format','labelName','catalog','condition','sleeve','price','cover','notes'].forEach(k=>$(k).value=r?.[k]??(k==='condition'||k==='sleeve'?'Non renseigné':''));$('cover').value=selectedCover;$('lookup').value='';$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+function showForm(r=null){
+ editing=r?.id||null;$('formPanel').style.display='block';$('formTitle').textContent=r?'Modifier le disque':'Ajouter un disque';$('results').innerHTML='';selectedCover=r?.cover||'';
+ ['album','artist','year','format','pressing','labelName','catalog','loanedTo'].forEach(k=>$(k).value=r?.[k]??(k==='format'?'33 tours':''));
+ // Compatibilité avec les anciennes fiches V2 : on conserve leur pressage dans le nouveau champ dédié.
+ if(r && r.format && !['33 tours','45 tours'].includes(r.format)){$('pressing').value=r.format;$('format').value=/45/.test(r.format)?'45 tours':'33 tours';}
+ $('cover').value=selectedCover;$('lookup').value='';updatePhotoPreview(selectedCover);$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ if(!r)setTimeout(()=>$('lookup').focus(),250);
+}
 function hideForm(){$('formPanel').style.display='none';editing=null}
 function editRecord(id){let r=records.find(x=>x.id===id);if(r)showForm(r)}
+function clearNewForm(){editing=null;['album','artist','year','pressing','labelName','catalog','loanedTo','cover'].forEach(k=>$(k).value='');$('format').value='33 tours';selectedCover='';$('lookup').value='';$('results').innerHTML='';updatePhotoPreview('');$('formTitle').textContent='Ajouter un disque';setTimeout(()=>$('lookup').focus(),80)}
 function save(){
  const album=$('album').value.trim(),artist=$('artist').value.trim();if(!album||!artist){alert('Renseigne au minimum le titre de l’album et l’artiste.');return}
  let old=records.find(x=>x.id===editing);
- const r={id:editing||String(Date.now())+Math.random().toString(16).slice(2),album,artist,year:$('year').value,format:$('format').value.trim(),labelName:$('labelName').value.trim(),catalog:$('catalog').value.trim(),condition:$('condition').value,sleeve:$('sleeve').value,price:$('price').value,cover:$('cover').value.trim(),notes:$('notes').value.trim(),created:old?.created||Date.now()};
- if(old)records=records.map(x=>x.id===editing?r:x);else records.push(r);
- persist();hideForm();
+ const r={...old,id:editing||String(Date.now())+Math.random().toString(16).slice(2),album,artist,year:$('year').value,format:$('format').value,pressing:$('pressing').value.trim(),labelName:$('labelName').value.trim(),catalog:$('catalog').value.trim(),loanedTo:$('loanedTo').value.trim(),cover:$('cover').value.trim(),created:old?.created||Date.now()};
+ if(old){records=records.map(x=>x.id===editing?r:x);persist();hideForm();}
+ else {records.push(r);persist();clearNewForm();$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});}
 }
+function addToWishlistFromForm(){
+ const album=$('album').value.trim(),artist=$('artist').value.trim();if(!album||!artist){alert('Choisis un album dans les résultats ou renseigne son titre et son artiste.');return}
+ if(records.some(r=>sameAlbum(r,album,artist))){alert('Cet album semble déjà présent dans ta collection.');return}
+ if(wishlist.some(r=>sameAlbum(r,album,artist))){alert('Cet album est déjà dans ta liste de recherche.');return}
+ wishlist.push({id:String(Date.now())+Math.random().toString(16).slice(2),album,artist,year:$('year').value,format:$('format').value,labelName:$('labelName').value.trim(),catalog:$('catalog').value.trim(),cover:$('cover').value.trim(),created:Date.now()});persistWishlist();hideForm();$('wishlistPanel').style.display='block';$('wishlistPanel').scrollIntoView({behavior:'smooth'});
+}
+function sameAlbum(a,album,artist){return (a.album||'').trim().toLowerCase()===(album||'').trim().toLowerCase()&&(a.artist||'').trim().toLowerCase()===(artist||'').trim().toLowerCase()}
+function renderWishlist(){
+ const host=$('wishlistList');if(!host)return;
+ host.innerHTML=wishlist.length?`<div class="collection">${wishlist.map(w=>`<article class="album">${w.cover?`<img loading="lazy" src="${esc(w.cover)}" alt="Pochette">`:'<div class="placeholder">♫</div>'}<div class="albumbody"><h3>${esc(w.album)}</h3><div class="artist">${esc(w.artist)}</div><div class="meta">${esc(w.year||'Année inconnue')} · ${esc(w.labelName||'Label à identifier')}</div><div class="actions"><button class="btn small" onclick="moveWishToCollection('${w.id}')">Acheté : ajouter</button><button class="btn small" onclick="removeWish('${w.id}')">Retirer</button></div></div></article>`).join('')}</div>`:'<div class="empty"><b>Aucun album recherché</b>Ajoute ici les disques que tu souhaites trouver.</div>';
+}
+function removeWish(id){wishlist=wishlist.filter(w=>w.id!==id);persistWishlist()}
+function moveWishToCollection(id){const w=wishlist.find(x=>x.id===id);if(!w)return;if(records.some(r=>sameAlbum(r,w.album,w.artist))){alert('Cet album est déjà dans ta collection.');return}showForm({album:w.album,artist:w.artist,year:w.year,format:w.format||'33 tours',labelName:w.labelName,catalog:w.catalog,cover:w.cover,loanedTo:''});wishlist=wishlist.filter(x=>x.id!==id);persistWishlist();$('formPanel').scrollIntoView({behavior:'smooth'});}
 async function lookup(){
  const term=$('lookup').value.trim();if(!term){alert('Entre un album ou un artiste.');return}
- $('results').innerHTML='<p class="hint">Recherche en cours…</p>';
+ $('results').innerHTML='<p class="hint">Recherche dans iTunes et MusicBrainz…</p>';
+ const escQ=encodeURIComponent(term);
  try{
-  const url='https://itunes.apple.com/search?term='+encodeURIComponent(term)+'&entity=album&media=music&limit=18&country=fr';
-  const data=await fetch(url).then(r=>{if(!r.ok)throw Error('Réseau');return r.json()});
-  const seen=new Set(),items=(data.results||[]).filter(x=>{let k=x.collectionName+'|'+x.artistName;if(seen.has(k))return false;seen.add(k);return true});
-  $('results').innerHTML=items.length?items.map((x,i)=>`<button class="result" data-index="${i}"><img src="${esc(x.artworkUrl100?.replace('100x100bb','300x300bb')||'')}" alt=""><strong>${esc(x.collectionName)}</strong><small>${esc(x.artistName)} · ${x.releaseDate?.slice(0,4)||'—'}</small></button>`).join(''):'<p class="hint">Aucun résultat. Tu peux remplir la fiche manuellement.</p>';
+  const [itunes,mb]=await Promise.allSettled([
+   fetch('https://itunes.apple.com/search?term='+escQ+'&entity=album&media=music&limit=18&country=fr').then(r=>{if(!r.ok)throw Error('iTunes');return r.json()}),
+   fetch('https://musicbrainz.org/ws/2/release/?query='+escQ+'&fmt=json&inc=labels&limit=18',{headers:{'Accept':'application/json'}}).then(r=>{if(!r.ok)throw Error('MusicBrainz');return r.json()})
+  ]);
+  const items=[];const seen=new Set();
+  if(itunes.status==='fulfilled')for(const x of (itunes.value.results||[])){const key=(x.collectionName+'|'+x.artistName).toLowerCase();if(!seen.has(key)){seen.add(key);items.push({source:'iTunes',data:x})}}
+  lastMBResults=mb.status==='fulfilled'?(mb.value.releases||[]):[];if(mb.status==='fulfilled')for(const x of lastMBResults){const artist=(x['artist-credit']||[]).map(a=>a.name||a.artist?.name||'').join('');const key=((x.title||'')+'|'+artist).toLowerCase();if(!seen.has(key)){seen.add(key);items.push({source:'MusicBrainz',data:x})}}
+  $('results').innerHTML=items.length?items.slice(0,30).map((item,i)=>{const x=item.data,artist=item.source==='iTunes'?x.artistName:(x['artist-credit']||[]).map(a=>a.name||a.artist?.name||'').join(''),title=item.source==='iTunes'?x.collectionName:x.title,year=(item.source==='iTunes'?x.releaseDate:x.date)||'',cover=item.source==='iTunes'?(x.artworkUrl100||'').replace('100x100bb','300x300bb'):(x.id?'https://coverartarchive.org/release/'+x.id+'/front-250':'');const dup=records.some(r=>sameAlbum(r,title,artist));return `<button class="result" data-index="${i}"><img src="${esc(cover)}" alt="" onerror="this.style.opacity='.15'"><strong>${esc(title)}</strong><small>${esc(artist)} · ${esc(year.slice(0,4)||'—')} · ${item.source}${dup?' · DÉJÀ POSSÉDÉ':''}</small></button>`}).join(''):'<p class="hint">Aucun résultat dans les catalogues disponibles. Tu peux remplir la fiche manuellement.</p>';
   [...$('results').querySelectorAll('.result')].forEach((el,i)=>el.addEventListener('click',()=>choose(items[i])));
- }catch(e){$('results').innerHTML='<div class="hint"><b>La recherche automatique n’a pas abouti.</b><br>Sur certains téléphones, l’ouverture directe du fichier HTML bloque la connexion au catalogue. Tu peux choisir une image dans ta galerie juste en dessous, ou <a style="color:#ff737d" target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(term)+'">chercher la pochette sur le Web</a>, puis l’enregistrer dans ta galerie.</div>'}
+ }catch(e){$('results').innerHTML='<div class="hint"><b>La recherche automatique n’a pas abouti.</b><br>Tu peux remplir la fiche manuellement ou réessayer depuis la version publiée sur GitHub Pages.</div>'}
 }
-
 function updatePhotoPreview(src){
  const img=$('photoPreview');
  if(src){img.src=src;img.style.display='block';}else{img.removeAttribute('src');img.style.display='none';}
@@ -131,17 +160,39 @@ async function choosePhoto(file){
  }catch(e){alert('Impossible de lire cette image. Essaie une autre photo.');}
 }
 
-function choose(x){$('album').value=x.collectionName||'';$('artist').value=x.artistName||'';$('year').value=x.releaseDate?.slice(0,4)||'';$('cover').value=x.artworkUrl100?.replace('100x100bb','600x600bb')||'';updatePhotoPreview($('cover').value);$('results').innerHTML='<p class="hint">Pochette sélectionnée. Vérifie bien l’année : celle du catalogue peut être celle de la réédition.</p>'}
+async function choose(item){
+ const x=item.data;
+ if(item.source==='iTunes'){
+  $('album').value=x.collectionName||'';$('artist').value=x.artistName||'';$('year').value=x.releaseDate?.slice(0,4)||'';$('cover').value=x.artworkUrl100?.replace('100x100bb','600x600bb')||'';updatePhotoPreview($('cover').value);
+  const best=lastMBResults.find(r=>(r.title||'').toLowerCase()===(x.collectionName||'').toLowerCase()&&(r['artist-credit']||[]).map(a=>a.name||a.artist?.name||'').join('').toLowerCase()===(x.artistName||'').toLowerCase())||lastMBResults.find(r=>(r.title||'').toLowerCase()===(x.collectionName||'').toLowerCase());
+  if(best){const li=best['label-info']||[];$('labelName').value=li.map(z=>z.label?.name).filter(Boolean).join(' / ');$('catalog').value=li.map(z=>z['catalog-number']).filter(Boolean).join(' / ');if(best.media?.[0]?.format)$('pressing').value=best.media[0].format;$('results').innerHTML='<p class="hint">Pochette sélectionnée. Label et référence récupérés depuis MusicBrainz quand disponibles. Vérifie le pressage exact.</p>';}
+  else $('results').innerHTML='<p class="hint">Pochette sélectionnée. Label non trouvé dans MusicBrainz pour cette édition : tu peux le saisir manuellement.</p>';
+ }else{
+  const artist=(x['artist-credit']||[]).map(a=>a.name||a.artist?.name||'').join('');$('album').value=x.title||'';$('artist').value=artist;$('year').value=(x.date||'').slice(0,4);const li=x['label-info']||[];$('labelName').value=li.map(z=>z.label?.name).filter(Boolean).join(' / ');$('catalog').value=li.map(z=>z['catalog-number']).filter(Boolean).join(' / ');$('pressing').value=x.media?.[0]?.format||'';$('cover').value=x.id?'https://coverartarchive.org/release/'+x.id+'/front-500':'';updatePhotoPreview($('cover').value);$('results').innerHTML='<p class="hint">Édition MusicBrainz sélectionnée. Vérifie le label, la référence et la pochette : certaines éditions n’ont pas d’image.</p>';
+ }
+}
 function showDetail(id){
  const r=records.find(x=>x.id===id);if(!r)return;
- $('detailBody').innerHTML=`<div style="display:flex;gap:14px;margin:16px 0">${r.cover?`<img src="${esc(r.cover)}" style="width:118px;height:118px;object-fit:cover;border-radius:8px">`:'<div class="placeholder" style="width:118px">♫</div>'}<div><h3 style="margin:0">${esc(r.album)}</h3><div>${esc(r.artist)}</div><div class="meta">${esc(r.year||'Année inconnue')}</div></div></div><p><b>Format :</b> ${esc(r.format||'—')}<br><b>Label :</b> ${esc(r.labelName||'—')}<br><b>Référence :</b> ${esc(r.catalog||'—')}<br><b>Disque :</b> ${esc(r.condition)}<br><b>Pochette :</b> ${esc(r.sleeve)}<br><b>Prix payé :</b> ${r.price?money(r.price):'—'}</p><p>${esc(r.notes||'')}</p><div class="toolbar"><button class="btn" onclick="editRecord('${r.id}');$('detail').close()">Modifier</button><button class="btn" style="border-color:#9c2630;color:#ff9da4" onclick="removeRecord('${r.id}')">Supprimer</button></div>`;
+ $('detailBody').innerHTML=`<div style="display:flex;gap:14px;margin:16px 0">${r.cover?`<img src="${esc(r.cover)}" style="width:118px;height:118px;object-fit:cover;border-radius:8px">`:'<div class="placeholder" style="width:118px">♫</div>'}<div><h3 style="margin:0">${esc(r.album)}</h3><div>${esc(r.artist)}</div><div class="meta">${esc(r.year||'Année inconnue')}</div></div></div><p><b>Format :</b> ${esc(r.format||'33 tours')}<br><b>Pressage :</b> ${esc(r.pressing||'—')}<br><b>Label :</b> ${esc(r.labelName||'—')}<br><b>Référence :</b> ${esc(r.catalog||'—')}<br><b>Prêté à :</b> ${esc(r.loanedTo||'Personne')}</p><div class="toolbar"><button class="btn" onclick="editRecord('${r.id}');$('detail').close()">Modifier</button><button class="btn" style="border-color:#9c2630;color:#ff9da4" onclick="removeRecord('${r.id}')">Supprimer</button></div>`;
  $('detail').showModal();
 }
-function removeRecord(id){if(confirm('Supprimer ce vinyle de ta collection ?')){records=records.filter(r=>r.id!==id);persist();$('detail').close()}}
-function exportData(){const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ma-discotheque-sauvegarde.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(file){const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data))throw Error();if(confirm('Remplacer ta collection actuelle par '+data.length+' disque(s) ?')){records=data;persist()}}catch(e){alert('Fichier de sauvegarde invalide.')}};reader.readAsText(file)}
-$('addBtn').onclick=()=>showForm();$('cancelBtn').onclick=hideForm;$('saveBtn').onclick=save;$('lookupBtn').onclick=lookup;$('photoBtn').onclick=()=>$('photoFile').click();$('photoFile').onchange=e=>{choosePhoto(e.target.files[0]);e.target.value=''};$('cover').addEventListener('input',e=>updatePhotoPreview(e.target.value));$('lookup').addEventListener('keydown',e=>{if(e.key==='Enter')lookup()});$('filter').oninput=render;$('sort').onchange=render;$('exportBtn').onclick=exportData;$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importData(e.target.files[0]);$('detailClose').onclick=()=>$('detail').close();
-render();
+function removeRecord(id){if(confirm('Supprimer définitivement ce vinyle de ta collection ?')){records=records.filter(r=>r.id!==id);persist();if($('detail').open)$('detail').close()}}
+function exportBackup(){const blob=new Blob([JSON.stringify({records,wishlist},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ma-discotheque-sauvegarde.json';a.click();URL.revokeObjectURL(a.href)}
+function exportExcel(){
+ if(!window.XLSX){alert('Le module Excel ne s’est pas chargé. Vérifie ta connexion Internet puis réessaie.');return}
+ const wb=XLSX.utils.book_new();
+ const headers=['Album','Artiste','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'];
+ const rows=records.map(r=>[r.album,r.artist,r.year,r.labelName,r.format||'33 tours',r.pressing,r.catalog,r.loanedTo]);
+ const summary=[['Ma Discothèque Rock'],['Nombre de disques',records.length],['Nombre d’artistes',new Set(records.map(r=>(r.artist||'').toLowerCase())).size],['33 tours',records.filter(r=>(r.format||'33 tours')==='33 tours').length],['45 tours',records.filter(r=>r.format==='45 tours').length],['Disques prêtés',records.filter(r=>(r.loanedTo||'').trim()).length],[],headers,...rows];
+ const summarySheet=XLSX.utils.aoa_to_sheet(summary);summarySheet['!autofilter']={ref:'A8:H'+(8+records.length)};summarySheet['!cols']=[{wch:30},{wch:24},{wch:10},{wch:20},{wch:14},{wch:24},{wch:24},{wch:22}];XLSX.utils.book_append_sheet(wb,summarySheet,'Récapitulatif');
+ const groups={};for(const r of records){const name=(r.artist||'Sans artiste').trim();(groups[name]??=[]).push([r.album,r.year,r.labelName,r.format||'33 tours',r.pressing,r.catalog,r.loanedTo]);}
+ for(const [artist,data] of Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0],'fr'))){let sheet=artist.replace(/[\\/?*\[\]:]/g,' ').slice(0,31)||'Artiste';let base=sheet,n=2;while(wb.SheetNames.includes(sheet))sheet=(base.slice(0,27)+' '+n++).slice(0,31);const artistSheet=XLSX.utils.aoa_to_sheet([['Album','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'],...data]);artistSheet['!autofilter']={ref:'A1:G'+(data.length+1)};artistSheet['!cols']=[{wch:34},{wch:10},{wch:22},{wch:14},{wch:24},{wch:24},{wch:22}];XLSX.utils.book_append_sheet(wb,artistSheet,sheet)}
+ if(wishlist.length){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Album','Artiste','Année','Label','Format'],...wishlist.map(w=>[w.album,w.artist,w.year,w.labelName,w.format||'33 tours'])]),'À acheter')}
+ XLSX.writeFile(wb,'Ma_Discotheque_Rock.xlsx');
+}
+function importData(file){const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const rec=Array.isArray(data)?data:data.records;if(!Array.isArray(rec))throw Error();if(confirm('Remplacer ta collection actuelle par '+rec.length+' disque(s) ?')){localStorage.setItem(KEY,JSON.stringify(rec));records=load();wishlist=Array.isArray(data.wishlist)?data.wishlist:wishlist;persist();persistWishlist()}}catch(e){alert('Fichier de sauvegarde invalide.')}};reader.readAsText(file)}
+$('addBtn').onclick=()=>showForm();$('cancelBtn').onclick=hideForm;$('saveBtn').onclick=save;$('lookupBtn').onclick=lookup;$('photoBtn').onclick=()=>$('photoFile').click();$('photoFile').onchange=e=>{choosePhoto(e.target.files[0]);e.target.value=''};$('cover').addEventListener('input',e=>updatePhotoPreview(e.target.value));$('lookup').addEventListener('keydown',e=>{if(e.key==='Enter')lookup()});$('album').addEventListener('keydown',e=>{if(e.key==='Enter')$('artist').focus()});$('filter').oninput=render;$('sort').onchange=render;$('exportBtn').onclick=exportExcel;$('backupBtn').onclick=exportBackup;$('toWishlistBtn').onclick=addToWishlistFromForm;$('wishlistBtn').onclick=()=>{$('wishlistPanel').style.display=$('wishlistPanel').style.display==='none'?'block':'none';renderWishlist()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importData(e.target.files[0]);$('detailClose').onclick=()=>$('detail').close();
+render();renderWishlist();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
