@@ -1,0 +1,26 @@
+MA DISCOTHEQUE ROCK — VERSION 3
+
+MISE A JOUR
+1. Fais une copie de sauvegarde de ta collection depuis l'application V2 (Exporter).
+2. Remplace les fichiers de l'ancienne version par ceux de ce dossier dans ton depot GitHub Pages.
+3. Garde index.html a la racine du depot (ne le laisse pas dans un sous-dossier).
+4. Recharge la meme adresse GitHub Pages que celle utilisee jusqu'ici.
+
+DONNEES
+- La V3 conserve la meme cle de stockage local que la V2 pour retrouver les disques deja saisis sur le meme navigateur et la meme adresse.
+- Au premier chargement, les anciens champs prix, etat du disque, etat de pochette et notes sont retires. L'ancien champ format/pressage est conserve dans Pressage / edition et le format est converti en 33 ou 45 tours.
+- La liste des albums recherches est stockee separement dans le navigateur.
+- Les donnees restent locales a chaque navigateur/appareil : cette version n'ajoute pas de synchronisation entre appareils.
+
+FONCTIONS V3
+- Champ de recherche automatiquement actif a l'ouverture du formulaire et apres chaque ajout.
+- Recherche combinee iTunes + MusicBrainz ; label et reference sont remplis quand MusicBrainz fournit une correspondance.
+- Format 33 tours par defaut ou 45 tours, champ Pressage / edition separe.
+- Champ Prete a, vide si le disque est chez toi.
+- Suppression directe depuis la fiche, avec confirmation.
+- Liste des albums recherches, avec controle des doublons et passage vers la collection lors de l'achat.
+- Export Excel : recapitulatif, un onglet par artiste, onglet A acheter, filtres sur les colonnes dont Prete a.
+- Sauvegarde JSON et import JSON conserves.
+
+NOTE
+L'export Excel utilise SheetJS charge depuis jsDelivr ; une connexion Internet est necessaire pour cette fonction. La recherche des catalogues necessite egalement Internet. Utilise de preference la version GitHub Pages plutot que l'ouverture directe en file://.
