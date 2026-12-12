@@ -49,10 +49,11 @@ header{position:relative;padding-right:60px}.app-version{position:absolute;top:8
 
 #updateNotice[hidden]{display:none}#updateNotice{position:fixed;bottom: max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:9999;background:#191c23;border:1px solid var(--red);border-radius:15px;padding:18px;box-shadow:0 8px 40px #000b}#updateNotice h2{margin:0 0 8px;font-size:18px}#updateNotice p{margin:0 0 12px}#updateNotice .btn{width:100%;margin-top:7px}
 .last-added{margin-top:7px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}.last-added-label{color:var(--red2);font-weight:650}.last-added-value{color:var(--txt);font-weight:600}
+#updateBadge[hidden]{display:none}#updateBadge{display:block;margin-top:8px;padding:6px 10px;font-size:12px;background:#b91c1c;color:white;border:1px solid #ef4444;border-radius:8px;cursor:pointer}
 </style>
 </head>
 <body>
-<header><div class="brand"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div></div><span class="app-version">V12</span><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div></header>
+<header><div class="brand"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div></div><span class="app-version">V12.1</span><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><button id="updateBadge" type="button" hidden>Mise à jour disponible</button></header>
 <main>
 <section class="stats">
  <div class="stat"><b id="count">0</b><small>Disques</small></div>
@@ -331,18 +332,21 @@ $('scanBtn').onclick=()=>{$('scanner').showModal();startScan();initVision().then
 render();renderWishlist();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', async () => {
-    const notice=document.getElementById('updateNotice'), apply=document.getElementById('updateApply'), later=document.getElementById('updateLater'), status=document.getElementById('updateStatus');
-    let registration, dismissed=null, applying=false;
-    const show=()=>{const worker=registration?.waiting;if(worker && navigator.serviceWorker.controller && worker!==dismissed){notice.hidden=false;}};
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applying) location.reload();});
-    later.onclick=()=>{dismissed=registration?.waiting;notice.hidden=true;};
-    apply.onclick=()=>{const worker=registration?.waiting;if(!worker){location.reload();return;} applying=true;apply.disabled=true;later.disabled=true;status.textContent='Installation en cours…';worker.postMessage({type:'SKIP_WAITING'});setTimeout(()=>{if(applying){apply.disabled=false;later.disabled=false;status.textContent='Si nécessaire, ferme puis relance Vinylothèque.';}},12000);};
+    const notice=$('updateNotice'), apply=$('updateApply'), later=$('updateLater'), status=$('updateStatus'), badge=$('updateBadge');
+    let registration, dismissed=false, applying=false, reloading=false;
+    const reload=()=>{if(!reloading){reloading=true;location.reload();}};
+    const show=()=>{const pending=!!(registration?.waiting && navigator.serviceWorker.controller);badge.hidden=!pending;notice.hidden=!pending || dismissed;};
+    navigator.serviceWorker.addEventListener('controllerchange',reload);
+    later.onclick=()=>{dismissed=true;show();};
+    badge.onclick=()=>{dismissed=false;show();};
+    apply.onclick=()=>{const worker=registration?.waiting;if(!worker){reload();return;} applying=true;apply.disabled=true;later.disabled=true;status.textContent='Installation en cours…';worker.postMessage({type:'SKIP_WAITING'});setTimeout(()=>{if(applying&&!reloading){applying=false;apply.disabled=false;later.disabled=false;status.textContent='Installation non confirmée. Réessaie ou relance Vinylothèque.';show();}},12000);};
     try {
       registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
-      const watch=worker=>{if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed')show();});};
+      const watch=worker=>{if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed'){dismissed=false;show();setTimeout(show,200);}});};
       registration.addEventListener('updatefound',()=>watch(registration.installing));watch(registration.installing);show();
-      const check=()=>{dismissed=null;show();registration.update().then(show).catch(()=>{});};
-      check();window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
+      const check=(remind=false)=>{if(remind&&!applying)dismissed=false;show();registration.update().then(show).catch(()=>{});};
+      check(true);window.addEventListener('pageshow',()=>check(true));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check(true);});
+      setInterval(()=>{if(document.visibilityState==='visible')check();},60000);
     } catch(e) {console.warn('Mise à jour indisponible',e);}
   });
 }
