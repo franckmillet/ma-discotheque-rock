@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v11.2-vision';
+const CACHE='vinylotheque-v11.3-vision';
 const FILES=[
   './',
   './index.html',
@@ -9,25 +9,27 @@ const FILES=[
   './logo-header.png'
 ];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url,{cache:'reload'})))));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith('vinylotheque-') && key !== CACHE).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
 self.addEventListener('fetch', event => {
   if (!new URL(event.request.url).pathname.endsWith('/firebase-config.json') && event.request.method === 'GET' && new URL(event.request.url).origin === location.origin) {
     event.respondWith(
-      caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
+      caches.open(CACHE).then(cache => cache.match(event.request)).then(cached => cached || fetch(event.request).then(response => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE).then(cache => cache.put(event.request, copy));
         }
         return response;
-      }).catch(() => caches.match('./index.html')))
+      }).catch(async () => {if(event.request.mode==='navigate') return (await caches.open(CACHE)).match('./index.html');return Response.error();}))
     );
   }
 });
+
+self.addEventListener('message', event => { if(event.data?.type==='SKIP_WAITING') event.waitUntil(self.skipWaiting()); });

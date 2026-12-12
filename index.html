@@ -46,10 +46,12 @@ dialog{background:#171a20;color:var(--txt);border:1px solid #444;border-radius:1
 
 header{position:relative;padding-right:60px}.app-version{position:absolute;top:8px;right:12px;color:var(--red2);font-size:12px;font-weight:700}.scan-format-buttons{display:flex;gap:8px}.scan-format-buttons button{flex:1}.scan-format-buttons button[aria-pressed="true"][data-format="33 tours"]{background:#2563eb;border-color:#378bff}.scan-format-buttons button[aria-pressed="true"][data-format="45 tours"]{background:#b91c1c;border-color:#ef4444}#scanVideo[hidden],#scanPreview[hidden]{display:none}#scanStage:has(#scanPreview:not([hidden])) #scanFrames{display:none}#scanPreview{object-fit:contain}#scanStage{width:min(100%,480px);width:min(100%,480px,60dvh);aspect-ratio:1}
 #visionAnalyze{display:block;width:min(100%,480px);margin:12px auto 16px;padding:15px 18px;font-size:16px;text-align:center}#visionAnalyze[hidden]{display:none}#visionAnalyze:disabled{opacity:.6;cursor:wait}
+
+#updateNotice[hidden]{display:none}#updateNotice{position:fixed;bottom: max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:9999;background:#191c23;border:1px solid var(--red);border-radius:15px;padding:18px;box-shadow:0 8px 40px #000b}#updateNotice h2{margin:0 0 8px;font-size:18px}#updateNotice p{margin:0 0 12px}#updateNotice .btn{width:100%;margin-top:7px}
 </style>
 </head>
 <body>
-<header><div class="brand"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div></div><span class="app-version">V11.2</span></header>
+<header><div class="brand"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div></div><span class="app-version">V11.3</span></header>
 <main>
 <section class="stats">
  <div class="stat"><b id="count">0</b><small>Disques</small></div>
@@ -324,6 +326,22 @@ async function finishScan(item){const photo=scanPhoto,format=scanFormat;closeSca
 $('scanBtn').onclick=()=>{$('scanner').showModal();startScan();initVision().then(()=>{if(visionAuth.currentUser)refreshQuota()}).catch(e=>{$('visionQuota').textContent=e.message})};$('scanClose').onclick=closeScan;$('scanner').addEventListener('cancel',e=>{e.preventDefault();closeScan()});$('scanRetry').onclick=startScan;$('scanImport').onclick=()=>$('scanFile').click();$('scanFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f);try{await processScan(scanCanvas(await loadScanImage(url)))}catch(err){$('scanStatus').textContent='Image illisible.'}finally{URL.revokeObjectURL(url)}};$('scanCapture').onclick=()=>{if($('scanVideo').videoWidth)processScan(scanCanvas($('scanVideo')));else $('scanStatus').textContent='Caméra non prête. Importe une photo.'};$('scanSearch').onclick=searchScan;$('scanManual').onclick=()=>finishScan(null);
 
 render();renderWishlist();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', async () => {
+    const notice=document.getElementById('updateNotice'), apply=document.getElementById('updateApply'), later=document.getElementById('updateLater'), status=document.getElementById('updateStatus');
+    let registration, dismissed=null, applying=false;
+    const show=()=>{const worker=registration?.waiting;if(worker && navigator.serviceWorker.controller && worker!==dismissed){notice.hidden=false;}};
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applying) location.reload();});
+    later.onclick=()=>{dismissed=registration?.waiting;notice.hidden=true;};
+    apply.onclick=()=>{const worker=registration?.waiting;if(!worker){location.reload();return;} applying=true;apply.disabled=true;later.disabled=true;status.textContent='Installation en cours…';worker.postMessage({type:'SKIP_WAITING'});setTimeout(()=>{if(applying){apply.disabled=false;later.disabled=false;status.textContent='Si nécessaire, ferme puis relance Vinylothèque.';}},12000);};
+    try {
+      registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+      const watch=worker=>{if(worker)worker.addEventListener('statechange',()=>{if(worker.state==='installed')show();});};
+      registration.addEventListener('updatefound',()=>watch(registration.installing));watch(registration.installing);show();
+      const check=()=>{dismissed=null;show();registration.update().then(show).catch(()=>{});};
+      check();window.addEventListener('pageshow',check);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check();});
+    } catch(e) {console.warn('Mise à jour indisponible',e);}
+  });
+}
 </script>
-</body></html>
+<aside id="updateNotice" hidden role="region" aria-label="Mise à jour de Vinylothèque"><h2>Nouvelle version disponible</h2><p id="updateStatus" aria-live="polite">Une mise à jour de Vinylothèque est prête. Enregistre toute fiche en cours avant de continuer. Ta collection enregistrée sera conservée.</p><button class="btn primary" id="updateApply" type="button">Mettre à jour maintenant</button><button class="btn" id="updateLater" type="button">Plus tard</button></aside></body></html>
