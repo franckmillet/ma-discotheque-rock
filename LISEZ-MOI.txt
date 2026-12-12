@@ -1,24 +1,38 @@
-VINYLOTHÈQUE — VERSION 6
+VINYLOTHÈQUE — VERSION 7
 
-NOUVEAUTÉS V6
-- Nouvelle identité visuelle avec l'illustration du meuble vinyle validée.
-- Icônes PNG 192x192 et 512x512 pour l'installation sur téléphone.
-- Icône Apple Touch pour l'écran d'accueil iPhone/iPad.
-- Nouveau logo affiché dans l'en-tête de l'application.
-- Cache du service worker renommé en vinylotheque-v6 pour forcer la mise à jour des fichiers.
+NOUVEAUTÉS V7
+- En-tête, statistiques, boutons et recherche conservés en haut de l’écran.
+- Défilement indépendant de la collection : seule la liste des vinyles défile.
+- Collection regroupée automatiquement par artiste/groupe, avec un titre et le nombre de disques pour chaque groupe.
+- Les artistes sont classés par ordre alphabétique ; le tri choisi organise les albums à l’intérieur de chaque groupe.
+- Dans la fenêtre Détail, bouton « +1 Ajouter un exemplaire » avec demande de confirmation.
+- Chaque exemplaire ajouté possède sa propre fiche et commence comme non prêté.
+- Après l’ajout manuel d’un nouvel album, retour à la collection.
+- Compteur des résultats de recherche, incluant les exemplaires présents.
+- Sauvegarde JSON nommée automatiquement au format exact : vinylotheque_JJ-MM-AAAA_HHhMM.json.
+- Cache du service worker renommé en vinylotheque-v7 pour forcer la mise à jour des fichiers.
+
+POUR LES POCHETTES ET LES DONNÉES
+- Les photos choisies dans la galerie sont compressées puis enregistrées dans les données locales de l’application.
+- Les pochettes enregistrées dans les fiches sont incluses dans l’export JSON.
+- Pour transférer la collection et ses pochettes vers un nouveau téléphone ou navigateur, exporte une sauvegarde JSON depuis l’ancien appareil puis importe-la sur le nouveau.
+- Les données restent locales à chaque navigateur/appareil : cette version n’ajoute pas de synchronisation automatique entre appareils.
+- Fais une sauvegarde JSON avant toute mise à jour.
 
 MISE À JOUR
-1. Fais une sauvegarde JSON de ta collection depuis l'application avant le remplacement.
+1. Fais une sauvegarde JSON de ta collection depuis l’application avant le remplacement.
 2. Décompresse ce dossier.
 3. Remplace les fichiers du dépôt GitHub Pages par le contenu du dossier ma_discotheque_rock.
 4. Vérifie que index.html, sw.js, manifest.webmanifest et les icônes sont tous à la racine du dépôt.
-5. Recharge l'application. Sur PC, Ctrl+F5 peut aider. Sur téléphone, ferme complètement l'application puis relance-la ; si l'ancienne icône reste affichée, retire le raccourci de l'écran d'accueil et ajoute-le à nouveau depuis le navigateur.
+5. Recharge l’application. Sur PC, Ctrl+F5 peut aider. Sur téléphone, ferme complètement l’application puis relance-la ; si l’ancienne version reste affichée, ferme-la complètement et relance-la depuis le navigateur.
 
 DONNÉES
-- La clé de stockage local de la V5 est conservée : ma-discotheque-rock-v1 et ma-discotheque-rock-wishlist-v1.
+- Les clés de stockage de la collection et des albums recherchés sont conservées : ma-discotheque-rock-v1 et ma-discotheque-rock-wishlist-v1.
 - Les données déjà présentes dans le même navigateur et sur la même adresse restent donc accessibles.
-- Les données restent locales à chaque navigateur/appareil : cette version n'ajoute pas de synchronisation entre appareils.
-- Par précaution, exporte une sauvegarde JSON avant la mise à jour.
+- L’import d’une sauvegarde JSON remplace la collection actuelle après confirmation.
 
-FONCTIONS
-- Les fonctions de collection de la V5 sont conservées ; cette version modifie l'identité visuelle et les ressources d'icône.
+FONCTIONS CONSERVÉES
+- Recherche de pochettes dans iTunes et MusicBrainz.
+- Ajout multiple depuis les résultats de recherche.
+- Export Excel et liste des albums recherchés.
+- Gestion des prêts, modification et suppression des fiches.
