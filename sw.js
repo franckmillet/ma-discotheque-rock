@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v10-scanner';
+const CACHE='vinylotheque-v10.1-scanner';
 const FILES=[
   './',
   './index.html',
