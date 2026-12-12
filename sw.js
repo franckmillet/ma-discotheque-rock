@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v9-navigation-ajout-plein-ecran-corrige';
+const CACHE='vinylotheque-v10-scanner';
 const FILES=[
   './',
   './index.html',
