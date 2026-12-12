@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Vinylothèque - Test connexion</title>
+</head>
+<body style="background:#111;color:white;text-align:center;padding:50px;font-family:Arial">
+
+<h1>Vinyl<span style="color:red">othèque</span></h1>
+<h2>Test de connexion Google</h2>
+
+<button id="connexion" style="padding:15px;cursor:pointer">
+Se connecter avec Google
+</button>
+
+<p id="resultat"></p>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDPaj3jIasK_KZBauUkT07NXKWATuRLfz4",
+  authDomain: "vinylotheque-18.firebaseapp.com",
+  projectId: "vinylotheque-18",
+  appId: "1:391571382254:web:82d63c63de06336dc5f8ff"
+});
+
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+document.getElementById("connexion").onclick = async () => {
+  try {
+    await signInWithPopup(auth, provider);
+    document.getElementById("resultat").textContent =
+      "Connexion réussie !";
+  } catch (e) {
+    document.getElementById("resultat").textContent =
+      "Erreur : " + e.message;
+  }
+};
+</script>
+
+</body>
+</html>
