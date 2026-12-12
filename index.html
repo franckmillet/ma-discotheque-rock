@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>Vinylothèque</title>
-<script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#090a0d;--panel:#14161b;--panel2:#1b1e25;--line:#30333c;--red:#c51e2b;--red2:#f04450;--txt:#f4f2ef;--muted:#a4a7b0;--gold:#d8b56d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b1016 0,#111116 36%,var(--bg) 72%);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
@@ -220,17 +220,38 @@ function duplicateRecord(id){
 }
 function removeRecord(id){if(confirm('Supprimer définitivement ce vinyle de ta collection ?')){records=records.filter(r=>r.id!==id);persist();if($('detail').open)$('detail').close()}}
 function exportBackup(){const now=new Date(),pad=n=>String(n).padStart(2,'0'),stamp=`${pad(now.getDate())}-${pad(now.getMonth()+1)}-${now.getFullYear()}_${pad(now.getHours())}h${pad(now.getMinutes())}`,blob=new Blob([JSON.stringify({records,wishlist},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`vinylotheque_${stamp}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function exportExcel(){
- if(!window.XLSX){alert('Le module Excel ne s’est pas chargé. Vérifie ta connexion Internet puis réessaie.');return}
- const wb=XLSX.utils.book_new();
- const headers=['Album','Artiste','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'];
- const rows=records.map(r=>[r.album,r.artist,r.year,r.labelName,r.format||'33 tours',r.pressing,r.catalog,r.loanedTo]);
- const summary=[['Vinylothèque'],['Nombre de disques',records.length],['Nombre d’artistes',new Set(records.map(r=>(r.artist||'').toLowerCase())).size],['33 tours',records.filter(r=>(r.format||'33 tours')==='33 tours').length],['45 tours',records.filter(r=>r.format==='45 tours').length],['Disques prêtés',records.filter(r=>(r.loanedTo||'').trim()).length],[],headers,...rows];
- const summarySheet=XLSX.utils.aoa_to_sheet(summary);summarySheet['!autofilter']={ref:'A8:H'+(8+records.length)};summarySheet['!cols']=[{wch:30},{wch:24},{wch:10},{wch:20},{wch:14},{wch:24},{wch:24},{wch:22}];XLSX.utils.book_append_sheet(wb,summarySheet,'Récapitulatif');
- const groups={};for(const r of records){const name=(r.artist||'Sans artiste').trim();(groups[name]??=[]).push([r.album,r.year,r.labelName,r.format||'33 tours',r.pressing,r.catalog,r.loanedTo]);}
- for(const [artist,data] of Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0],'fr'))){let sheet=artist.replace(/[\\/?*\[\]:]/g,' ').slice(0,31)||'Artiste';let base=sheet,n=2;while(wb.SheetNames.includes(sheet))sheet=(base.slice(0,27)+' '+n++).slice(0,31);const artistSheet=XLSX.utils.aoa_to_sheet([['Album','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'],...data]);artistSheet['!autofilter']={ref:'A1:G'+(data.length+1)};artistSheet['!cols']=[{wch:34},{wch:10},{wch:22},{wch:14},{wch:24},{wch:24},{wch:22}];XLSX.utils.book_append_sheet(wb,artistSheet,sheet)}
- if(wishlist.length){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Album','Artiste','Année','Label','Format'],...wishlist.map(w=>[w.album,w.artist,w.year,w.labelName,w.format||'33 tours'])]),'À acheter')}
- XLSX.writeFile(wb,'Ma_Discotheque_Rock.xlsx');
+async function exportExcel(){
+ if(!window.ExcelJS){alert('Le module Excel ne s’est pas chargé. Vérifie ta connexion Internet puis réessaie.');return}
+ const btn=$('exportBtn');btn.disabled=true;const oldText=btn.textContent;btn.textContent='Préparation Excel…';
+ try{
+  const wb=new ExcelJS.Workbook();wb.creator='Vinylothèque';wb.subject='Export de la collection de vinyles';wb.title='Vinylothèque — Collection';wb.created=new Date();
+  wb.views=[{state:'frozen',ySplit:7}];
+  const palette={red:'A31320',red2:'C51E2B',dark:'17191F',dark2:'242731',gold:'D8B56D',cream:'F7F1E8',muted:'D9D5D0',white:'FFFFFF',line:'D8C7B5',alt:'F4ECE5',green:'E5F0E7'};
+  let logoId=null;
+  try{const response=await fetch('./logo-header.png');if(response.ok){const blob=await response.blob();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});logoId=wb.addImage({base64:data,extension:'png'});}}catch(e){console.warn('Logo non intégré à l’export Excel',e)}
+  const stamp=()=>{const d=new Date(),pad=n=>String(n).padStart(2,'0');return `${pad(d.getDate())}-${pad(d.getMonth()+1)}-${d.getFullYear()}_${pad(d.getHours())}h${pad(d.getMinutes())}`};
+  const setWidths=(ws,widths)=>widths.forEach((w,i)=>ws.getColumn(i+1).width=w);
+  function addBrand(ws,lastCol,title,subtitle){
+   for(let r=1;r<=3;r++){ws.getRow(r).height=r===1?24: r===2?24:18;for(let c=1;c<=lastCol;c++)ws.getCell(r,c).fill={type:'pattern',pattern:'solid',fgColor:{argb:palette.dark}}}
+   if(logoId!==null)ws.addImage(logoId,{tl:{col:0.18,row:0.18},br:{col:2.05,row:2.82}});
+   ws.mergeCells(1,3,2,lastCol);const t=ws.getCell(1,3);t.value=title;t.font={name:'Aptos Display',size:22,bold:true,color:{argb:palette.white}};t.alignment={vertical:'middle',horizontal:'left'};
+   ws.mergeCells(3,3,3,lastCol);const sub=ws.getCell(3,3);sub.value=subtitle;sub.font={name:'Aptos',size:10,italic:true,color:{argb:palette.gold}};sub.alignment={vertical:'middle'};
+  }
+  function styleHeader(row){row.height=27;row.eachCell(cell=>{cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:palette.red}};cell.font={name:'Aptos',bold:true,color:{argb:palette.white},size:10};cell.alignment={vertical:'middle',horizontal:'left',wrapText:true};cell.border={bottom:{style:'medium',color:{argb:palette.gold}}}})}
+  function styleBody(ws,from,to,lastCol){for(let r=from;r<=to;r++){const row=ws.getRow(r);row.height=22;row.eachCell({includeEmpty:true},cell=>{cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:r%2===0?palette.white:palette.alt}};cell.font={name:'Aptos',size:10,color:{argb:'29252A'}};cell.alignment={vertical:'middle',wrapText:true};cell.border={bottom:{style:'hair',color:{argb:palette.line}}}})}}
+  function addTable(ws,headers,rows,headerRow,widths){const h=ws.getRow(headerRow);headers.forEach((v,i)=>h.getCell(i+1).value=v);styleHeader(h);rows.forEach((values,i)=>values.forEach((v,j)=>ws.getRow(headerRow+i+1).getCell(j+1).value=v));styleBody(ws,headerRow+1,headerRow+rows.length,headers.length);setWidths(ws,widths);if(rows.length)ws.autoFilter={from:{row:headerRow,column:1},to:{row:headerRow+rows.length,column:headers.length}};}
+  const headers=['Album','Artiste','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'];
+  const rows=records.map(r=>[r.album||'',r.artist||'',r.year||'',r.labelName||'',r.format||'33 tours',r.pressing||'',r.catalog||'',r.loanedTo||'']);
+  const summary=wb.addWorksheet('Récapitulatif');addBrand(summary,8,'VINYLOTHÈQUE','CATALOGUE PERSONNEL • EXPORT DE COLLECTION');
+  const stats=[['DISQUES',records.length],['ARTISTES',new Set(records.map(r=>(r.artist||'').trim().toLocaleLowerCase('fr')).filter(Boolean)).size],['33 TOURS',records.filter(r=>(r.format||'33 tours')==='33 tours').length],['45 TOURS',records.filter(r=>r.format==='45 tours').length],['PRÊTÉS',records.filter(r=>(r.loanedTo||'').trim()).length]];
+  stats.forEach((x,i)=>{const col=[1,2,4,6,8][i];summary.getCell(5,col).value=x[0];summary.getCell(5,col).font={bold:true,size:9,color:{argb:palette.red}};summary.getCell(6,col).value=x[1];summary.getCell(6,col).font={bold:true,size:16,color:{argb:palette.dark}};summary.getCell(6,col).alignment={horizontal:'left'};});
+  addTable(summary,headers,rows,8,[32,25,11,22,15,27,25,22]);summary.views=[{state:'frozen',ySplit:8}];
+  const groups={};for(const r of records){const name=(r.artist||'Sans artiste').trim();(groups[name]??=[]).push([r.album||'',r.year||'',r.labelName||'',r.format||'33 tours',r.pressing||'',r.catalog||'',r.loanedTo||'']);}
+  for(const [artist,data] of Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0],'fr'))){let name=artist.replace(/[\\/?*\[\]:]/g,' ').slice(0,31)||'Artiste';let base=name,n=2;while(wb.getWorksheet(name))name=(base.slice(0,27)+' '+n++).slice(0,31);const ws=wb.addWorksheet(name);addBrand(ws,7,artist.toLocaleUpperCase('fr'),`${data.length} EXEMPLAIRE${data.length>1?'S':''} DANS LA COLLECTION`);addTable(ws,['Album','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'],data,5,[34,11,23,15,27,25,22]);ws.views=[{state:'frozen',ySplit:6}];}
+  if(wishlist.length){const ws=wb.addWorksheet('Albums recherchés');addBrand(ws,5,'ALBUMS RECHERCHÉS','LISTE DES VINYLES À TROUVER');const wishRows=wishlist.map(w=>[w.album||'',w.artist||'',w.year||'',w.labelName||'',w.format||'33 tours']);addTable(ws,['Album','Artiste','Année','Label','Format'],wishRows,5,[34,26,12,24,16]);ws.views=[{state:'frozen',ySplit:6}];}
+  const buffer=await wb.xlsx.writeBuffer();const blob=new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`vinylotheque_${stamp()}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }catch(err){console.error(err);alert('Une erreur est survenue pendant la préparation de l’export Excel.');}
+ finally{btn.disabled=false;btn.textContent=oldText}
 }
 function importData(file){const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);const rec=Array.isArray(data)?data:data.records;if(!Array.isArray(rec))throw Error();if(confirm('Remplacer ta collection actuelle par '+rec.length+' disque(s) ?')){localStorage.setItem(KEY,JSON.stringify(rec));records=load();wishlist=Array.isArray(data.wishlist)?data.wishlist:wishlist;persist();persistWishlist()}}catch(e){alert('Fichier de sauvegarde invalide.')}};reader.readAsText(file)}
 $('addBtn').onclick=()=>showForm();$('addSelectedBtn').onclick=addSelectedResults;$('clearSelectedBtn').onclick=()=>{selectedResultIndexes.clear();renderSearchResults()};$('cancelBtn').onclick=hideForm;$('saveBtn').onclick=save;$('lookupBtn').onclick=lookup;$('photoBtn').onclick=()=>$('photoFile').click();$('photoFile').onchange=e=>{choosePhoto(e.target.files[0]);e.target.value=''};$('cover').addEventListener('input',e=>updatePhotoPreview(e.target.value));$('lookup').addEventListener('keydown',e=>{if(e.key==='Enter')lookup()});$('album').addEventListener('keydown',e=>{if(e.key==='Enter')$('artist').focus()});$('filter').oninput=render;$('sort').onchange=render;$('exportBtn').onclick=exportExcel;$('backupBtn').onclick=exportBackup;$('toWishlistBtn').onclick=addToWishlistFromForm;$('wishlistBtn').onclick=()=>{$('wishlistPanel').style.display=$('wishlistPanel').style.display==='none'?'block':'none';renderWishlist()};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>e.target.files[0]&&importData(e.target.files[0]);$('detailClose').onclick=()=>$('detail').close();

@@ -1,6 +1,6 @@
-VINYLOTHÈQUE — VERSION 7
+VINYLOTHÈQUE — VERSION 8
 
-NOUVEAUTÉS V7
+NOUVEAUTÉS V8
 - En-tête, statistiques, boutons et recherche conservés en haut de l’écran.
 - Défilement indépendant de la collection : seule la liste des vinyles défile.
 - Collection regroupée automatiquement par artiste/groupe, avec un titre et le nombre de disques pour chaque groupe.
@@ -10,7 +10,9 @@ NOUVEAUTÉS V7
 - Après l’ajout manuel d’un nouvel album, retour à la collection.
 - Compteur des résultats de recherche, incluant les exemplaires présents.
 - Sauvegarde JSON nommée automatiquement au format exact : vinylotheque_JJ-MM-AAAA_HHhMM.json.
-- Cache du service worker renommé en vinylotheque-v7 pour forcer la mise à jour des fichiers.
+- Export Excel retravaillé : fichier .xlsx avec logo, couleurs, tableaux lisibles, filtres, volets figés et onglets par artiste.
+- Le fichier Excel reprend le nommage des sauvegardes JSON : vinylotheque_JJ-MM-AAAA_HHhMM.xlsx.
+- Cache du service worker renommé en vinylotheque-v8 pour forcer la mise à jour des fichiers.
 
 POUR LES POCHETTES ET LES DONNÉES
 - Les photos choisies dans la galerie sont compressées puis enregistrées dans les données locales de l’application.
