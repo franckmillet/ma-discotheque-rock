@@ -38,3 +38,7 @@ FONCTIONS CONSERVÉES
 - Ajout multiple depuis les résultats de recherche.
 - Export Excel et liste des albums recherchés.
 - Gestion des prêts, modification et suppression des fiches.
+
+V11 — Google Cloud Vision
+Avant publication, remplacer REMPLACER_PAR_LA_CLE_WEB_FIREBASE dans firebase-config.json par la clé web déjà utilisée dans connexion-test.html. Ne jamais utiliser une clé privée de compte de service.
+Publier également firebase-config.json à la racine du dépôt. Le scanner permet de se connecter, photographier/importer puis déclencher explicitement une analyse. La jauge est alimentée par le serveur. Les suggestions lancent une recherche catalogue, puis la fiche reste à valider manuellement. La saisie manuelle reste disponible sans connexion.

@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v10.2-scanner';
+const CACHE='vinylotheque-v11-vision';
 const FILES=[
   './',
   './index.html',
@@ -19,7 +19,7 @@ self.addEventListener('activate', event => {
   );
 });
 self.addEventListener('fetch', event => {
-  if (event.request.method === 'GET' && new URL(event.request.url).origin === location.origin) {
+  if (!new URL(event.request.url).pathname.endsWith('/firebase-config.json') && event.request.method === 'GET' && new URL(event.request.url).origin === location.origin) {
     event.respondWith(
       caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
         if (response.ok) {
