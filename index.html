@@ -50,10 +50,11 @@ header{position:relative;padding-right:60px}.app-version{position:absolute;top:8
 #updateNotice[hidden]{display:none}#updateNotice{position:fixed;bottom: max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:9999;background:#191c23;border:1px solid var(--red);border-radius:15px;padding:18px;box-shadow:0 8px 40px #000b}#updateNotice h2{margin:0 0 8px;font-size:18px}#updateNotice p{margin:0 0 12px}#updateNotice .btn{width:100%;margin-top:7px}
 .last-added{margin-top:7px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}.last-added-label{color:var(--red2);font-weight:650}.last-added-value{color:var(--txt);font-weight:600}
 #updateBadge[hidden]{display:none}#updateBadge{display:block;margin-top:8px;padding:6px 10px;font-size:12px;background:#b91c1c;color:white;border:1px solid #ef4444;border-radius:8px;cursor:pointer}
+#iggyOpen{display:block;margin-top:8px;width:min(100%,320px);text-align:center}#iggyOpen svg,#iggyNext svg{vertical-align:middle;margin-right:5px}#iggyDialog{width:min(440px,calc(100% - 24px));max-height:90dvh;overflow:auto;text-align:center;background:#171717;color:var(--txt);border:1px solid #444;border-radius:16px;padding:20px}#iggyDialog::backdrop{background:#000b}#iggyDialog h2{color:var(--red2);margin:0 0 16px}#iggyCover{display:block;width:min(240px,100%);aspect-ratio:1;object-fit:contain;margin:0 auto 12px;border-radius:8px}#iggyCover[hidden],#iggyPlaceholder[hidden],#iggyInfo[hidden]{display:none}#iggyPlaceholder{font-size:64px;margin:12px auto}#iggyArtist{font-size:22px;font-weight:700}#iggyAlbum{font-size:16px;font-weight:600}#iggyDialog .btn{display:block;width:100%;margin-top:9px}#iggyClose{background:transparent;border-color:transparent}
 </style>
 </head>
 <body>
-<header><div class="brand"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div></div><span class="app-version">V12.1</span><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><button id="updateBadge" type="button" hidden>Mise à jour disponible</button></header>
+<header><div class="brand"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div></div><span class="app-version">V13</span><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><button id="updateBadge" type="button" hidden>Mise à jour disponible</button><button class="btn primary" id="iggyOpen" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3-2 4-4m4-4c1-1 2-2 4-2h3m-4-4 4 4-4 4"/></svg> Qu’est-ce qu’on écoute ?</button></header>
 <main>
 <section class="stats">
  <div class="stat"><b id="count">0</b><small>Disques</small></div>
@@ -97,6 +98,7 @@ header{position:relative;padding-right:60px}.app-version{position:absolute;top:8
 <footer>VINYLOTHÈQUE • Tes disques, ton inventaire. Les données restent sur ton appareil.</footer>
 <dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="close" id="detailClose">×</button></div><div id="detailBody"></div></dialog>
 <dialog id="scanner"><div class="toolbar"><h2>Scanner une pochette</h2><button class="btn" id="scanClose">Fermer ×</button></div><div class="scan-format-buttons" role="group" aria-label="Format du disque"><button type="button" class="btn" data-format="33 tours" aria-pressed="true">33 TOURS</button><button type="button" class="btn" data-format="45 tours" aria-pressed="false">45 TOURS</button></div><div id="scanStage"><video id="scanVideo" autoplay muted playsinline></video><img id="scanPreview" hidden alt="Photo capturée"><svg id="scanFrames" viewBox="0 0 320 320"><rect id="scanFrame" x="12" y="12" width="296" height="296" fill="none" stroke="#378bff" stroke-width="3"/><text id="scanFrameLabel" x="160" y="29" text-anchor="middle" fill="#378bff" font-weight="bold">33 TOURS</text></svg></div><p class="hint">Centrez la pochette dans le cadre.</p><div class="toolbar"><button class="btn" id="scanImport">Importer une photo</button><input type="file" accept="image/*" id="scanFile" hidden><button class="btn primary" id="scanCapture">● Photographier</button><button class="btn" id="scanRetry">Reprendre</button></div><button class="btn primary" id="visionAnalyze" hidden>Analyser la pochette</button><div id="visionAccount"><button class="btn" id="visionLogin">Se connecter avec Google</button> <button class="btn" id="visionLogout" hidden>Déconnexion</button><p id="visionQuota" aria-live="polite">Quota : connexion requise</p><div style="height:10px;background:#22c55e;border-radius:8px;overflow:hidden" id="visionGauge" hidden><div id="visionUsed" style="height:100%;width:0;background:#dc2626"></div></div></div><p id="scanStatus" aria-live="polite"></p><div class="coverSearch"><input id="scanQuery" placeholder="Artiste ou titre détecté (modifiable)"><button class="btn" id="scanSearch">Chercher</button></div><div id="scanResults"></div><button class="btn" id="scanManual">Continuer manuellement avec la photo</button></dialog>
+<dialog id="iggyDialog" aria-labelledby="iggyTitle"><h2 id="iggyTitle">Le choix d'Iggy 🤘</h2><p id="iggyEmpty" hidden></p><div id="iggyInfo"><img id="iggyCover" alt="Pochette du disque" hidden><div id="iggyPlaceholder" hidden>♫</div><div id="iggyArtist"></div><div id="iggyAlbum"></div><p class="hint" id="iggyMeta"></p></div><button class="btn primary" id="iggyListen" type="button">✓ C'est parti, j'écoute !</button><button class="btn" id="iggyNext" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3-2 4-4m4-4c1-1 2-2 4-2h3m-4-4 4 4-4 4"/></svg> Proposer un autre disque</button><button class="btn" id="iggyClose" type="button">Fermer</button></dialog>
 <script>
 const KEY='ma-discotheque-rock-v1', WISH_KEY='ma-discotheque-rock-wishlist-v1', LAST_FORMAT_KEY='vinylotheque-last-format-v1';
 let records=load(), wishlist=loadWishlist(), editing=null, selectedCover='', lastMBResults=[], lastSearchItems=[], selectedResultIndexes=new Set();
@@ -350,5 +352,24 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     } catch(e) {console.warn('Mise à jour indisponible',e);}
   });
 }
+
+let iggyPrevious=null;
+function iggyPick(){
+ const available=records.filter(r=>!String(r.loanedTo||'').trim());
+ const empty=!available.length;
+ $('iggyEmpty').hidden=!empty;$('iggyInfo').hidden=empty;$('iggyListen').hidden=empty;$('iggyNext').hidden=empty;
+ $('iggyListen').style.display=empty?'none':'';$('iggyNext').style.display=empty?'none':'';
+ if(empty){$('iggyEmpty').textContent=records.length?'Tous tes disques sont prêtés.':'Ajoute un disque à ta collection pour commencer.';return;}
+ const alternatives=available.filter(r=>r.id!==iggyPrevious);
+ const pool=alternatives.length?alternatives:available;
+ const r=pool[Math.floor(Math.random()*pool.length)];iggyPrevious=r.id;
+ $('iggyArtist').textContent=r.artist||'Sans artiste';$('iggyAlbum').textContent=r.album||'Sans titre';$('iggyMeta').textContent=[r.year,r.format].filter(Boolean).join(' • ');
+ const img=$('iggyCover'),placeholder=$('iggyPlaceholder');img.onerror=()=>{img.hidden=true;placeholder.hidden=false;};img.hidden=!r.cover;placeholder.hidden=!!r.cover;if(r.cover)img.src=r.cover;else img.removeAttribute('src');
+ $('iggyNext').disabled=available.length<2;
+}
+$('iggyOpen').onclick=()=>{iggyPick();$('iggyDialog').showModal();};
+$('iggyNext').onclick=iggyPick;
+$('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
+
 </script>
 <aside id="updateNotice" hidden role="region" aria-label="Mise à jour de Vinylothèque"><h2>Nouvelle version disponible</h2><p id="updateStatus" aria-live="polite">Une mise à jour de Vinylothèque est prête. Enregistre toute fiche en cours avant de continuer. Ta collection enregistrée sera conservée.</p><button class="btn primary" id="updateApply" type="button">Mettre à jour maintenant</button><button class="btn" id="updateLater" type="button">Plus tard</button></aside></body></html>
