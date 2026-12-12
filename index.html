@@ -48,10 +48,11 @@ header{position:relative;padding-right:60px}.app-version{position:absolute;top:8
 #visionAnalyze{display:block;width:min(100%,480px);margin:12px auto 16px;padding:15px 18px;font-size:16px;text-align:center}#visionAnalyze[hidden]{display:none}#visionAnalyze:disabled{opacity:.6;cursor:wait}
 
 #updateNotice[hidden]{display:none}#updateNotice{position:fixed;bottom: max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));z-index:9999;background:#191c23;border:1px solid var(--red);border-radius:15px;padding:18px;box-shadow:0 8px 40px #000b}#updateNotice h2{margin:0 0 8px;font-size:18px}#updateNotice p{margin:0 0 12px}#updateNotice .btn{width:100%;margin-top:7px}
+.last-added{margin-top:7px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}.last-added-label{color:var(--red2);font-weight:650}.last-added-value{color:var(--txt);font-weight:600}
 </style>
 </head>
 <body>
-<header><div class="brand"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div></div><span class="app-version">V11.3</span></header>
+<header><div class="brand"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div></div><span class="app-version">V12</span><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div></header>
 <main>
 <section class="stats">
  <div class="stat"><b id="count">0</b><small>Disques</small></div>
@@ -109,6 +110,8 @@ function persistWishlist(){localStorage.setItem(WISH_KEY,JSON.stringify(wishlist
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(n){return Number(n||0).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})}
 function render(){
+ const latest=records.reduce((best,r)=>!best || (Number(r.created)||0)>=(Number(best.created)||0)?r:best,null);
+ $('lastAdded').textContent=latest?`${latest.artist||'Sans artiste'} – ${latest.album||'Sans titre'}`:'Aucun disque';
  $('count').textContent=records.length;
  $('artists').textContent=new Set(records.map(r=>(r.artist||'').trim().toLocaleLowerCase('fr'))).size;
  $('loaned').textContent=records.filter(r=>(r.loanedTo||'').trim()).length;
