@@ -32,15 +32,37 @@ const provider = new GoogleAuthProvider();
 
 document.getElementById("connexion").onclick = async () => {
   try {
-    await signInWithPopup(auth, provider);
-    document.getElementById("resultat").textContent =
-      "Connexion réussie !";
+    const connexion = await signInWithPopup(auth, provider);
+    const token = await connexion.user.getIdToken();
+
+    const reponse = await fetch(
+      "https://vinylotheque-vision-391571382254.europe-west9.run.app",
+      {
+        method: "GET",
+        headers: {
+          Authorization: "Bearer " + token
+        }
+      }
+    );
+
+    const data = await reponse.json();
+
+    if (!reponse.ok) {
+      throw new Error(data.erreur || "Erreur serveur");
+    }
+
+    document.getElementById("resultat").innerText =
+      "Connexion réussie !\n" +
+      "Analyses effectuées : " + data.analyses + "\n" +
+      "Limite mensuelle : " + data.limite + "\n" +
+      "Analyses restantes : " + data.restantes;
+
   } catch (e) {
     document.getElementById("resultat").textContent =
       "Erreur : " + e.message;
   }
 };
 </script>
-
+  
 </body>
 </html>
