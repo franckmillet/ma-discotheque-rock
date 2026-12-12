@@ -244,7 +244,7 @@ async function exportExcel(){
   const setWidths=(ws,widths)=>widths.forEach((w,i)=>ws.getColumn(i+1).width=w);
   function addBrand(ws,lastCol,title,subtitle){
    for(let r=1;r<=3;r++){ws.getRow(r).height=r===1?24: r===2?24:18;for(let c=1;c<=lastCol;c++)ws.getCell(r,c).fill={type:'pattern',pattern:'solid',fgColor:{argb:palette.dark}}}
-   if(logoId!==null)ws.addImage(logoId,{tl:{col:0.18,row:0.18},br:{col:2.05,row:2.82}});
+   if(logoId!==null)ws.addImage(logoId,{tl:{col:0.22,row:0.18},ext:{width:48,height:48}});
    ws.mergeCells(1,3,2,lastCol);const t=ws.getCell(1,3);t.value=title;t.font={name:'Aptos Display',size:22,bold:true,color:{argb:palette.white}};t.alignment={vertical:'middle',horizontal:'left'};
    ws.mergeCells(3,3,3,lastCol);const sub=ws.getCell(3,3);sub.value=subtitle;sub.font={name:'Aptos',size:10,italic:true,color:{argb:palette.gold}};sub.alignment={vertical:'middle'};
   }
@@ -253,22 +253,22 @@ async function exportExcel(){
   function addTable(ws,headers,rows,headerRow,widths){const h=ws.getRow(headerRow);headers.forEach((v,i)=>h.getCell(i+1).value=v);styleHeader(h);rows.forEach((values,i)=>values.forEach((v,j)=>ws.getRow(headerRow+i+1).getCell(j+1).value=v));styleBody(ws,headerRow+1,headerRow+rows.length,headers.length);setWidths(ws,widths);if(rows.length)ws.autoFilter={from:{row:headerRow,column:1},to:{row:headerRow+rows.length,column:headers.length}};}
   const headers=['Album','Artiste','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'];
   const rows=records.map(r=>[r.album||'',r.artist||'',r.year||'',r.labelName||'',r.format||'33 tours',r.pressing||'',r.catalog||'',r.loanedTo||'']);
+  const sheetNames=['Récapitulatif'];
   const summary=wb.addWorksheet('Récapitulatif');addBrand(summary,8,'VINYLOTHÈQUE','CATALOGUE PERSONNEL • EXPORT DE COLLECTION');
   const stats=[['DISQUES',records.length],['ARTISTES',new Set(records.map(r=>(r.artist||'').trim().toLocaleLowerCase('fr')).filter(Boolean)).size],['33 TOURS',records.filter(r=>(r.format||'33 tours')==='33 tours').length],['45 TOURS',records.filter(r=>r.format==='45 tours').length],['PRÊTÉS',records.filter(r=>(r.loanedTo||'').trim()).length]];
   stats.forEach((x,i)=>{const col=[1,2,4,6,8][i];summary.getCell(5,col).value=x[0];summary.getCell(5,col).font={bold:true,size:9,color:{argb:palette.red}};summary.getCell(6,col).value=x[1];summary.getCell(6,col).font={bold:true,size:16,color:{argb:palette.dark}};summary.getCell(6,col).alignment={horizontal:'left'};});
   addTable(summary,headers,rows,8,[32,25,11,22,15,27,25,22]);summary.views=[{state:'frozen',ySplit:8}];
   const groups={};for(const r of records){const name=(r.artist||'Sans artiste').trim();(groups[name]??=[]).push([r.album||'',r.year||'',r.labelName||'',r.format||'33 tours',r.pressing||'',r.catalog||'',r.loanedTo||'']);}
   // Excel traite les noms de feuilles sans distinguer majuscules/minuscules.
-  // Réserver aussi les noms des feuilles fixes et garantir l'unicité après nettoyage/troncature.
-  const usedSheetNames=new Set(['récapitulatif'.toLocaleLowerCase('fr'),'albums recherchés'.toLocaleLowerCase('fr')]);
-  function uniqueSheetName(raw){
-   const cleaned=String(raw||'Artiste').replace(/[\\/?*\[\]:]/g,' ').replace(/\s+/g,' ').trim()||'Artiste';
-   const base=cleaned.slice(0,31);let candidate=base;let n=2;
-   while(usedSheetNames.has(candidate.toLocaleLowerCase('fr'))){const suffix=' '+n++;candidate=base.slice(0,31-suffix.length)+suffix;}
-   usedSheetNames.add(candidate.toLocaleLowerCase('fr'));return candidate;
-  }
-  for(const [artist,data] of Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0],'fr'))){const name=uniqueSheetName(artist);const ws=wb.addWorksheet(name);addBrand(ws,7,artist.toLocaleUpperCase('fr'),`${data.length} EXEMPLAIRE${data.length>1?'S':''} DANS LA COLLECTION`);addTable(ws,['Album','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'],data,5,[34,11,23,15,27,25,22]);ws.views=[{state:'frozen',ySplit:6}];}
-  if(wishlist.length){const ws=wb.addWorksheet('Albums recherchés');addBrand(ws,5,'ALBUMS RECHERCHÉS','LISTE DES VINYLES À TROUVER');const wishRows=wishlist.map(w=>[w.album||'',w.artist||'',w.year||'',w.labelName||'',w.format||'33 tours']);addTable(ws,['Album','Artiste','Année','Label','Format'],wishRows,5,[34,26,12,24,16]);ws.views=[{state:'frozen',ySplit:6}];}
+  const usedSheetNames=new Set(['récapitulatif'.toLocaleLowerCase('fr'),'albums recherchés'.toLocaleLowerCase('fr'),'navigation']);
+  function uniqueSheetName(raw){const cleaned=String(raw||'Artiste').replace(/[\\/?*\[\]:]/g,' ').replace(/\s+/g,' ').trim()||'Artiste';const base=cleaned.slice(0,31);let candidate=base;let n=2;while(usedSheetNames.has(candidate.toLocaleLowerCase('fr'))){const suffix=' '+n++;candidate=base.slice(0,31-suffix.length)+suffix;}usedSheetNames.add(candidate.toLocaleLowerCase('fr'));return candidate;}
+  for(const [artist,data] of Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0],'fr'))){const name=uniqueSheetName(artist);sheetNames.push(name);const ws=wb.addWorksheet(name);addBrand(ws,7,artist.toLocaleUpperCase('fr'),`${data.length} EXEMPLAIRE${data.length>1?'S':''} DANS LA COLLECTION`);addTable(ws,['Album','Année','Label','Format','Pressage / édition','Référence catalogue','Prêté à'],data,5,[34,11,23,15,27,25,22]);ws.views=[{state:'frozen',ySplit:6}];}
+  if(wishlist.length){const wishName=uniqueSheetName('Albums recherchés');sheetNames.push(wishName);const ws=wb.addWorksheet(wishName);addBrand(ws,5,'ALBUMS RECHERCHÉS','LISTE DES VINYLES À TROUVER');const wishRows=wishlist.map(w=>[w.album||'',w.artist||'',w.year||'',w.labelName||'',w.format||'33 tours']);addTable(ws,['Album','Artiste','Année','Label','Format'],wishRows,5,[34,26,12,24,16]);ws.views=[{state:'frozen',ySplit:6}];}
+  // Source masquée pour alimenter la liste déroulante de navigation.
+  const nav=wb.addWorksheet('Navigation');nav.state='veryHidden';nav.getCell('A1').value='Feuilles';sheetNames.forEach((name,i)=>nav.getCell(i+2,1).value=name);
+  wb.definedNames.add(`'Navigation'!$A$2:$A$${sheetNames.length+1}`,'FeuillesVinylotheque');
+  function addSheetNavigation(ws){ws.getCell('A4').value='ALLER À :';ws.getCell('A4').font={bold:true,color:{argb:palette.gold},size:9};const choice=ws.getCell('B4');choice.value=ws.name;choice.dataValidation={type:'list',allowBlank:false,formulae:['=FeuillesVinylotheque'],showErrorMessage:true,errorTitle:'Feuille inconnue',error:'Choisis une feuille dans la liste.'};choice.fill={type:'pattern',pattern:'solid',fgColor:{argb:palette.cream}};choice.font={bold:true,color:{argb:palette.dark},size:10};choice.border={bottom:{style:'thin',color:{argb:palette.gold}}};const link=ws.getCell('C4');link.value={formula:'HYPERLINK("#\'"&B4&"\'!A1","OUVRIR →")'};link.font={bold:true,color:{argb:palette.red},underline:true,size:9};link.alignment={horizontal:'left'};}
+  wb.worksheets.filter(ws=>ws.name!=='Navigation').forEach(addSheetNavigation);
   const buffer=await wb.xlsx.writeBuffer();const blob=new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`vinylotheque_${stamp()}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
  }catch(err){console.error('Export Excel Vinylothèque :',err);alert('Échec de l’export Excel : '+(err?.message||String(err))+'\n\nOuvre la console du navigateur (F12) si le problème persiste.');}
  finally{btn.disabled=false;btn.textContent=oldText}
