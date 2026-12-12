@@ -15,7 +15,19 @@ Se connecter avec Google
 </button>
 
 <p id="resultat"></p>
+<hr>
 
+<h2>Test de reconnaissance de pochette</h2>
+
+<input type="file" id="photo" accept="image/*">
+
+<br><br>
+
+<button id="analyser" style="padding:15px;cursor:pointer">
+Analyser la pochette
+</button>
+
+<pre id="analyse-resultat" style="white-space:pre-wrap"></pre>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -60,6 +72,71 @@ document.getElementById("connexion").onclick = async () => {
   } catch (e) {
     document.getElementById("resultat").textContent =
       "Erreur : " + e.message;
+  }
+};
+  document.getElementById("analyser").onclick = async () => {
+  const zone = document.getElementById("analyse-resultat");
+  const bouton = document.getElementById("analyser");
+  const fichier = document.getElementById("photo").files[0];
+
+  if (!auth.currentUser) {
+    zone.textContent = "Connecte-toi avec Google.";
+    return;
+  }
+
+  if (!fichier) {
+    zone.textContent = "Sélectionne une photo.";
+    return;
+  }
+
+  if (fichier.size > 5000000) {
+    zone.textContent = "Photo trop volumineuse (5 Mo maximum).";
+    return;
+  }
+
+  bouton.disabled = true;
+  zone.textContent = "Analyse en cours...";
+
+  try {
+    const token = await auth.currentUser.getIdToken();
+
+    const image = await new Promise((resolve, reject) => {
+      const lecteur = new FileReader();
+      lecteur.onload = () => resolve(lecteur.result.split(",")[1]);
+      lecteur.onerror = reject;
+      lecteur.readAsDataURL(fichier);
+    });
+
+    const reponse = await fetch(
+      "https://vinylotheque-vision-391571382254.europe-west9.run.app",
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ image })
+      }
+    );
+
+    const data = await reponse.json();
+
+    if (!reponse.ok) {
+      throw new Error(data.erreur || "Erreur serveur");
+    }
+
+    zone.textContent = JSON.stringify(data, null, 2);
+
+    document.getElementById("resultat").innerText =
+      "Connexion réussie !\n" +
+      "Analyses effectuées : " + data.analyses + "\n" +
+      "Limite mensuelle : " + data.limite + "\n" +
+      "Analyses restantes : " + data.restantes;
+
+  } catch (e) {
+    zone.textContent = "Erreur : " + e.message;
+  } finally {
+    bouton.disabled = false;
   }
 };
 </script>
