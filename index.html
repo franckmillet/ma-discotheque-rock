@@ -33,7 +33,7 @@ dialog{background:#171a20;color:var(--txt);border:1px solid #444;border-radius:1
 /* Formulaire d'ajout en plein écran */
 #formPanel.form-fullscreen{
  position:fixed!important;inset:0!important;z-index:10000!important;
- width:100vw!important;height:100dvh!important;max-width:none!important;
+ width:100vw!important;height:100dvh!important;max-height:none!important;max-width:none!important;
  margin:0!important;border:0!important;border-radius:0!important;
  padding:18px max(16px,calc((100vw - 1100px)/2)) 28px!important;
  overflow-y:auto!important;overscroll-behavior:contain;
@@ -64,6 +64,10 @@ dialog{background:#171a20;color:var(--txt);border:1px solid #444;border-radius:1
  <select id="sort"><option value="artist">Artiste A → Z</option><option value="album">Album A → Z</option><option value="year">Année</option><option value="recent">Ajout récent</option></select>
 </div>
 <div id="resultCount" class="hint" aria-live="polite"></div>
+
+<section class="panel" id="wishlistPanel" style="display:none"><h2>Albums recherchés</h2><p class="hint">Ta liste des albums à trouver. Quand tu en achètes un, ajoute-le à ta collection.</p><div id="wishlistList"></div></section>
+<div id="collection" class="collection" aria-label="Collection de vinyles"></div>
+</main>
 <section class="panel" id="formPanel">
  <h2 id="formTitle">Ajouter un disque</h2>
  <div class="formgrid">
@@ -81,9 +85,6 @@ dialog{background:#171a20;color:var(--txt);border:1px solid #444;border-radius:1
  <div class="toolbar"><button class="btn primary" id="saveBtn">Enregistrer le disque</button><button class="btn" id="toWishlistBtn">♥ Ajouter aux albums recherchés</button><button class="btn" id="cancelBtn">Fermer</button></div>
  <p class="hint">Les informations et les pochettes sont conservées sur cet appareil. Les photos sont compressées pour limiter la place utilisée. Fais régulièrement un export de sauvegarde.</p>
 </section>
-<section class="panel" id="wishlistPanel" style="display:none"><h2>Albums recherchés</h2><p class="hint">Ta liste des albums à trouver. Quand tu en achètes un, ajoute-le à ta collection.</p><div id="wishlistList"></div></section>
-<div id="collection" class="collection" aria-label="Collection de vinyles"></div>
-</main>
 <footer>VINYLOTHÈQUE • Tes disques, ton inventaire. Les données restent sur ton appareil.</footer>
 <dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="close" id="detailClose">×</button></div><div id="detailBody"></div></dialog>
 <script>
@@ -121,8 +122,8 @@ function showForm(r=null){
  ['album','artist','year','format','pressing','labelName','catalog','loanedTo'].forEach(k=>$(k).value=r?.[k]??(k==='format'?lastFormat:''));
  // Compatibilité avec les anciennes fiches V2 : on conserve leur pressage dans le nouveau champ dédié.
  if(r && r.format && !['33 tours','45 tours'].includes(r.format)){$('pressing').value=r.format;$('format').value=/45/.test(r.format)?'45 tours':'33 tours';}
- $('cover').value=selectedCover;$('lookup').value='';updatePhotoPreview(selectedCover);$('formPanel').scrollIntoView({behavior:'smooth',block:'start'});
- if(!r)setTimeout(()=>$('lookup').focus(),250);
+ $('cover').value=selectedCover;$('lookup').value='';updatePhotoPreview(selectedCover);$('formPanel').scrollTop=0;
+ if(!r && matchMedia('(pointer:fine)').matches)setTimeout(()=>{if($('formPanel').classList.contains('form-fullscreen'))$('lookup').focus({preventScroll:true})},250);
 }
 function hideForm(){$('formPanel').style.display='none';$('formPanel').classList.remove('form-fullscreen');editing=null}
 function editRecord(id){let r=records.find(x=>x.id===id);if(r)showForm(r)}
@@ -252,7 +253,7 @@ async function exportExcel(){
   const palette={red:'A31320',red2:'C51E2B',dark:'17191F',dark2:'242731',gold:'D8B56D',cream:'F7F1E8',muted:'D9D5D0',white:'FFFFFF',line:'D8C7B5',alt:'F4ECE5',green:'E5F0E7'};
   let logoId=null;
   try{const response=await fetch('./logo-header.png');if(response.ok){const blob=await response.blob();const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});logoId=wb.addImage({base64:data,extension:'png'});}}catch(e){console.warn('Logo non intégré à l’export Excel',e)}
-  const exportDate=new Date();const stamp=()=>{const d=exportDate,pad=n=>String(n).padStart(2,'0');return `${pad(d.getDate())}-${pad(d.getMonth()+1)}-${d.getFullYear()}_${pad(d.getHours())}h${pad(d.getMinutes())}`};const exportLabel=`Exporté le : ${String(exportDate.getDate()).padStart(2,'0')}/${String(exportDate.getMonth()+1).padStart(2,'0')}/${exportDate.getFullYear()} à ${String(exportDate.getHours()).padStart(2,'0')}h${String(exportDate.getMinutes()).padStart(2,'0')}`;
+  const exportDate=new Date();const stamp=()=>{const d=exportDate,pad=n=>String(n).padStart(2,'0');return `${pad(d.getDate())}-${pad(d.getMonth()+1)}-${d.getFullYear()}_${pad(d.getHours())}h${pad(d.getMinutes())}`};const exportLabel=`Vinylothèque exportée le : ${String(exportDate.getDate()).padStart(2,'0')}/${String(exportDate.getMonth()+1).padStart(2,'0')}/${exportDate.getFullYear()} à ${String(exportDate.getHours()).padStart(2,'0')}h${String(exportDate.getMinutes()).padStart(2,'0')}`;
   const setWidths=(ws,widths)=>widths.forEach((w,i)=>ws.getColumn(i+1).width=w);
   function addBrand(ws,lastCol,title,subtitle){
    for(let r=1;r<=3;r++){ws.getRow(r).height=r===1?24: r===2?24:18;for(let c=1;c<=lastCol;c++)ws.getCell(r,c).fill={type:'pattern',pattern:'solid',fgColor:{argb:palette.dark}}}
@@ -279,7 +280,7 @@ async function exportExcel(){
   // Source masquée pour alimenter la liste déroulante de navigation.
   const nav=wb.addWorksheet('Navigation');nav.state='veryHidden';nav.getCell('A1').value='Feuilles';sheetNames.forEach((name,i)=>nav.getCell(i+2,1).value=name);
   wb.definedNames.add(`'Navigation'!$A$2:$A$${sheetNames.length+1}`,'FeuillesVinylotheque');
-  function addSheetNavigation(ws){const exported=ws.getCell('D4');exported.value=exportLabel;exported.font={italic:true,color:{argb:palette.muted},size:9};exported.alignment={horizontal:'left'};ws.getCell('A4').value='ALLER À :';ws.getCell('A4').font={bold:true,color:{argb:palette.gold},size:9};const choice=ws.getCell('B4');choice.value=ws.name;choice.dataValidation={type:'list',allowBlank:false,formulae:['=FeuillesVinylotheque'],showErrorMessage:true,errorTitle:'Feuille inconnue',error:'Choisis une feuille dans la liste.'};choice.fill={type:'pattern',pattern:'solid',fgColor:{argb:palette.cream}};choice.font={bold:true,color:{argb:palette.dark},size:10};choice.border={bottom:{style:'thin',color:{argb:palette.gold}}};const link=ws.getCell('C4');link.value={formula:'HYPERLINK("#\'"&B4&"\'!A1","OUVRIR →")'};link.font={bold:true,color:{argb:palette.red},underline:true,size:9};link.alignment={horizontal:'left'};}
+  function addSheetNavigation(ws){ws.mergeCells('D4:E4');const exported=ws.getCell('D4');exported.value=exportLabel;exported.font={bold:true,size:9,color:{argb:palette.red}};exported.alignment={horizontal:'left'};ws.getCell('A4').value='ALLER À :';ws.getCell('A4').font={bold:true,color:{argb:palette.gold},size:9};const choice=ws.getCell('B4');choice.value=ws.name;choice.dataValidation={type:'list',allowBlank:false,formulae:['=FeuillesVinylotheque'],showErrorMessage:true,errorTitle:'Feuille inconnue',error:'Choisis une feuille dans la liste.'};choice.fill={type:'pattern',pattern:'solid',fgColor:{argb:palette.cream}};choice.font={bold:true,color:{argb:palette.dark},size:10};choice.border={bottom:{style:'thin',color:{argb:palette.gold}}};const link=ws.getCell('C4');link.value={formula:'HYPERLINK("#\'"&B4&"\'!A1","OUVRIR →")'};link.font={bold:true,color:{argb:palette.red},underline:true,size:9};link.alignment={horizontal:'left'};}
   wb.worksheets.filter(ws=>ws.name!=='Navigation').forEach(addSheetNavigation);
   const buffer=await wb.xlsx.writeBuffer();const blob=new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`vinylotheque_${stamp()}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
  }catch(err){console.error('Export Excel Vinylothèque :',err);alert('Échec de l’export Excel : '+(err?.message||String(err))+'\n\nOuvre la console du navigateur (F12) si le problème persiste.');}
