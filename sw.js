@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v20.1-catalog-cover-quota-r1';
+const CACHE='vinylotheque-v20.2-search-fixed-scan-r1';
 const FILES=[
   './',
   './index.html',
