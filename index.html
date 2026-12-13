@@ -85,6 +85,10 @@ main>.stats{margin:5px 0 7px;gap:8px;grid-template-columns:repeat(3,160px);flex:
 main>.filters{margin:4px 0 5px;flex:none}main>.filters input{padding:8px 10px}main>.filters .sort-wrap{padding:6px 10px}main>.last-added{margin:3px 0 8px}
 }
 @media(max-width:520px){footer .footer-version{bottom:calc(7px + env(safe-area-inset-bottom,0px));right:8px}}
+/* V15.5 : dernier disque dans le pied de page et statistiques mobiles compactes */
+footer .last-added{margin:0;font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:699px){main>.stats{margin:4px 0 5px;gap:4px;flex:none}main>.stats .stat{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 3px;border-radius:10px;min-width:0}main>.stats .stat b{font-size:15px;line-height:1.2}main>.stats .stat small{font-size:9px;letter-spacing:0;line-height:1.15;text-transform:none}}
+@media(max-width:520px){footer .last-added{font-size:10px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}footer{height:calc(40px + env(safe-area-inset-bottom,0px));padding:4px 48px calc(5px + env(safe-area-inset-bottom,0px)) 8px;display:flex;align-items:center;justify-content:center}}
 </style>
 </head>
 <body>
@@ -110,7 +114,6 @@ main>.filters{margin:4px 0 5px;flex:none}main>.filters input{padding:8px 10px}ma
 </div>
 
 <section class="panel" id="wishlistPanel" style="display:none"><div class="screen-heading"><h2>Albums recherchés</h2><button class="btn" id="wishlistClose" type="button">Fermer ×</button></div><p class="hint">Ta liste des albums à trouver. Quand tu en achètes un, ajoute-le à ta collection.</p><div id="wishlistList"></div></section>
-<div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div>
 <div id="collection" class="collection" aria-label="Collection de vinyles"></div>
 </main>
 <section class="panel" id="formPanel">
@@ -130,7 +133,7 @@ main>.filters{margin:4px 0 5px;flex:none}main>.filters input{padding:8px 10px}ma
  
  <p class="hint">Les informations et les pochettes sont conservées sur cet appareil. Les photos sont compressées pour limiter la place utilisée. Fais régulièrement un export de sauvegarde.</p>
 </section>
-<footer>VINYLOTHÈQUE • Tes disques, ton inventaire. Les données restent sur ton appareil.<span class="app-version footer-version">V15.4</span></footer>
+<footer><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><span class="app-version footer-version">V15.5</span></footer>
 <dialog id="backupMenu"><div class="dialogtop"><h2>Gestion des sauvegardes</h2><button class="close" id="backupMenuClose" aria-label="Fermer">×</button></div><button class="btn primary" id="backupBtn">Sauvegarder</button><button class="btn" id="importBtn">Importer</button></dialog>
 <dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="close" id="detailClose">×</button></div><div id="detailBody"></div></dialog>
 <dialog id="scanner"><div class="toolbar"><h2>Scanner une pochette</h2><button class="btn" id="scanClose">Fermer ×</button></div><div class="scan-format-buttons" role="group" aria-label="Format du disque"><button type="button" class="btn" data-format="33 tours" aria-pressed="true">33 TOURS</button><button type="button" class="btn" data-format="45 tours" aria-pressed="false">45 TOURS</button></div><div id="scanStage"><video id="scanVideo" autoplay muted playsinline></video><img id="scanPreview" hidden alt="Photo capturée"><svg id="scanFrames" viewBox="0 0 320 320"><rect id="scanFrame" x="12" y="12" width="296" height="296" fill="none" stroke="#378bff" stroke-width="3"/><text id="scanFrameLabel" x="160" y="29" text-anchor="middle" fill="#378bff" font-weight="bold">33 TOURS</text></svg></div><p class="hint">Centrez la pochette dans le cadre.</p><div class="toolbar"><button class="btn" id="scanImport">Importer une photo</button><input type="file" accept="image/*" id="scanFile" hidden><button class="btn primary" id="scanCapture">● Photographier</button><button class="btn" id="scanRetry">Reprendre</button></div><button class="btn primary" id="visionAnalyze" hidden>Analyser la pochette</button><div id="visionAccount"><button class="btn" id="visionLogin">Se connecter avec Google</button> <button class="btn" id="visionLogout" hidden>Déconnexion</button><p id="visionQuota" aria-live="polite">Quota : connexion requise</p><div style="height:10px;background:#22c55e;border-radius:8px;overflow:hidden" id="visionGauge" hidden><div id="visionUsed" style="height:100%;width:0;background:#dc2626"></div></div></div><p id="scanStatus" aria-live="polite"></p><div class="coverSearch"><input id="scanQuery" placeholder="Artiste ou titre détecté (modifiable)"><button class="btn" id="scanSearch">Chercher</button></div><div id="scanResults"></div><button class="btn" id="scanManual">Continuer manuellement avec la photo</button></dialog>
