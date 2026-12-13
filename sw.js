@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v19-merge-r1';
+const CACHE='vinylotheque-v19.1-merge-ui-r1';
 const FILES=[
   './',
   './index.html',
