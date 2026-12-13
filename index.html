@@ -64,17 +64,18 @@ header{padding-right:18px}.brand{padding-right:0;gap:12px}.brand-actions{display
 /* V14.2 : actions sur une ligne et statistiques aérées */
 .add-toolbar{margin:6px 0 0}.add-toolbar #addBtn{width:100%}.stats{margin:12px 0}.main-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 6px}.main-toolbar #iggyOpen,.main-toolbar #wishlistBtn{width:100%;max-width:none;margin:0;min-width:0;white-space:normal;height:100%;text-align:center}.main-toolbar input[hidden]{display:none}
 @media(max-width:520px){.add-toolbar{margin:4px 0 0}.add-toolbar #addBtn{padding:8px 7px;font-size:12px}.stats{margin:10px 0}.main-toolbar{margin:0 0 4px;gap:5px}.main-toolbar #iggyOpen,.main-toolbar #wishlistBtn{padding:8px 5px;font-size:11px}.main-toolbar #iggyOpen svg{width:14px;height:14px;margin-right:2px}}
+.last-added{flex:none}
 </style>
 </head>
 <body>
-<header><div class="brand"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div><div class="brand-actions"><button class="btn primary icon-action" id="backupMenuBtn" aria-label="Gestion des sauvegardes" title="Gestion des sauvegardes"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg></button><button class="btn icon-action excel-action" id="exportBtn" aria-label="Exporter Excel" title="Exporter Excel"><svg aria-hidden="true" viewBox="0 0 32 32" width="26" height="26"><rect x="13" y="4" width="16" height="24" rx="2" fill="#33a66d"/><path d="M17 10H26 M17 16H26 M17 22H26 M21 7V25" stroke="white" stroke-opacity=".7"/><rect x="2" y="7" width="17" height="19" rx="2" fill="#107c41"/><path d="M7 12L14 21 M14 12L7 21" stroke="white" stroke-width="2.5"/></svg></button><span class="app-version">V14.2</span></div></div><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><button id="updateBadge" type="button" hidden>Mise à jour disponible</button></header>
+<header><div class="brand"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"><div><h1>Vinyl<span>othèque</span></h1><div class="tag">Rock • Vinyles • Collection</div></div><div class="brand-actions"><button class="btn primary icon-action" id="backupMenuBtn" aria-label="Gestion des sauvegardes" title="Gestion des sauvegardes"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg></button><button class="btn icon-action excel-action" id="exportBtn" aria-label="Exporter Excel" title="Exporter Excel"><svg aria-hidden="true" viewBox="0 0 32 32" width="26" height="26"><rect x="13" y="4" width="16" height="24" rx="2" fill="#33a66d"/><path d="M17 10H26 M17 16H26 M17 22H26 M21 7V25" stroke="white" stroke-opacity=".7"/><rect x="2" y="7" width="17" height="19" rx="2" fill="#107c41"/><path d="M7 12L14 21 M14 12L7 21" stroke="white" stroke-width="2.5"/></svg></button><span class="app-version">V14.2</span></div></div><button id="updateBadge" type="button" hidden>Mise à jour disponible</button></header>
 <main>
-<div class="toolbar add-toolbar"> <button class="btn primary" id="addBtn">＋ Ajouter un vinyle</button></div>
 <section class="stats">
  <div class="stat"><b id="count">0</b><small>Disques</small></div>
  <div class="stat"><b id="artists">0</b><small>Artistes</small></div>
  <div class="stat"><b id="loaned">0</b><small>Disques prêtés</small></div>
 </section>
+<div class="toolbar add-toolbar"> <button class="btn primary" id="addBtn">＋ Ajouter un vinyle</button></div>
 <div class="toolbar main-toolbar">
 
  
@@ -89,6 +90,7 @@ header{padding-right:18px}.brand{padding-right:0;gap:12px}.brand-actions{display
 </div>
 
 <section class="panel" id="wishlistPanel" style="display:none"><div class="screen-heading"><h2>Albums recherchés</h2><button class="btn" id="wishlistClose" type="button">Fermer ×</button></div><p class="hint">Ta liste des albums à trouver. Quand tu en achètes un, ajoute-le à ta collection.</p><div id="wishlistList"></div></section>
+<div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div>
 <div id="collection" class="collection" aria-label="Collection de vinyles"></div>
 </main>
 <section class="panel" id="formPanel">
