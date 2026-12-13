@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v17.6-ocr-r1';
+const CACHE='vinylotheque-v17.7-ocr-r1';
 const FILES=[
   './',
   './index.html',
