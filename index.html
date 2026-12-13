@@ -85,7 +85,7 @@ main>.stats{margin:5px 0 7px;gap:8px;grid-template-columns:repeat(3,160px);flex:
 main>.filters{margin:4px 0 5px;flex:none}main>.filters input{padding:8px 10px}main>.filters .sort-wrap{padding:6px 10px}main>.last-added{margin:3px 0 8px}
 }
 @media(max-width:520px){footer .footer-version{bottom:calc(7px + env(safe-area-inset-bottom,0px));right:8px}}
-/* V15.8 : dernier disque dans le pied de page et statistiques mobiles compactes */
+/* V16.0 : dernier disque dans le pied de page et statistiques mobiles compactes */
 footer .last-added{margin:0;font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:699px){main>.stats{margin:4px 0 5px;gap:4px;flex:none}main>.stats .stat{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 3px;border-radius:10px;min-width:0}main>.stats .stat b{font-size:15px;line-height:1.2}main>.stats .stat small{font-size:9px;letter-spacing:0;line-height:1.15;text-transform:none}}
 @media(max-width:520px){footer .last-added{font-size:10px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}footer{height:calc(40px + env(safe-area-inset-bottom,0px));padding:4px 48px calc(5px + env(safe-area-inset-bottom,0px)) 8px;display:flex;align-items:center;justify-content:center}}
@@ -107,7 +107,7 @@ footer .last-added{margin:0;font-size:11px;line-height:1.3;white-space:nowrap;ov
  
  <button class="btn" id="wishlistBtn">♥ Albums recherchés</button>
  <button class="btn primary" id="iggyOpen" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3-2 4-4m4-4c1-1 2-2 4-2h3m-4-4 4 4-4 4"/></svg> Qu’est-ce qu’on écoute ?</button>
- <input type="file" id="importFile" accept="application/json" hidden>
+ <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
 </div></div>
 <div class="filters">
  <input id="filter" placeholder="⌕ Rechercher dans ma collection…">
@@ -134,9 +134,9 @@ footer .last-added{margin:0;font-size:11px;line-height:1.3;white-space:nowrap;ov
  
  <p class="hint">Les informations et les pochettes sont conservées sur cet appareil. Les photos sont compressées pour limiter la place utilisée. Fais régulièrement un export de sauvegarde.</p>
 </section>
-<footer><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><span class="app-version footer-version">V15.8</span></footer>
-<dialog id="backupMenu"><div class="dialogtop"><h2>Gestion de ma collection</h2><button class="close" id="backupMenuClose" aria-label="Fermer">×</button></div><button class="btn backup-choice" id="backupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span><strong>Sauvegarder ma collection</strong><small>Télécharger le fichier JSON</small></span></button><button class="btn backup-choice" id="importBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><span><strong>Restaurer ma collection</strong><small>Importer une sauvegarde JSON</small></span></button><button class="btn primary backup-choice" id="shareBackupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3z M3 5l9 8 9-8"/></svg><span><strong>Envoyer ma collection</strong><small>Télécharger puis ouvrir la messagerie</small></span></button></dialog>
-<dialog id="shareReady"><div class="dialogtop"><h2>Envoyer ma collection</h2><button class="close" id="shareReadyClose" aria-label="Fermer">×</button></div><p id="shareFileName"></p><form id="mailForm"><label for="backupEmail">Adresse mail du destinataire</label><input id="backupEmail" type="email" autocomplete="email" placeholder="exemple@messagerie.fr"><label style="display:flex;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" id="rememberEmail" checked> Mémoriser cette adresse</label><p id="shareStatus" class="hint" role="status">Le fichier JSON est téléchargé. Joins-le manuellement au mail.</p><button class="btn primary" type="submit">Ouvrir la messagerie</button><button class="btn" type="button" id="downloadPreparedBtn">Télécharger à nouveau le JSON</button></form></dialog><dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="close" id="detailClose">×</button></div><div id="detailBody"></div></dialog>
+<footer><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><span class="app-version footer-version">V16.0</span></footer>
+<dialog id="backupMenu"><div class="dialogtop"><h2>Gestion de ma collection</h2><button class="close" id="backupMenuClose" aria-label="Fermer">×</button></div><button class="btn backup-choice" id="backupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span><strong>Sauvegarder ma collection</strong><small>Télécharger le fichier JSON</small></span></button><button class="btn backup-choice" id="importBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><span><strong>Restaurer ma collection</strong><small>Importer une sauvegarde JSON ou TXT</small></span></button><button class="btn primary backup-choice" id="shareBackupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3z M3 5l9 8 9-8"/></svg><span><strong>Envoyer ma collection</strong><small>Partager la sauvegarde complète</small></span></button><button class="btn backup-choice" id="shareAppBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg><span><strong>Partager la Vinylothèque</strong><small>Envoyer le lien de l’application</small></span></button></dialog>
+<dialog id="shareReady"><div class="dialogtop"><h2>Envoyer ma collection</h2><button class="close" id="shareReadyClose" aria-label="Fermer">×</button></div><p id="shareFileName"></p><button class="btn primary" id="nativeShareBtn">Partager la sauvegarde TXT</button><p class="hint">Ou envoyer manuellement par mail :</p><form id="mailForm"><label for="backupEmail">Adresse mail du destinataire</label><input id="backupEmail" type="email" autocomplete="email" placeholder="exemple@messagerie.fr"><label style="display:flex;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" id="rememberEmail" checked> Mémoriser cette adresse</label><p id="shareStatus" class="hint" role="status">En cas de partage indisponible, ouvre la messagerie et joins le JSON.</p><button class="btn primary" type="submit">Ouvrir la messagerie</button><button class="btn" type="button" id="downloadPreparedBtn">Télécharger le JSON</button></form></dialog><dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="close" id="detailClose">×</button></div><div id="detailBody"></div></dialog>
 <dialog id="scanner"><div class="toolbar"><h2>Scanner une pochette</h2><button class="btn" id="scanClose">Fermer ×</button></div><div class="scan-format-buttons" role="group" aria-label="Format du disque"><button type="button" class="btn" data-format="33 tours" aria-pressed="true">33 TOURS</button><button type="button" class="btn" data-format="45 tours" aria-pressed="false">45 TOURS</button></div><div id="scanStage"><video id="scanVideo" autoplay muted playsinline></video><img id="scanPreview" hidden alt="Photo capturée"><svg id="scanFrames" viewBox="0 0 320 320"><rect id="scanFrame" x="12" y="12" width="296" height="296" fill="none" stroke="#378bff" stroke-width="3"/><text id="scanFrameLabel" x="160" y="29" text-anchor="middle" fill="#378bff" font-weight="bold">33 TOURS</text></svg></div><p class="hint">Centrez la pochette dans le cadre.</p><div class="toolbar"><button class="btn" id="scanImport">Importer une photo</button><input type="file" accept="image/*" id="scanFile" hidden><button class="btn primary" id="scanCapture">● Photographier</button><button class="btn" id="scanRetry">Reprendre</button></div><button class="btn primary" id="visionAnalyze" hidden>Analyser la pochette</button><div id="visionAccount"><button class="btn" id="visionLogin">Se connecter avec Google</button> <button class="btn" id="visionLogout" hidden>Déconnexion</button><p id="visionQuota" aria-live="polite">Quota : connexion requise</p><div style="height:10px;background:#22c55e;border-radius:8px;overflow:hidden" id="visionGauge" hidden><div id="visionUsed" style="height:100%;width:0;background:#dc2626"></div></div></div><p id="scanStatus" aria-live="polite"></p><div class="coverSearch"><input id="scanQuery" placeholder="Artiste ou titre détecté (modifiable)"><button class="btn" id="scanSearch">Chercher</button></div><div id="scanResults"></div><button class="btn" id="scanManual">Continuer manuellement avec la photo</button></dialog>
 <dialog id="iggyDialog" aria-labelledby="iggyTitle"><h2 id="iggyTitle">Le choix d'Iggy 🤘</h2><p id="iggyEmpty" hidden></p><div id="iggyInfo"><img id="iggyCover" alt="Pochette du disque" hidden><div id="iggyPlaceholder" hidden>♫</div><div id="iggyArtist"></div><div id="iggyAlbum"></div><p class="hint" id="iggyMeta"></p></div><button class="btn primary" id="iggyListen" type="button">✓ C'est parti, j'écoute !</button><button class="btn" id="iggyNext" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3-2 4-4m4-4c1-1 2-2 4-2h3m-4-4 4 4-4 4"/></svg> Proposer un autre disque</button><button class="btn" id="iggyClose" type="button">Fermer</button></dialog>
 <script>
@@ -301,18 +301,32 @@ function removeRecord(id){if(confirm('Supprimer définitivement ce vinyle de ta 
 function makeBackup(){const now=new Date(),pad=n=>String(n).padStart(2,'0'),stamp=`${pad(now.getDate())}-${pad(now.getMonth()+1)}-${now.getFullYear()}_${pad(now.getHours())}h${pad(now.getMinutes())}`;return new File([JSON.stringify({records,wishlist},null,2)],`vinylotheque_${stamp}.json`,{type:'application/json'})}
 function downloadBackup(file){const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function exportBackup(){downloadBackup(makeBackup())}
-let preparedBackup=null;
+let preparedBackup=null, preparedText=null;
 const backupEmailKey='vinylotheque.backupEmail';
 function shareBackup(){
  preparedBackup=makeBackup();
+ preparedText=new File([preparedBackup],preparedBackup.name.replace(/\.json$/,'.txt'),{type:'text/plain'});
  $('shareFileName').textContent=preparedBackup.name+' • '+(preparedBackup.size/1048576).toFixed(2)+' Mo';
  let saved='';try{saved=localStorage.getItem(backupEmailKey)||''}catch(e){}
  $('backupEmail').value=saved;$('rememberEmail').checked=true;
- $('shareStatus').textContent='La sauvegarde est téléchargée. Joins le fichier JSON manuellement au mail.';
- downloadBackup(preparedBackup);$('shareReady').showModal();
+ $('shareStatus').textContent='La sauvegarde est prête. Choisis le partage TXT ou l’envoi manuel.';
+ $('shareReady').showModal();
 }
+$('nativeShareBtn').onclick=async()=>{
+ if(!preparedText)return;
+ const data={files:[preparedText]};
+ try{if(!navigator.share || (navigator.canShare && !navigator.canShare(data)))throw new Error('Partage de fichier indisponible');await navigator.share(data);$('shareStatus').textContent='Sauvegarde transmise au menu de partage.';}
+ catch(e){$('shareStatus').textContent=e.name==='AbortError'?'Partage annulé.': 'Partage impossible : '+e.message+' — utilise l’envoi manuel ci-dessous.';}
+};
+$('shareAppBtn').onclick=async()=>{
+ const url='https://franckmillet.github.io/ma-discotheque-rock/';
+ $('backupMenu').close();
+ try{if(navigator.share){await navigator.share({text:url});return;}}catch(e){if(e.name==='AbortError')return;}
+ try{await navigator.clipboard.writeText(url);alert('Lien copié dans le presse-papiers.');}catch(e){prompt('Copie le lien de la Vinylothèque :',url);}
+};
 $('mailForm').onsubmit=e=>{
  e.preventDefault();if(!preparedBackup)return;
+ downloadBackup(preparedBackup);
  const address=$('backupEmail').value.trim();
  try{if($('rememberEmail').checked&&address)localStorage.setItem(backupEmailKey,address);else localStorage.removeItem(backupEmailKey)}catch(e){}
  const subject='Sauvegarde Vinylothèque',body='Bonjour,\n\nVoici la sauvegarde de ma collection Vinylothèque : '+preparedBackup.name+'\n\n';
