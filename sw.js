@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.9-indexeddb-r1';
+const CACHE='vinylotheque-v25.10-indexeddb-r1';
 const FILES=[
   './',
   './index.html',
