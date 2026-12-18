@@ -340,7 +340,7 @@ body .btn.uniform-close{box-sizing:border-box!important;width:60px!important;min
  
  <p class="hint">Les informations et les pochettes sont conservées sur cet appareil. Les photos sont compressées pour limiter la place utilisée. Fais régulièrement un export de sauvegarde.</p>
 </section>
-<footer><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><span class="app-version footer-version">V25.18</span></footer>
+<footer><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><span class="app-version footer-version">V25.19</span></footer>
 <dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialogtop"><h2 id="aboutTitle">À propos</h2><button type="button" class="btn primary uniform-close" id="aboutClose">Fermer</button></div><div class="about-body"><img class="about-logo" src="./icon-192.png" alt="Logo Vinylothèque"><div><div class="about-name">Vinyl<span>othèque</span></div><div class="about-label">Gestion de collections de vinyles</div></div><div class="about-rule"><div class="about-label">Version de l’application</div><div class="about-value" id="aboutVersion">25.15</div></div><div><div class="about-label">Date de création</div><div class="about-value">10 décembre 2026</div></div><div><div class="about-label">Créateur</div><div class="about-value">Franck Millet</div></div><div class="about-rule"><div class="about-label">Dossier de sauvegarde</div><div id="aboutBackupPath" role="status">Non configuré</div><button type="button" class="btn primary" id="aboutBackupFolder">Modifier le dossier</button></div><div class="about-rule about-label">© 2026 — Vinylothèque</div></div></dialog>
 <dialog id="collectionsDialog"><div class="dialogtop"><h2>Gérer les collections</h2><button class="btn primary uniform-close" onclick="this.closest('dialog').close()">Fermer</button></div><div id="collectionsList"></div><button class="btn primary" id="newCollection">＋ Nouvelle collection</button></dialog><dialog id="importMode"><div class="dialogtop"><h2>Importer une sauvegarde</h2><button class="btn uniform-close" id="importModeClose">Fermer</button></div><button class="btn backup-choice" id="restoreMode"><span><strong>Restaurer ma collection</strong><small>Remplacer la collection actuelle</small></span></button><button class="btn backup-choice" id="mergeMode"><span><strong>Fusionner les collections</strong><small>Ajouter les exemplaires absents, sans écraser les autres</small></span></button></dialog><dialog id="mergeDialog"><div class="dialogtop"><h2>Fusion des collections</h2><button class="btn uniform-close" id="mergeClose">Fermer</button></div><div id="mergeSummary"></div><button class="btn primary" id="mergeConfirm">Confirmer la fusion</button></dialog><dialog id="duplicatesDialog"><div class="dialogtop"><h2>Vérification des doublons</h2><button class="btn uniform-close" id="duplicatesClose">Fermer</button></div><div id="duplicatesBody"></div></dialog><dialog id="backupMenu"><div class="dialogtop"><h2>Gestion de ma collection</h2><button class="btn uniform-close" id="backupMenuClose" aria-label="Fermer">Fermer</button></div><button class="btn backup-choice" id="backupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span><strong>Sauvegarder ma collection</strong><small>Enregistrer un fichier JSON ou TXT</small></span></button><button class="btn backup-choice" id="importBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><span><strong>Importer une sauvegarde</strong><small>Restaurer ou fusionner un fichier JSON ou TXT</small></span></button><button class="btn primary backup-choice" id="shareBackupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3z M3 5l9 8 9-8"/></svg><span><strong>Envoyer ma collection</strong><small>Partager la sauvegarde complète</small></span></button><button class="btn backup-choice" id="shareAppBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg><span><strong>Partager la Vinylothèque</strong><small>Envoyer le lien de l’application</small></span></button><hr class="erase-separator"><button type="button" class="btn backup-choice" id="eraseCollectionBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span><strong>Effacer ma collection</strong></span></button></dialog><dialog id="backupFormatDialog" aria-labelledby="backupFormatTitle"><div class="dialogtop"><h2 id="backupFormatTitle">Sauvegarder ma collection</h2><button class="btn uniform-close" id="backupFormatClose" aria-label="Fermer">Fermer</button></div><p>Choisir le format de sauvegarde</p><button type="button" class="btn primary" id="backupJsonBtn">Sauvegarder en JSON</button><button type="button" class="btn primary" id="backupTxtBtn">Sauvegarder en TXT</button></dialog><dialog id="eraseCollectionDialog" aria-labelledby="eraseCollectionTitle"><div class="dialogtop"><h2 id="eraseCollectionTitle">Effacer ma collection ?</h2></div><p id="eraseCollectionMessage"></p><p>Pense à effectuer une sauvegarde avant de continuer.</p><div class="erase-actions"><button type="button" class="btn" id="eraseCollectionCancel" autofocus>Annuler</button><button type="button" class="btn primary" id="eraseCollectionConfirm">Tout effacer</button></div></dialog>
 <dialog id="shareReady"><div class="dialogtop"><h2>Envoyer ma collection</h2><button class="btn uniform-close" id="shareReadyClose" aria-label="Fermer">Fermer</button></div><p id="shareFileName"></p><p id="shareFileSize" class="hint"></p><button class="btn primary" id="nativeShareBtn">Partager le fichier TXT</button><p id="shareStatus" class="hint" role="status" hidden></p></dialog><dialog id="shareAppDialog"><div class="dialogtop"><h2>Partager la <span style="color:white">Vinyl</span><span style="color:#e53945">othèque</span></h2><button class="btn uniform-close" id="shareAppClose" aria-label="Fermer">Fermer</button></div><p id="shareAppUrl" style="overflow-wrap:anywhere"></p><button class="btn primary" id="shareLinkBtn" style="width:100%">Partager le lien</button></dialog><dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="btn primary" id="detailDelete" aria-label="Supprimer le vinyle" title="Supprimer le vinyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button><button class="btn primary uniform-close" id="detailClose">Fermer</button></div><div id="detailBody"></div></dialog>
@@ -1156,11 +1156,88 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
  }
  function barcodeDigits(text){const clean=text.replace(/[\s-]/g,'');return /^\d{8}$|^\d{12,14}$/.test(clean)?clean:'';}
  function validBarcode(s){if(!barcodeDigits(s))return false;let sum=0;for(let i=s.length-2,j=0;i>=0;i--,j++)sum+=Number(s[i])*(j%2?1:3);return (10-sum%10)%10===Number(s.at(-1));}
- function extractReference(text){
-  const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  for(const l of lines){const d=barcodeDigits(l);if(d&&validBarcode(d))return d;}
-  const options=lines.map(l=>l.replace(/^(?:CAT(?:ALOGUE|ALOG)?\s*(?:NO\.?|N[°º])?\s*[:.]?\s+)/i,'').trim()).filter(l=>l.length>=3&&l.length<=48&&/\d/.test(l)&&/[A-Z]/i.test(l)&&!/^\d{4}$/.test(l));
-  return options[0]||lines.find(l=>l.length>=3&&l.length<=48&&/\d/.test(l))||'';
+ function normalizeRef(text){return String(text||'').normalize('NFKC').replace(/[‐‑‒–—−]/g,'-').replace(/\s*([./-])\s*/g,'$1').replace(/\s+/g,' ').trim().toUpperCase();}
+ function catalogueScore(q){
+  if(!/^[A-Z0-9][A-Z0-9 ._/-]{2,30}$/.test(q))return 0;
+  if(/\b(?:STEREO|MONO|RPM|TOURS?|COPYRIGHT|SIDE|FACE|MADE|RECORDS?|VINYL)\b/.test(q))return 0;
+  const digits=(q.match(/\d/g)||[]).length,letters=(q.match(/[A-Z]/g)||[]).length;
+  if(digits<3||q.split(' ').length>4||letters>digits+6)return 0;
+  if(/^\d+$/.test(q)){if(q.length<5||q.length>11)return 0;return 34+Math.min(digits,9);}
+  if(!/\d{2,}/.test(q))return 0;
+  if(q.split(' ').some(x=>/^[A-Z]{7,}$/.test(x)))return 0;
+  return 45+Math.min(digits,10)*3+(q.includes('-')?7:0)+(letters?5:0)-(q.split(' ').length-1)*3;
+ }
+ function extractCandidates(text){
+  const found=new Map(),add=(raw,bonus=0)=>{
+   const q=normalizeRef(raw).replace(/^[./_-]+|[./_-]+$/g,'');if(!q)return;
+   const digits=barcodeDigits(q);
+   const barcode=kind.value!=='catno'&&digits&&validBarcode(digits);
+   if(kind.value==='barcode'&&!barcode)return;
+   if(!barcode&&digits&&digits.length>=12&&kind.value!=='catno')return;
+   const score=barcode?120:catalogueScore(q)+bonus;if(!barcode&&!catalogueScore(q))return;
+   const value=barcode?digits:q;
+   if(!found.has(value)||found.get(value).score<score)found.set(value,{value,score});
+  };
+  for(const raw of String(text||'').split(/\r?\n/)){
+   let line=normalizeRef(raw).replace(/^(?:CAT(?:ALOGUE|ALOG)?\s*(?:NO\.?|N[°º])?\s*[:.]?\s+)/,'');if(!line)continue;
+   add(line,8);
+   // Extract a structured number even if surrounding artwork produces unrelated OCR words.
+   for(const hit of line.matchAll(/\b(?:[A-Z]{1,6}[-./]?)?\d{3,}(?:[-./][A-Z0-9]{1,8})*\b/g)){
+    add(hit[0],14);
+    const before=line.slice(0,hit.index).match(/(?:^|\s)([A-Z]{1,6})\s+$/);
+    if(before&&!/^(STEREO|MONO|SIDE|FACE|MADE|VINYL|RPM|CAT)$/.test(before[1]))add(before[1]+' '+hit[0],9);
+   }
+  }
+  return [...found.values()].sort((a,b)=>b.score-a.score);
+ }
+ function extractReference(text){return extractCandidates(text)[0]?.value||'';}
+ // Centre the most likely reference, amplify local contrast and make green/coloured lettering readable.
+ function ocrCanvas(source,variant){
+  const c=document.createElement('canvas'),center=variant!=='wide',factor=center?.72:1;
+  const sw=Math.max(1,Math.round(source.width*factor)),sh=Math.max(1,Math.round(source.height*(center?.83:1)));
+  const scale=Math.min(2.4,Math.max(1,1500/sw));c.width=Math.round(sw*scale);c.height=Math.round(sh*scale);
+  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(source,(source.width-sw)/2,(source.height-sh)/2,sw,sh,0,0,c.width,c.height);
+  if(variant==='raw')return c;
+  const im=ctx.getImageData(0,0,c.width,c.height),d=im.data,pixels=c.width*c.height,values=new Uint8Array(pixels),hist=new Uint32Array(256);
+  for(let i=0,j=0;i<d.length;i+=4,j++){
+   // Weight green strongly, useful for coloured lettering as well as ordinary luminance.
+   const v=Math.round(.18*d[i]+.70*d[i+1]+.12*d[i+2]);values[j]=v;hist[v]++;
+  }
+  let lo=0,hi=255,n=0;while(lo<254&&(n+=hist[lo])<pixels*.055)lo++;
+  n=0;while(hi>lo+1&&(n+=hist[hi])<pixels*.055)hi--;
+  const range=Math.max(18,hi-lo);
+  // OCR generally prefers dark characters on a light background.
+  let edgeSum=0,edgeCount=0;const w=c.width,h=c.height;
+  for(let x=0;x<w;x+=4){edgeSum+=values[x]+values[(h-1)*w+x];edgeCount+=2;}
+  for(let y=0;y<h;y+=4){edgeSum+=values[y*w]+values[y*w+w-1];edgeCount+=2;}
+  const inverse=edgeSum/Math.max(1,edgeCount)<(lo+hi)/2;
+  for(let j=0;j<pixels;j++){let v=Math.max(0,Math.min(255,(values[j]-lo)*255/range));if(inverse)v=255-v;
+   if(variant==='binary')v=v<142?0:255;
+   else if(j>w&&j<pixels-w&&j%w>0&&j%w<w-1){
+    const orig=values[j],avg=(values[j-1]+values[j+1]+values[j-w]+values[j+w])/4;
+    v=Math.max(0,Math.min(255,v+(inverse?-1:1)*(orig-avg)*.7));
+   }
+   const i=j*4;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
+  }
+  ctx.putImageData(im,0,0);return c;
+ }
+ async function recognizeReference(w,source,variants,active){
+  const found=new Map();
+  for(const variant of variants){
+   if(!active())return null;
+   // Sparse blocks for a wider image, single line for the focused rectangle.
+   await w.setParameters({tessedit_pageseg_mode:variant==='wide'?'11':'7'});
+   if(!active())return null;
+   const r=await w.recognize(ocrCanvas(source,variant));if(!active())return null;
+   const confidence=Number(r?.data?.confidence||0);
+   for(const candidate of extractCandidates(r?.data?.text||'').slice(0,3)){
+    const info=found.get(candidate.value)||{...candidate,count:0,confidence:0};
+    info.count++;info.confidence=Math.max(info.confidence,confidence);info.score=Math.max(info.score,candidate.score);found.set(candidate.value,info);
+   }
+   const top=[...found.values()].sort((a,b)=>(b.score+b.confidence*.25+b.count*16)-(a.score+a.confidence*.25+a.count*16))[0];
+   if(top&&((top.score===120&&top.confidence>=65)||(top.count>=2&&top.confidence>=65)))return top;
+  }
+  return [...found.values()].sort((a,b)=>(b.score+b.confidence*.25+b.count*16)-(a.score+a.confidence*.25+a.count*16))[0]||null;
  }
  function cropPhoto(source,live,target=preview,maxSize=1800){
   const w=source.videoWidth||source.naturalWidth,h=source.videoHeight||source.naturalHeight;if(!w||!h)throw Error('Image non disponible');
@@ -1169,14 +1246,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   const ratio=Math.min(1,maxSize/Math.max(sw,sh));target.width=Math.max(1,Math.round(sw*ratio));target.height=Math.max(1,Math.round(sh*ratio));target.getContext('2d').drawImage(source,sx,sy,sw,sh,0,0,target.width,target.height);
  }
  function automaticCandidate(result){
-  const q=extractReference(result?.data?.text||'').trim();
-  if(!q||Number(result?.data?.confidence||0)<65)return '';
-  const digits=barcodeDigits(q);
-  if(kind.value!=='catno'&&digits&&validBarcode(digits))return digits;
-  if(kind.value==='barcode')return '';
-  // Refuse les années isolées, phrases et texte sans chiffres lors de la lecture automatique.
-  if(/^\d{5,11}$/.test(q))return q;
-  return /^(?=.*[A-Z])(?=.*\d)[A-Z0-9][A-Z0-9 ./_-]{2,26}$/i.test(q)&&q.split(/\s+/).length<=3?q.toUpperCase():'';
+  return result&&result.confidence>=65&&result.score>=42?result.value:'';
  }
  async function startAuto(g){
   const epoch=++autoEpoch,canvas=document.createElement('canvas');
@@ -1207,7 +1277,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
        autoWorker=w;await w.setParameters({tessedit_pageseg_mode:'6'});
       }
       if(!active())return;
-      const result=await autoWorker.recognize(canvas);if(!active())return;
+      const result=await recognizeReference(autoWorker,canvas,['contrast','binary','wide'],active);if(!active())return;
       const q=automaticCandidate(result);
       if(q&&q===previous){matches++;}else{previous=q;matches=q?1:0;}
       if(matches>=2){accept(q);return;}
@@ -1225,21 +1295,21 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   try{
    cropPhoto(source,live);stopCamera();finishPreview();frameState('reading');
    status('refReadState','● Lecture de la référence en cours…','busy');setProgress(null);
-   let detected='';
-   if('BarcodeDetector' in window&&kind.value!=='catno'){try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});const codes=await detector.detect(preview);detected=codes.find(x=>barcodeDigits(x.rawValue))?.rawValue||'';}catch(e){}}
+   let detected='',uncertain='';
+   if('BarcodeDetector' in window&&kind.value!=='catno'){try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});const codes=await detector.detect(preview);detected=codes.map(x=>barcodeDigits(x.rawValue)).find(d=>d&&validBarcode(d))||'';}catch(e){}}
    if(!current(g))return;
    if(!detected){
     if(!window.Tesseract)throw Error('Moteur OCR indisponible');
     const w=await Tesseract.createWorker('eng',1,{logger:m=>{if(current(g)&&m.status==='recognizing text')setProgress(m.progress*100);}});
     if(!current(g)){await w.terminate();return;}worker=w;
-    try{await w.setParameters({tessedit_pageseg_mode:'6'});const r=await w.recognize(preview);detected=extractReference(r.data.text);}
+    try{const r=await recognizeReference(w,preview,['contrast','binary','raw','wide'],()=>current(g));if(r){if(r.confidence>=65&&(r.count>=2||r.score===120||r.confidence>=88))detected=r.value;else uncertain=r.value;}}
     finally{if(worker===w){worker=null;await w.terminate().catch(()=>{});}}
    }
-   if(!current(g))return;detectedReference(detected);
+   if(!current(g))return;if(uncertain&&!detected){value.value=uncertain;frameState('reading');status('refReadState','⚠ Lecture incertaine : '+uncertain+' — vérifie ou corrige la référence.','error');progress.hidden=true;}else detectedReference(detected);
   }catch(e){if(current(g)){frameState('waiting');status('refReadState','⚠ Lecture impossible : '+e.message+' — saisie manuelle possible.','error');progress.hidden=true;}}
   finally{if(current(g)){busy=false;refresh();}}
  }
- function refType(q){return kind.value==='auto'?(barcodeDigits(q)?'barcode':'catno'):kind.value;}
+ function refType(q){return kind.value==='auto'?(barcodeDigits(q)&&validBarcode(barcodeDigits(q))?'barcode':'catno'):kind.value;}
  function list(x){return Array.isArray(x)?x.filter(Boolean).join(' / '):'';}
  function mbRecord(x){const li=x['label-info']||[],media=(x.media||[]).map(m=>m.format).filter(Boolean);return {source:'MusicBrainz',artist:(x['artist-credit']||[]).map(a=>(a.name||a.artist?.name||'')+(a.joinphrase||'')).join(''),album:x.title||'',year:(x.date||'').slice(0,4),country:x.country||'',catalog:list(li.map(z=>z['catalog-number'])),labelName:list(li.map(z=>z.label?.name)),pressing:list(media),cover:x.id?'https://coverartarchive.org/release/'+encodeURIComponent(x.id)+'/front-500':''};}
  function dgRecord(x){const parts=String(x.title||'').split(' - ');return {source:'Discogs',artist:parts.length>1?parts.shift():'',album:parts.join(' - '),year:String(x.year||''),country:x.country||'',catalog:x.catno||'',labelName:list(x.label),pressing:list(x.format),cover:x.cover_image||x.thumb||'',releaseId:x.id};}
