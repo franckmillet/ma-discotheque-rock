@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.19-reference-ocr';
+const CACHE='vinylotheque-v25.20-reference-search';
 const FILES=[
   './',
   './index.html',
