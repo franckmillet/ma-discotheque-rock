@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.17-reference-torch';
+const CACHE='vinylotheque-v25.18-visible-torch';
 const FILES=[
   './',
   './index.html',
