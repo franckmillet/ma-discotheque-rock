@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.15-backup-folder';
+const CACHE='vinylotheque-v25.16-reference-scanner';
 const FILES=[
   './',
   './index.html',
