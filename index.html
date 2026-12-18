@@ -236,7 +236,7 @@ main>.filters{flex-wrap:nowrap;align-items:stretch}main>.filters #collectionVoic
 #refViewport[data-captured] #refFrame{inset:5px;box-shadow:none}
 #refTorch{position:absolute;z-index:3;right:8px;top:8px;width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;background:#17191fe8;border:1px solid #ffffff44;color:white}
 #refTorch[aria-pressed=true]{color:#facc15;border-color:#facc15;background:#31290f}
-#refTorch:disabled{opacity:.55}
+#refTorch:disabled{opacity:.72;background:#17191fe8;color:#b9bbc2;border-color:#9999}
 #refTorch[hidden]{display:none!important}
 #refScanner .hint{font-size:12px;margin:6px 0;text-align:center}
 #refScanner .ref-row{display:flex;gap:8px;margin:8px 0}
@@ -340,7 +340,7 @@ body .btn.uniform-close{box-sizing:border-box!important;width:60px!important;min
  
  <p class="hint">Les informations et les pochettes sont conservées sur cet appareil. Les photos sont compressées pour limiter la place utilisée. Fais régulièrement un export de sauvegarde.</p>
 </section>
-<footer><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><span class="app-version footer-version">V25.17</span></footer>
+<footer><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div><span class="app-version footer-version">V25.18</span></footer>
 <dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialogtop"><h2 id="aboutTitle">À propos</h2><button type="button" class="btn primary uniform-close" id="aboutClose">Fermer</button></div><div class="about-body"><img class="about-logo" src="./icon-192.png" alt="Logo Vinylothèque"><div><div class="about-name">Vinyl<span>othèque</span></div><div class="about-label">Gestion de collections de vinyles</div></div><div class="about-rule"><div class="about-label">Version de l’application</div><div class="about-value" id="aboutVersion">25.15</div></div><div><div class="about-label">Date de création</div><div class="about-value">10 décembre 2026</div></div><div><div class="about-label">Créateur</div><div class="about-value">Franck Millet</div></div><div class="about-rule"><div class="about-label">Dossier de sauvegarde</div><div id="aboutBackupPath" role="status">Non configuré</div><button type="button" class="btn primary" id="aboutBackupFolder">Modifier le dossier</button></div><div class="about-rule about-label">© 2026 — Vinylothèque</div></div></dialog>
 <dialog id="collectionsDialog"><div class="dialogtop"><h2>Gérer les collections</h2><button class="btn primary uniform-close" onclick="this.closest('dialog').close()">Fermer</button></div><div id="collectionsList"></div><button class="btn primary" id="newCollection">＋ Nouvelle collection</button></dialog><dialog id="importMode"><div class="dialogtop"><h2>Importer une sauvegarde</h2><button class="btn uniform-close" id="importModeClose">Fermer</button></div><button class="btn backup-choice" id="restoreMode"><span><strong>Restaurer ma collection</strong><small>Remplacer la collection actuelle</small></span></button><button class="btn backup-choice" id="mergeMode"><span><strong>Fusionner les collections</strong><small>Ajouter les exemplaires absents, sans écraser les autres</small></span></button></dialog><dialog id="mergeDialog"><div class="dialogtop"><h2>Fusion des collections</h2><button class="btn uniform-close" id="mergeClose">Fermer</button></div><div id="mergeSummary"></div><button class="btn primary" id="mergeConfirm">Confirmer la fusion</button></dialog><dialog id="duplicatesDialog"><div class="dialogtop"><h2>Vérification des doublons</h2><button class="btn uniform-close" id="duplicatesClose">Fermer</button></div><div id="duplicatesBody"></div></dialog><dialog id="backupMenu"><div class="dialogtop"><h2>Gestion de ma collection</h2><button class="btn uniform-close" id="backupMenuClose" aria-label="Fermer">Fermer</button></div><button class="btn backup-choice" id="backupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span><strong>Sauvegarder ma collection</strong><small>Enregistrer un fichier JSON ou TXT</small></span></button><button class="btn backup-choice" id="importBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><span><strong>Importer une sauvegarde</strong><small>Restaurer ou fusionner un fichier JSON ou TXT</small></span></button><button class="btn primary backup-choice" id="shareBackupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3z M3 5l9 8 9-8"/></svg><span><strong>Envoyer ma collection</strong><small>Partager la sauvegarde complète</small></span></button><button class="btn backup-choice" id="shareAppBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg><span><strong>Partager la Vinylothèque</strong><small>Envoyer le lien de l’application</small></span></button><hr class="erase-separator"><button type="button" class="btn backup-choice" id="eraseCollectionBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span><strong>Effacer ma collection</strong></span></button></dialog><dialog id="backupFormatDialog" aria-labelledby="backupFormatTitle"><div class="dialogtop"><h2 id="backupFormatTitle">Sauvegarder ma collection</h2><button class="btn uniform-close" id="backupFormatClose" aria-label="Fermer">Fermer</button></div><p>Choisir le format de sauvegarde</p><button type="button" class="btn primary" id="backupJsonBtn">Sauvegarder en JSON</button><button type="button" class="btn primary" id="backupTxtBtn">Sauvegarder en TXT</button></dialog><dialog id="eraseCollectionDialog" aria-labelledby="eraseCollectionTitle"><div class="dialogtop"><h2 id="eraseCollectionTitle">Effacer ma collection ?</h2></div><p id="eraseCollectionMessage"></p><p>Pense à effectuer une sauvegarde avant de continuer.</p><div class="erase-actions"><button type="button" class="btn" id="eraseCollectionCancel" autofocus>Annuler</button><button type="button" class="btn primary" id="eraseCollectionConfirm">Tout effacer</button></div></dialog>
 <dialog id="shareReady"><div class="dialogtop"><h2>Envoyer ma collection</h2><button class="btn uniform-close" id="shareReadyClose" aria-label="Fermer">Fermer</button></div><p id="shareFileName"></p><p id="shareFileSize" class="hint"></p><button class="btn primary" id="nativeShareBtn">Partager le fichier TXT</button><p id="shareStatus" class="hint" role="status" hidden></p></dialog><dialog id="shareAppDialog"><div class="dialogtop"><h2>Partager la <span style="color:white">Vinyl</span><span style="color:#e53945">othèque</span></h2><button class="btn uniform-close" id="shareAppClose" aria-label="Fermer">Fermer</button></div><p id="shareAppUrl" style="overflow-wrap:anywhere"></p><button class="btn primary" id="shareLinkBtn" style="width:100%">Partager le lien</button></dialog><dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="btn primary" id="detailDelete" aria-label="Supprimer le vinyle" title="Supprimer le vinyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button><button class="btn primary uniform-close" id="detailClose">Fermer</button></div><div id="detailBody"></div></dialog>
@@ -352,7 +352,7 @@ body .btn.uniform-close{box-sizing:border-box!important;width:60px!important;min
     <canvas id="refPreview" hidden></canvas>
     <div id="refCameraPlaceholder">Caméra / photo</div>
     <div id="refFrame" data-state="waiting" hidden aria-hidden="true"></div>
-    <button id="refTorch" type="button" class="btn" aria-label="Allumer la lampe de poche" aria-pressed="false" title="Lampe de poche" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v5l-3 3v11h-4V10L7 7zM7 6h10M12 14v2"/></svg></button>
+    <button id="refTorch" type="button" class="btn" aria-label="Lampe de poche : caméra arrêtée" aria-pressed="false" title="Lampe de poche : caméra arrêtée" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v5l-3 3v11h-4V10L7 7zM7 6h10M12 14v2"/></svg></button>
   </div>
   <p class="hint" id="refHint">Place la référence ou le code-barres dans le cadre rouge.</p>
   <div class="ref-row"><button class="btn" type="button" id="refImport">Importer une photo</button><button class="btn primary" type="button" id="refCapture">● Photographier</button><input id="refFile" type="file" accept="image/*" hidden></div>
@@ -1098,14 +1098,34 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
  let autoEpoch=0,autoTimer=null,autoWorker=null,torchOn=false,torchPending=false;
  const frame=el('refFrame'),viewport=el('refViewport'),torch=el('refTorch');
  function frameState(state){frame.dataset.state=state;}
- function updateTorch(){torch.setAttribute('aria-pressed',String(torchOn));torch.setAttribute('aria-label',torchOn?'Éteindre la lampe de poche':'Allumer la lampe de poche');torch.disabled=torchPending;}
+ function updateTorch(){
+  const track=stream?.getVideoTracks()[0],available=!!track&&typeof track.applyConstraints==='function';
+  const label=!track?'Lampe de poche : caméra arrêtée':!available?'Lampe non disponible dans ce navigateur':torchOn?'Éteindre la lampe de poche':'Allumer la lampe de poche';
+  torch.hidden=false;torch.setAttribute('aria-pressed',String(torchOn));torch.setAttribute('aria-label',label);torch.title=label;torch.disabled=!available||torchPending;
+ }
  function torchSupported(track){try{const c=track?.getCapabilities?.().torch;return c===true||(Array.isArray(c)&&c.includes(true));}catch(e){return false;}}
- function configureTorch(){const track=stream?.getVideoTracks()[0];torchOn=false;torchPending=false;torch.hidden=!torchSupported(track);updateTorch();}
+ function configureTorch(){torchOn=false;torchPending=false;updateTorch();}
  async function toggleTorch(){
-  const track=stream?.getVideoTracks()[0];if(!track||!torchSupported(track)||torchPending)return;
-  const target=!torchOn;torchPending=true;updateTorch();
-  try{await track.applyConstraints({advanced:[{torch:target}]});if(stream?.getVideoTracks()[0]===track){const actual=track.getSettings?.().torch;torchOn=typeof actual==='boolean'?actual:target;}}
-  catch(e){if(stream?.getVideoTracks()[0]===track)el('refHint').textContent='Impossible de commander la lampe sur cet appareil.';}
+  const track=stream?.getVideoTracks()[0];if(!track||typeof track.applyConstraints!=='function'||torchPending)return;
+  const target=!torchOn,advertised=torchSupported(track);torchPending=true;updateTorch();
+  try{
+   // Some browsers omit torch from capabilities. Attempt only after the user presses the button.
+   await track.applyConstraints({advanced:[{torch:target}]});
+   if(stream?.getVideoTracks()[0]!==track)return;
+   const actual=track.getSettings?.()?.torch;
+   if(typeof actual==='boolean'&&actual===target){torchOn=target;}
+   else if(typeof actual!=='boolean'&&advertised){torchOn=target;}
+   else {
+    // An ignored constraint cannot be treated as confirmation.
+    if(target&&typeof actual!=='boolean'){stopCamera();el('refCameraPlaceholder').hidden=false;el('refCapture').textContent='● Ouvrir la caméra';}
+    else if(!target){stopCamera();el('refCameraPlaceholder').hidden=false;el('refCapture').textContent='● Ouvrir la caméra';}
+    el('refHint').textContent='Lampe non confirmée par le navigateur. Scanner à nouveau si nécessaire.';
+   }
+  }
+  catch(e){if(stream?.getVideoTracks()[0]===track){
+   if(!target){stopCamera();el('refCameraPlaceholder').hidden=false;el('refCapture').textContent='● Ouvrir la caméra';}
+   el('refHint').textContent=target?'Impossible d’allumer la lampe sur cet appareil.':'Lampe éteinte en arrêtant la caméra.';
+  }}
   finally{if(stream?.getVideoTracks()[0]===track){torchPending=false;updateTorch();}}
  }
  function stopAuto(){autoEpoch++;clearTimeout(autoTimer);autoTimer=null;if(autoWorker){const w=autoWorker;autoWorker=null;Promise.resolve(w.terminate()).catch(()=>{});}}
@@ -1118,10 +1138,10 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
  function stopCamera(){
   stopAuto();const old=stream;stream=null;
   if(old){for(const track of old.getTracks()){
-   if(torchSupported(track)){try{Promise.resolve(track.applyConstraints({advanced:[{torch:false}]})).catch(()=>{});}catch(e){}}
+   if(typeof track.applyConstraints==='function'){try{Promise.resolve(track.applyConstraints({advanced:[{torch:false}]})).catch(()=>{});}catch(e){}}
    track.stop();
   }}
-  torchOn=false;torchPending=false;torch.hidden=true;updateTorch();video.srcObject=null;video.hidden=true;frame.hidden=true;
+  torchOn=false;torchPending=false;updateTorch();video.srcObject=null;video.hidden=true;frame.hidden=true;
  }
  function cancel(){generation++;if(controller)controller.abort();controller=null;if(worker){const w=worker;worker=null;Promise.resolve(w.terminate()).catch(()=>{});}stopCamera();busy=false;progress.hidden=true;}
  function close(){cancel();if(dialog.open)dialog.close();}
