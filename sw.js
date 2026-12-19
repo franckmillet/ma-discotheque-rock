@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.34-detail-before-actions';
+const CACHE='vinylotheque-v25.35-round-shutter';
 const FILES=[
   './',
   './index.html',
