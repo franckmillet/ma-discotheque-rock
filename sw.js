@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.49-album-groups';
+const CACHE='vinylotheque-v25.50-search-return';
 const FILES=[
   './',
   './index.html',
