@@ -1,0 +1,7 @@
+/* Adaptation PWA : préserver les zones du système et l'interface d'origine. */
+header{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+main{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+#formPanel.form-fullscreen{padding-top:calc(18px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
+#wishlistPanel{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+dialog[open]{max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+@media(max-width:520px){header .brand-actions{gap:4px}header .brand-actions .btn{min-height:36px;min-width:36px}header .brand h1{font-size:clamp(15px,4.4vw,23px)}}
