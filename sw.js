@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.23-portable-sharing';
+const CACHE='vinylotheque-v25.24-native-sharing';
 const FILES=[
   './',
   './index.html',
