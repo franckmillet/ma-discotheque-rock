@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.48-discogs-search';
+const CACHE='vinylotheque-v25.49-album-groups';
 const FILES=[
   './',
   './index.html',
