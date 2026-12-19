@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.27-restore-search';
+const CACHE='vinylotheque-v25.28-discogs-web';
 const FILES=[
   './',
   './index.html',
@@ -6,7 +6,10 @@ const FILES=[
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './logo-header.png'
+  './logo-header.png',
+  './discogs-vault.js',
+  './discogs-web.js',
+  './web-layout.css'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(url => new Request(url,{cache:'reload'})))));
