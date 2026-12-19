@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.47-wishlist-transfer';
+const CACHE='vinylotheque-v25.48-discogs-search';
 const FILES=[
   './',
   './index.html',
