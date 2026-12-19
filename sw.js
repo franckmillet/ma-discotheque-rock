@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.50-search-return';
+const CACHE='vinylotheque-v25.51-scanner-frame';
 const FILES=[
   './',
   './index.html',
