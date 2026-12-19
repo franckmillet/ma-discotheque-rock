@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.32-compact-detail-web';
+const CACHE='vinylotheque-v25.33-loan-transfer-visible';
 const FILES=[
   './',
   './index.html',
