@@ -1,34 +1,26 @@
-# Vinylothèque Android A2 — source de test, non publiée
+# Vinylothèque Android A3 — projet de test, non publié
 
-Base : PWA V25.27, Android A1, branche de test séparée. Identité Android inchangée : fr.franckmillet.vinylotheque.test.
-Version visible : V25.27-A2. Version Android : 0.2.0, versionCode 2.
-La branche principale reste inchangée. Aucun envoi sur GitHub n'a été réalisé pour l'A2.
+Base : Android A2 (V25.27-A2) ; version A3 : V25.27-A3, Android 0.3.0, versionCode 3.
+Identifiant Android inchangé : fr.franckmillet.vinylotheque.test.
+Premier TOP : préparation locale uniquement. Aucun changement sur GitHub ou sur la PWA.
 
-## Corrections
-01. Première installation sans collection/utilisateur par défaut, création explicite ou restauration de sauvegarde. Les états existants ne sont pas effacés.
-02. Orientation portrait dans le manifeste et au retour dans l'activité, y compris les demandes de partage. Les activités externes Android ou certains grands écrans peuvent imposer leur orientation.
-03. Détail : pochette agrandie, informations en lignes, actions de largeur égale, prêt et transfert conservés.
-04. OCR : ML Kit latin embarqué (16.0.1) via pont natif, analyse de recadrage, texte multiligne et brut accessible, classement plus prudent. Repli Tesseract dans la prévisualisation web uniquement.
-05. Scanner pochette : zone de photo agrandie, choix de photo et commandes rapprochées, progression et accès manuel en bas.
-06. Formulaires ajout/modification : photo en haut, champs artiste/album pleine largeur, base64 masqué, URL encore modifiable explicitement.
-07. Numéro de pressage distinct du code-barres et du catalogue, variantes (ex. 2407831-A, 2407831, 24 0783 1), référence imprimée conservée. MusicBrainz : catno ; Discogs : index de catalogue et texte si jeton fourni. Les liens web externes sont proposés après échec ; pas d'API générale de recherche Web embarquée.
-08. Boutons selon l'état caméra : active, photo, erreur temporaire, absence de caméra. Extinction du flash par arrêt des pistes.
-09. États de lecture directement dans l'image, cadre rouge/orange/vert, recherche API automatique après détection fiable et résultats dans une page dédiée. Vérification des correspondances existantes conservée.
-10. Sélection manuelle d'un fichier APK par le sélecteur Android, contrôle de l'extension et partage natif.
-11. Fermeture native sans confirmation ; la prévisualisation web conserve son écran de sortie.
+## Corrections A3
 
-## Vérifié localement
-- JavaScript : syntaxe de cinq scripts embarqués et du pont.
-- Tests ciblés de traitement OCR multiligne, variantes de référence, EAN, état initial et état importé, contrôles et déclenchements.
-- Pont natif simulé : sauvegarde/annulation, partage, HTTP 503, ML Kit simulé, choix APK et fermeture.
-- Modification de gabarit Android simulée : manifeste, orientation, dépendance Gradle, numéro de version, réexécution.
-- YAML du workflow valide.
+1. Recherche artiste/album : classement par pertinence toutes sources, exact en premier, variantes puis approximations, sans filtre éliminant les autres résultats. Les correspondances iTunes pertinentes de la phase OCR sont conservées et dédupliquées. Si artiste et album identifiés, MusicBrainz est interrogé par champs, puis par texte si aucun résultat.
+2. Résultats : deux vignettes par ligne en portrait et cases visibles, sélection et boutons d'ajout conservés.
+3. Scanner de pochette : fenêtre compacte, carré de capture, message caméra indisponible dans la zone, vidéo masquée quand inactive, actions regroupées, poursuite manuelle avec photo uniquement après acquisition. OCR ML Kit et recadrage inchangés.
+4. Scanner de référence : fenêtre ajustée, rectangle horizontal rouge/orange/vert constant, photo contenue, OCR prioritaire sur la zone cadrée ; analyse de l'image complète en secours pour les photos importées. Bouton lampe et arrêt de la caméra conservés.
+5. Validation automatique : lecture live stable sur deux observations ; accélération possible pour deux lectures convergentes et très confiantes. Recherche immédiate à validation, saisie manuelle toujours possible.
+6. Recherche par référence : tentatives sur la référence entière, sans suffixe de face, variantes, si une source répond. MusicBrainz : seconde tentative après 503 avec délai de 2,5 s ; si indisponibilité persistante, pas de requêtes répétées indéfiniment. États des sources, distinction absence de résultat/erreur.
+7. Si correspondances : page pleine hauteur. Si aucune : pop-up compacte ; lien Discogs et bouton Web, modifier la référence/nouveau scan en bas. Ouverture automatique du navigateur Android en secours avec les variantes dans la même requête.
+8. Discogs : recherche intégrée en présence d'un jeton. Sans jeton : lien direct et bouton d'import d'une fiche par lien /release/ ou identifiant, via l'API de détail si accessible. En cas d'échec, message visible ; aucune extraction clandestine du site ou import automatique des résultats Google. La sélection déclenche la vérification de la collection existante et propose une mise à jour si correspondance.
+9. Conservation des données, du moteur natif OCR, sauvegardes, partages, orientation et des fonctionnalités A2.
 
-## Non vérifié
-- La compilation Android réelle, l'exécution de ML Kit, les permissions caméra/micro, le flash, la rotation du menu natif de partage et l'ergonomie sur écran réel. Le poste de préparation ne dispose ni du SDK Android ni d'un navigateur exécutable pour produire de vraies captures. Le ZIP contient android-web/index.html comme prévisualisation du code web, pas comme preuve d'un rendu réel Android.
-- L'émulateur GitHub de la A1 avait expiré au démarrage ; le workflow de l'A2 vérifie la disponibilité de KVM et prévoit de prendre des captures si l'émulateur démarre.
-- Aucune garantie qu'un service externe reconnaisse chaque pressage ; sans jeton Discogs, les liens Web restent manuels.
-- La signature de debug de GitHub peut changer entre les compilations. Avant tout essai de remplacement de l'A1, exporter un JSON de la collection de test. Si Android refuse la mise à jour par incompatibilité de signature, préserver ce JSON avant de retirer l'A1, puis restaurer la sauvegarde dans l'A2. Ne pas supprimer la PWA.
+## Tests locaux
+- Scripts embarqués et pont : syntaxe vérifiée.
+- Tests A2 de régression, A3 de classement et parcours simulés (503, recherche Web automatique, lien Discogs, référence simplifiée), pont natif mocké, préparation Android sur gabarit simulé.
+- Le navigateur local n'a pas démarré (exécutable Chromium absent) : aucune capture réelle ni validation des dimensions de l'interface en exécution. Le dossier android-web contient la prévisualisation HTML.
+- Aucun SDK Android local. Les services réels, la lampe et la caméra, l'import Discogs sans jeton, l'intent de navigateur, l'installation et le comportement de la mise à jour devront être testés sur APK. La signature debug peut changer ; exporter un JSON de la collection avant remplacement. La rotation des activités externes peut dépendre de l'appareil.
 
-## Compilation après deuxième TOP
-La configuration de GitHub Actions ne se déclenche que sur android-test. L'APK de test est généré sous Vinylotheque_Test_A2.apk. Aucun fichier APK n'est fourni dans cette archive de préparation.
+## Deuxième TOP
+Après validation, publier seulement dans android-test et compiler l'APK Vinylotheque_Test_A3.apk via le workflow. L'archive actuelle est le projet source, pas un APK.

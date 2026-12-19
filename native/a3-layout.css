@@ -1,0 +1,42 @@
+/* A3 — fenêtres compactes et résultats lisibles en portrait */
+#scanner{position:fixed;inset:0;margin:auto;width:min(600px,96vw);height:auto;max-height:calc(100dvh - 20px);border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+#scanner::backdrop{background:#000b}
+#scanner[open]{overflow:auto;display:block;padding:12px}
+#scanner #scanScroll{overflow:visible}
+#scanner #scanStage{width:min(100%,52dvh);aspect-ratio:1;border-radius:10px;margin:6px auto}
+#scanner #scanStage[data-camera]:not([data-camera=active]){width:100%;aspect-ratio:1;height:auto;max-width:min(100%,44dvh);display:grid;place-items:center}
+#scanner #scanStage[data-camera]:not([data-camera=active]) #scanFrames{display:none}
+#scanner #scanStage[data-camera]:not([data-camera=active]) #scanVideo{display:none}
+#scanCameraMessage{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;color:var(--muted);background:#101216}
+#scanner #scanStage[data-camera=active] #scanCameraMessage{display:none}
+#scanner #scanScroll:has(#ocrCrop:not([hidden])) #scanStage{display:none!important}
+#scanner #scanStatus:empty{display:none}
+#scanner #scanActions{margin:8px 0}
+#scanner #ocrSliders{max-width:min(100%,48dvh)!important}
+#refScanner[data-page=scan],#refScanner[data-page=results],#refScanner[data-page=existing]{height:auto}
+#refScanner[data-page=results][data-matches=true]{width:calc(100vw - 12px);height:calc(100dvh - 12px);max-width:none;max-height:calc(100dvh - 12px)}
+#refViewport{height:clamp(125px,25dvh,250px)}
+#refVideo,#refPreview{display:block;max-width:100%;max-height:100%;object-fit:contain}
+#refVideo{object-fit:cover}
+#refViewport #refFrame,#refViewport[data-captured] #refFrame{inset:32% 8%;box-shadow:0 0 0 180px #0005}
+#refViewport[data-captured=live] #refFrame{box-shadow:none}
+#refViewport[data-captured=live] #refPreview{width:84%;height:36%;inset:32% 8%}
+#refOverlay{bottom:4px;background:#111e}
+#refResultsView #refMatches:empty{display:none}
+#refScanner[data-page=results][data-matches=false] .dialogtop{position:static}
+#refScanner[data-page=results][data-matches=false] #refState{margin:8px 0}
+#refScanner[data-page=results][data-matches=false] #refProgress[hidden]{display:none!important}
+#refResultsView .a3-ref-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#refResultsView .a3-ref-actions .btn{width:100%;min-height:44px;white-space:normal;margin:0}
+#refScanner[data-matches=false] #refDiscogsLink{background:var(--red);color:white}
+#refScanner[data-matches=false] #refWebLink{background:var(--panel2);color:white}
+#refWebFallback{margin:0}
+#refWebLink,#refDiscogsLink{white-space:normal;text-decoration:none}
+#refImportRelease{width:100%;min-height:44px;margin:6px 0}
+#refState p[data-state=busy]{color:#fbbf24}
+#unifiedResults #results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:4px 0 12px;align-content:start}
+#unifiedResults #results .result{min-width:0;position:relative;overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:5px}
+#unifiedResults #results .result-check{position:static;display:flex;align-items:center;margin:0 0 3px;white-space:normal;min-height:28px}
+#unifiedResults #results .result img,#unifiedResults #results .result .placeholder{width:100%;height:auto;aspect-ratio:1;object-fit:contain;display:block}
+#unifiedResults #results .result strong{overflow-wrap:anywhere}
+#unifiedResults #results .result small{overflow-wrap:anywhere}

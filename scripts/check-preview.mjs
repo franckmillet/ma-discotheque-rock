@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 const html=await fs.readFile('android-web/index.html','utf8');
-if(!html.includes('V25.27-A2')||!html.includes('android-bridge.js')||!html.includes('vinylAndroid.saveFile'))throw Error('Copie Android incorrecte');
+if(!html.includes('V25.27-A3')||!html.includes('android-bridge.js')||!html.includes('vinylAndroid.saveFile'))throw Error('Copie Android incorrecte');
 const dir=await fs.mkdtemp(path.join(os.tmpdir(),'vinyl-js-'));
 try{
  let i=0;

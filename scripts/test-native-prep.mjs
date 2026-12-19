@@ -17,8 +17,8 @@ try{
  assert.equal((xml.match(/screenOrientation="portrait"/g)||[]).length,1);
  assert.equal((xml.match(/android.permission.CAMERA/g)||[]).length,1);
  assert.equal((g.match(/com.google.mlkit:text-recognition:16.0.1/g)||[]).length,1);
- assert.match(g,/versionCode 2/);assert.match(g,/versionName "0.2.0"/);
+ assert.match(g,/versionCode 3/);assert.match(g,/versionName "0.3.0"/);
  const java=await fs.readFile(path.join(tmp,'android/app/src/main/java/fr/franckmillet/vinylotheque/test/MainActivity.java'),'utf8');
  assert.match(java,/onResume/);assert.match(java,/SCREEN_ORIENTATION_PORTRAIT/);
- console.log('PASS : préparation Android répétable, portrait, dépendance ML Kit, versionCode 2 (gabarit simulé).');
+ console.log('PASS : préparation Android répétable, portrait, dépendance ML Kit, versionCode 3 (gabarit simulé).');
 }finally{await fs.rm(tmp,{recursive:true,force:true});}

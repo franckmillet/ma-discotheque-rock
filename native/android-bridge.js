@@ -19,6 +19,7 @@
   hasOCR:()=>!!(native()&&platform()),
   async shareAPK(){return platform().shareAPK();},
   async quit(){return platform().quit();},
+  async openWeb(url){return platform().openWeb({url});},
   ocrWorker(){
    let stopped=false;
    return {async setParameters(){},async terminate(){stopped=true;},

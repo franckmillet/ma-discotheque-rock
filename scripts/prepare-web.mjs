@@ -11,7 +11,7 @@ function once(a,b){
  html=html.replace(a,()=>b);
 }
 once('</head>','<script src="./android-bridge.js"></script></head>');
-once('V25.27</span>','V25.27-A2</span>');
+once('V25.27</span>','V25.27-A3</span>');
 once('if (\'serviceWorker\' in navigator && location.protocol.startsWith(\'http\')) {',"if (!window.vinylAndroid?.isNative() && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {");
 once('async function catalogJSON(url,timeout=15000){',"async function catalogJSON(url,timeout=15000){\n if(window.vinylAndroid?.hasHttp())return window.vinylAndroid.json(url,{Accept:'application/json'},timeout);");
 once('async function discogsJSON(url,token,signal){',"async function discogsJSON(url,token,signal){if(window.vinylAndroid?.hasHttp()){if(signal.aborted)throw Error('Recherche annulée');return window.vinylAndroid.json(url,{Accept:'application/json',Authorization:'Discogs token='+token},15000);}"); 

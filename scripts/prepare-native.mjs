@@ -31,7 +31,7 @@ await fs.writeFile(manifest,xml);
 const gradle='android/app/build.gradle';let g=await fs.readFile(gradle,'utf8');
 if(!g.includes('com.google.mlkit:text-recognition'))g=g.replace(/dependencies\s*\{/, "dependencies {\n    implementation 'com.google.mlkit:text-recognition:16.0.1'");
 if(!g.includes('com.google.mlkit:text-recognition'))throw Error('Dépendances Gradle introuvables');
-g=g.replace(/versionCode\s+\d+/, 'versionCode 2').replace(/versionName\s+"[^"]+"/,'versionName "0.2.0"');
+g=g.replace(/versionCode\s+\d+/, 'versionCode 3').replace(/versionName\s+"[^"]+"/,'versionName "0.3.0"');
 await fs.writeFile(gradle,g);
 const paths=path.join(base,'res/xml/file_paths.xml');
 let filePaths=await fs.readFile(paths,'utf8');

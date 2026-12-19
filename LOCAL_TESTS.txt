@@ -1,7 +1,10 @@
 Syntaxe des 5 scripts embarqués validée.
-PASS : sauvegarde, annulation, partage, HTTP, OCR, partage APK, fermeture et comportement hors Android (simulations).
 PASS : lecture multiligne, texte complet prioritaire, variante de référence, reconnaissance et validation EAN.
 PASS : installation neuve vide, restauration de l’état précédent et migration historique.
 PASS : intégrité des contrôles, masquage base64, déclenchements automatiques et appels Android.
-PASS : préparation Android répétable, portrait, dépendance ML Kit, versionCode 2 (gabarit simulé).
-PASS : YAML
+PASS : classement intersources, lien de fiche Discogs validé, recherche Web des deux références, contrat de mise en page.
+PASS : parcours simulés 503 → navigateur automatique → import Discogs, et référence complète → référence simplifiée → résultat.
+PASS : sauvegarde, annulation, partage, HTTP, OCR, partage APK, fermeture et comportement hors Android (simulations).
+PASS : préparation Android répétable, portrait, dépendance ML Kit, versionCode 3 (gabarit simulé).
+
+Limites : Android SDK absent ; navigateur local non exécutable. Tests des API et du pont simulés. Aucun push GitHub.
