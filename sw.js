@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.52-ocr-keyboard';
+const CACHE='vinylotheque-v25.53-photo-results-close';
 const FILES=[
   './',
   './index.html',
