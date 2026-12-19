@@ -1,0 +1,8 @@
+{
+  "appId": "fr.franckmillet.vinylotheque.test",
+  "appName": "Vinylothèque Test",
+  "webDir": "android-web",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false },
+  "plugins": { "CapacitorHttp": { "enabled": false } }
+}

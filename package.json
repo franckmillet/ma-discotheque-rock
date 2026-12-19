@@ -1,0 +1,20 @@
+{
+  "name": "vinylotheque-android-test",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "prepare:native": "node scripts/prepare-native.mjs",
+    "check": "node scripts/check-preview.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.0.0",
+    "@capacitor/android": "8.0.0",
+    "tesseract.js": "5.1.1",
+    "exceljs": "4.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.0.0"
+  }
+}
