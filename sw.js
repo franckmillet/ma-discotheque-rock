@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.51-scanner-frame';
+const CACHE='vinylotheque-v25.52-ocr-keyboard';
 const FILES=[
   './',
   './index.html',
