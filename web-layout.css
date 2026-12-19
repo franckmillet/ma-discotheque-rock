@@ -5,3 +5,21 @@ main{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px
 #wishlistPanel{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 dialog[open]{max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 @media(max-width:520px){header .brand-actions{gap:4px}header .brand-actions .btn{min-height:36px;min-width:36px}header .brand h1{font-size:clamp(15px,4.4vw,23px)}}
+
+/* Résultats : les lignes conservent leur hauteur naturelle, même pour des centaines de disques. */
+#unifiedResults[open]{
+  height:100dvh;max-height:none;
+  padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+}
+#unifiedResults #results{
+  flex:1 1 0;min-height:0;min-width:0;
+  grid-auto-rows:max-content;align-content:start;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+}
+#unifiedResults #results .result{min-height:min-content}
+#unifiedResults #results .result > *{flex-shrink:0}
+#unifiedResults #results .result .placeholder{display:grid;place-items:center}
+@media(max-height:500px){
+  #unifiedResults[open]{overflow-y:auto}
+  #unifiedResults #results{flex:1 0 auto;overflow:visible}
+}
