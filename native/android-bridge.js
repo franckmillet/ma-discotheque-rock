@@ -20,6 +20,16 @@
   async shareAPK(){return platform().shareAPK();},
   async quit(){return platform().quit();},
   async openWeb(url){return platform().openWeb({url});},
+  hasDiscogs:()=>!!(native()&&platform()),
+  async readDiscogsToken(){return (await platform().getDiscogsToken()).token||'';},
+  async storeDiscogsToken(token){await platform().storeDiscogsToken({token});},
+  async deleteDiscogsToken(){await platform().deleteDiscogsToken();},
+  async discogsRequest(url,candidate){
+   const args={url};if(candidate!==undefined)args.candidate=candidate;
+   const response=await platform().discogsRequest(args);
+   if(response.status<200||response.status>=300){const e=Error('HTTP '+response.status);e.status=response.status;throw e;}
+   return JSON.parse(response.data);
+  },
   ocrWorker(){
    let stopped=false;
    return {async setParameters(){},async terminate(){stopped=true;},

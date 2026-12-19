@@ -33,6 +33,7 @@ jobs:
           node scripts/test-bridge.cjs
           node scripts/test-a2.cjs
           node scripts/test-a3.cjs
+          node scripts/test-vault.cjs
           node scripts/test-native-prep.mjs
       - name: Installer les outils Android
         uses: android-actions/setup-android@v4
@@ -45,11 +46,11 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk ../Vinylotheque_Test_A3.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../Vinylotheque_Test_A4.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Vinylotheque_Test_A3
-          path: Vinylotheque_Test_A3.apk
+          name: Vinylotheque_Test_A4
+          path: Vinylotheque_Test_A4.apk
           if-no-files-found: error
           retention-days: 7
       - name: Démarrer l'émulateur
@@ -62,7 +63,7 @@ jobs:
           timeout 240 adb wait-for-device
           timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
           adb shell input keyevent 82
-          adb install -r Vinylotheque_Test_A3.apk
+          adb install -r Vinylotheque_Test_A4.apk
       - name: Tests et captures Android
         run: node scripts/emulator-smoke.mjs
       - uses: actions/upload-artifact@v4

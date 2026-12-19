@@ -41,6 +41,100 @@ public class VinylAndroid extends Plugin {
         if (encoded == null) throw new IllegalArgumentException("Fichier absent");
         return Base64.decode(encoded, Base64.DEFAULT);
     }
+    // Credentials never enter the collection database or ordinary backups.
+    private static final String DG_KEY = "vinylotheque.discogs.aes.v1";
+    private android.util.AtomicFile dgFile() {
+        return new android.util.AtomicFile(new File(getContext().getNoBackupFilesDir(), "discogs-token.enc"));
+    }
+    private java.security.KeyStore dgKeyStore() throws Exception {
+        java.security.KeyStore ks = java.security.KeyStore.getInstance("AndroidKeyStore");
+        ks.load(null); return ks;
+    }
+    private javax.crypto.SecretKey dgKey(boolean create) throws Exception {
+        java.security.KeyStore ks = dgKeyStore();
+        java.security.Key key = ks.getKey(DG_KEY, null);
+        if (key instanceof javax.crypto.SecretKey) return (javax.crypto.SecretKey) key;
+        if (!create) throw new IllegalStateException("Clé indisponible");
+        javax.crypto.KeyGenerator gen = javax.crypto.KeyGenerator.getInstance("AES", "AndroidKeyStore");
+        gen.init(new android.security.keystore.KeyGenParameterSpec.Builder(DG_KEY,
+            android.security.keystore.KeyProperties.PURPOSE_ENCRYPT | android.security.keystore.KeyProperties.PURPOSE_DECRYPT)
+            .setBlockModes(android.security.keystore.KeyProperties.BLOCK_MODE_GCM)
+            .setEncryptionPaddings(android.security.keystore.KeyProperties.ENCRYPTION_PADDING_NONE)
+            .setKeySize(256).setRandomizedEncryptionRequired(true).build());
+        return gen.generateKey();
+    }
+    private static boolean validToken(String s) { return s != null && s.matches("[A-Za-z0-9_-]{10,256}"); }
+    private synchronized String readDgToken() throws Exception {
+        byte[] all;
+        try { all = dgFile().readFully(); } catch (java.io.FileNotFoundException e) { return ""; }
+        if (all.length < 29 || all.length > 512 || all[0] != 1) throw new IllegalStateException("Jeton illisible");
+        javax.crypto.Cipher c = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+        c.init(javax.crypto.Cipher.DECRYPT_MODE, dgKey(false), new javax.crypto.spec.GCMParameterSpec(128, java.util.Arrays.copyOfRange(all, 1, 13)));
+        String token = new String(c.doFinal(all, 13, all.length - 13), java.nio.charset.StandardCharsets.UTF_8);
+        if (!validToken(token)) throw new IllegalStateException("Jeton illisible");
+        return token;
+    }
+    private synchronized void writeDgToken(String token) throws Exception {
+        if (!validToken(token)) throw new IllegalArgumentException("Jeton invalide");
+        javax.crypto.Cipher c = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+        c.init(javax.crypto.Cipher.ENCRYPT_MODE, dgKey(true));
+        byte[] iv = c.getIV();
+        if (iv.length != 12) throw new IllegalStateException("IV invalide");
+        byte[] enc = c.doFinal(token.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        android.util.AtomicFile f = dgFile();
+        FileOutputStream out = f.startWrite();
+        try { out.write(1); out.write(iv); out.write(enc); f.finishWrite(out); }
+        catch (Exception e) { f.failWrite(out); throw e; }
+    }
+    @PluginMethod
+    public void getDiscogsToken(PluginCall call) {
+        try { JSObject r = new JSObject(); r.put("token", readDgToken()); call.resolve(r); }
+        catch (Exception e) { call.reject("Jeton local illisible. Reconfigure Discogs."); }
+    }
+    @PluginMethod
+    public void storeDiscogsToken(PluginCall call) {
+        try { writeDgToken(call.getString("token", "")); call.resolve(); }
+        catch (Exception e) { call.reject("Enregistrement sécurisé impossible."); }
+    }
+    @PluginMethod
+    public synchronized void deleteDiscogsToken(PluginCall call) {
+        try { dgFile().delete(); dgKeyStore().deleteEntry(DG_KEY); call.resolve(); }
+        catch (Exception e) { call.reject("Suppression du jeton impossible."); }
+    }
+    @PluginMethod
+    public void discogsRequest(PluginCall call) {
+        // Only the HTTPS API, GET and supported read-only paths; no external redirects.
+        java.net.HttpURLConnection conn = null;
+        try {
+            java.net.URI u = new java.net.URI(call.getString("url", ""));
+            String path = u.getPath();
+            if (!"https".equals(u.getScheme()) || !"api.discogs.com".equals(u.getHost()) ||
+                u.getUserInfo() != null || u.getPort() != -1 || u.getFragment() != null ||
+                path == null || !(path.equals("/oauth/identity") || path.equals("/database/search") || path.matches("/releases/[0-9]+"))) {
+                call.reject("Adresse Discogs non autorisée"); return;
+            }
+            String token = call.getString("candidate");
+            if (token == null) token = readDgToken();
+            if (!validToken(token)) { call.reject("Jeton Discogs absent ou invalide"); return; }
+            conn = (java.net.HttpURLConnection) u.toURL().openConnection();
+            conn.setInstanceFollowRedirects(false); conn.setRequestMethod("GET");
+            conn.setConnectTimeout(12000); conn.setReadTimeout(12000);
+            conn.setRequestProperty("Accept", "application/json");
+            conn.setRequestProperty("User-Agent", "Vinylotheque/0.4.0");
+            conn.setRequestProperty("Authorization", "Discogs token=" + token);
+            int status = conn.getResponseCode();
+            JSObject r = new JSObject(); r.put("status", status);
+            if (status >= 200 && status < 300) {
+                try (java.io.InputStream in = conn.getInputStream(); java.io.ByteArrayOutputStream data = new java.io.ByteArrayOutputStream()) {
+                    byte[] buf = new byte[8192]; int n;
+                    while ((n = in.read(buf)) != -1) { if (data.size() + n > 4_000_000) throw new IllegalStateException("Réponse trop grande"); data.write(buf, 0, n); }
+                    r.put("data", new String(data.toByteArray(), java.nio.charset.StandardCharsets.UTF_8));
+                }
+            }
+            call.resolve(r);
+        } catch (Exception e) { call.reject("Discogs indisponible : vérifie la connexion."); }
+        finally { if (conn != null) conn.disconnect(); }
+    }
     private TextRecognizer textRecognizer;
     @PluginMethod
     public void recognizeText(PluginCall call) {

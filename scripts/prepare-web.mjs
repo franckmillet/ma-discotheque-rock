@@ -5,16 +5,16 @@ const preview=process.argv.includes('--preview');
 await fs.mkdir(out,{recursive:true});
 for(const f of ['logo-header.png','icon-192.png','icon-512.png','apple-touch-icon.png','manifest.webmanifest','firebase-config.json'])await fs.copyFile(f,out+'/'+f);
 await fs.copyFile('native/android-bridge.js',out+'/android-bridge.js');
+await fs.copyFile('native/discogs-vault.js',out+'/discogs-vault.js');
 let html=await fs.readFile('index.html','utf8');
 function once(a,b){
  if(html.split(a).length!==2)throw Error('Adaptation source non applicable : '+a.slice(0,120));
  html=html.replace(a,()=>b);
 }
-once('</head>','<script src="./android-bridge.js"></script></head>');
-once('V25.27</span>','V25.27-A3</span>');
+once('</head>','<script src="./android-bridge.js"></script><script src="./discogs-vault.js"></script></head>');
+once('V25.27</span>','V25.27-A4</span>');
 once('if (\'serviceWorker\' in navigator && location.protocol.startsWith(\'http\')) {',"if (!window.vinylAndroid?.isNative() && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {");
 once('async function catalogJSON(url,timeout=15000){',"async function catalogJSON(url,timeout=15000){\n if(window.vinylAndroid?.hasHttp())return window.vinylAndroid.json(url,{Accept:'application/json'},timeout);");
-once('async function discogsJSON(url,token,signal){',"async function discogsJSON(url,token,signal){if(window.vinylAndroid?.hasHttp()){if(signal.aborted)throw Error('Recherche annulée');return window.vinylAndroid.json(url,{Accept:'application/json',Authorization:'Discogs token='+token},15000);}"); 
 once("function downloadBackup(file){const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}",
 "async function downloadBackup(file){if(window.vinylAndroid?.hasFiles())return window.vinylAndroid.saveFile(file);const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return true;}");
 once("const supported=typeof window.showDirectoryPicker==='function';","const supported=!window.vinylAndroid?.hasFiles()&&typeof window.showDirectoryPicker==='function';");
