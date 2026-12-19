@@ -31,6 +31,8 @@ jobs:
           npx cap sync android
           npm run check
           node scripts/test-bridge.cjs
+      - name: Installer les outils Android
+        uses: android-actions/setup-android@v3
       - name: Installer SDK et compiler
         run: |
           sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
