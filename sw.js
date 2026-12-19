@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.44-add-layout';
+const CACHE='vinylotheque-v25.45-search-layout';
 const FILES=[
   './',
   './index.html',
