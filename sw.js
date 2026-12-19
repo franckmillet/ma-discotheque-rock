@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.37-compact-collection';
+const CACHE='vinylotheque-v25.38-compact-artist-groups';
 const FILES=[
   './',
   './index.html',
