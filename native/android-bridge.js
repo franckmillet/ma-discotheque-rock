@@ -16,6 +16,14 @@
  window.vinylAndroid={
   isNative:()=>!!native(),
   hasFiles:()=>!!(native()&&platform()),
+  hasOCR:()=>!!(native()&&platform()),
+  async shareAPK(){return platform().shareAPK();},
+  async quit(){return platform().quit();},
+  ocrWorker(){
+   let stopped=false;
+   return {async setParameters(){},async terminate(){stopped=true;},
+    async recognize(canvas){if(stopped)throw Error('Analyse annulée');const base64=canvas.toDataURL('image/png').split(',')[1];const data=await platform().recognizeText({base64});if(stopped)throw Error('Analyse annulée');return {data};}};
+  },
   hasHttp:()=>!!(native()&&http()?.get),
   async saveFile(file){
    if(!native()||!platform())throw Error('Enregistrement natif indisponible');

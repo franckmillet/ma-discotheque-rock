@@ -42,6 +42,11 @@ try{
  await poll(()=>js("typeof records!=='undefined'&&typeof storeMulti==='function'&&!lock.open&&document.readyState==='complete'"));
  check(await js('window.vinylAndroid.isNative()'),'Android natif détecté');
  check(await js('window.vinylAndroid.hasFiles()'),'Pont de fichiers Android présent');
+ check(await js('collections.length===0&&document.getElementById("firstRun").open'),'Installation neuve sans utilisateur');
+ await saveShot('00-premiere-ouverture');
+ await js("document.getElementById('firstRunName').value='Collection test';document.getElementById('firstRunCreate').click()");
+ await poll(()=>js("!lock.open&&collections.length===1&&active!=='all'"));
+ check(await js("collections[0].name==='Collection test'"),'Utilisateur créé');
  await saveShot('01-accueil');
  await js('openAddChoice()');await wait(500);check(await js("document.getElementById('addChoice').open"),'Menu ajout visible');await saveShot('02-menu-ajout');
  await js("document.getElementById('addChoice').close();showForm();document.getElementById('artist').value='Artiste de test';document.getElementById('album').value='Disque fictif';document.getElementById('catalog').value='TEST 001';");
@@ -50,6 +55,9 @@ try{
  check(await js("records.some(r=>r.album==='Disque fictif'&&r.catalog==='TEST 001')"),'Disque présent en mémoire');
  check(await js("makeBackup().text().then(s=>s.includes('Disque fictif'))"),'Sauvegarde JSON contient le disque');
  await saveShot('04-collection-test');
+ await js("showDetail(records.find(r=>r.album==='Disque fictif').id)");await saveShot('05-detail');
+ await js("document.getElementById('detail').close();openAddChoice();document.getElementById('scanBtn').click()");await wait(800);await saveShot('06-scanner-pochette');await js('closeScan()');
+ await js("openAddChoice();document.getElementById('refScanBtn').click()");await wait(800);await saveShot('07-scanner-reference');await js("document.getElementById('refClose').click()");
  await js('location.reload()').catch(()=>{});
  await poll(()=>js("typeof records!=='undefined'&&!lock.open&&records.some(r=>r.album==='Disque fictif')"));
  check(true,'Données persistantes après rechargement');

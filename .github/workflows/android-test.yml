@@ -31,10 +31,12 @@ jobs:
           npx cap sync android
           npm run check
           node scripts/test-bridge.cjs
+          node scripts/test-a2.cjs
+          node scripts/test-native-prep.mjs
       - name: Installer les outils Android
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools'
+          packages: platform-tools
           log-accepted-android-sdk-licenses: false
       - name: Installer SDK et compiler
         run: |
@@ -42,23 +44,24 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk ../Vinylotheque_Test_A1.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../Vinylotheque_Test_A2.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Vinylotheque_Test_A1
-          path: Vinylotheque_Test_A1.apk
+          name: Vinylotheque_Test_A2
+          path: Vinylotheque_Test_A2.apk
           if-no-files-found: error
           retention-days: 7
       - name: Démarrer l'émulateur
         run: |
           sdkmanager --install "emulator" "system-images;android-35;google_apis;x86_64"
-          if [ -e /dev/kvm ]; then sudo chmod 666 /dev/kvm; fi
+          if [ ! -e /dev/kvm ]; then echo "Émulation matérielle KVM indisponible sur ce runner"; exit 1; fi
+          sudo chmod 666 /dev/kvm
           echo no | avdmanager create avd --force --name vinyl-test --package "system-images;android-35;google_apis;x86_64"
           nohup emulator -avd vinyl-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > emulator.log 2>&1 &
           timeout 240 adb wait-for-device
           timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
           adb shell input keyevent 82
-          adb install -r Vinylotheque_Test_A1.apk
+          adb install -r Vinylotheque_Test_A2.apk
       - name: Tests et captures Android
         run: node scripts/emulator-smoke.mjs
       - uses: actions/upload-artifact@v4

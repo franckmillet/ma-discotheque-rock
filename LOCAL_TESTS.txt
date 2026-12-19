@@ -1,0 +1,7 @@
+Syntaxe des 5 scripts embarqués validée.
+PASS : sauvegarde, annulation, partage, HTTP, OCR, partage APK, fermeture et comportement hors Android (simulations).
+PASS : lecture multiligne, texte complet prioritaire, variante de référence, reconnaissance et validation EAN.
+PASS : installation neuve vide, restauration de l’état précédent et migration historique.
+PASS : intégrité des contrôles, masquage base64, déclenchements automatiques et appels Android.
+PASS : préparation Android répétable, portrait, dépendance ML Kit, versionCode 2 (gabarit simulé).
+PASS : YAML
