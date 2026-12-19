@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.36-hide-scan-hint';
+const CACHE='vinylotheque-v25.37-compact-collection';
 const FILES=[
   './',
   './index.html',
