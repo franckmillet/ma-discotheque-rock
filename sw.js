@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.30-discogs-navigation-web';
+const CACHE='vinylotheque-v25.31-discogs-confirm-web';
 const FILES=[
   './',
   './index.html',
