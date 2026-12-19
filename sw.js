@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.43-loan-empty';
+const CACHE='vinylotheque-v25.44-add-layout';
 const FILES=[
   './',
   './index.html',
