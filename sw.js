@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.59-catalog-update';
+const CACHE='vinylotheque-v25.60-fast-reference-scan';
 const FILES=[
   './',
   './index.html',
@@ -9,6 +9,7 @@ const FILES=[
   './logo-header.png',
   './discogs-vault.js',
   './discogs-web.js',
+  './ref-barcode.js',
   './web-layout.css'
 ];
 self.addEventListener('install', event => {

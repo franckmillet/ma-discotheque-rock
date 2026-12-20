@@ -743,7 +743,7 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
  
 </section>
 <footer><div id="backupNotice" role="status" aria-live="polite" hidden></div><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div></footer>
-<dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialogtop"><h2 id="aboutTitle">À propos</h2><button type="button" class="btn primary uniform-close" id="aboutClose">Fermer</button></div><div class="about-body"><img class="about-logo" src="./icon-192.png" alt="Logo Vinylothèque"><div><div class="about-name">Vinyl<span>othèque</span></div><div class="about-label">Gestion de collections de vinyles</div></div><div class="about-rule"><div class="about-label">Version de l’application</div><div class="about-value" id="aboutVersion">25.59 Web</div></div><div><div class="about-label">Date de création</div><div class="about-value">10 décembre 2026</div></div><div><div class="about-label">Créateur</div><div class="about-value">Franck Millet</div></div><div class="about-rule"><div class="about-label">Dossier de sauvegarde</div><div id="aboutBackupPath" role="status">Non configuré</div><button type="button" class="btn primary" id="aboutBackupFolder">Modifier le dossier</button></div><div class="about-rule about-label">© 2026 — Vinylothèque</div></div></dialog>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialogtop"><h2 id="aboutTitle">À propos</h2><button type="button" class="btn primary uniform-close" id="aboutClose">Fermer</button></div><div class="about-body"><img class="about-logo" src="./icon-192.png" alt="Logo Vinylothèque"><div><div class="about-name">Vinyl<span>othèque</span></div><div class="about-label">Gestion de collections de vinyles</div></div><div class="about-rule"><div class="about-label">Version de l’application</div><div class="about-value" id="aboutVersion">25.60 Web</div></div><div><div class="about-label">Date de création</div><div class="about-value">10 décembre 2026</div></div><div><div class="about-label">Créateur</div><div class="about-value">Franck Millet</div></div><div class="about-rule"><div class="about-label">Dossier de sauvegarde</div><div id="aboutBackupPath" role="status">Non configuré</div><button type="button" class="btn primary" id="aboutBackupFolder">Modifier le dossier</button></div><div class="about-rule about-label">© 2026 — Vinylothèque</div></div></dialog>
 <dialog id="firstRun"><div class="dialogtop"><h2>Créer un utilisateur</h2><button class="btn primary uniform-close" id="firstRunClose">Fermer</button></div><p>Choisis un nom pour ta première collection, ou restaure une sauvegarde.</p><label for="firstRunName">Nom de l’utilisateur</label><input id="firstRunName" placeholder="Nom" autocomplete="off" maxlength="80"><button class="btn primary" id="firstRunCreate">Créer un utilisateur</button><button class="btn" id="firstRunImport">Importer une sauvegarde</button></dialog><dialog id="collectionsDialog"><div class="dialogtop"><h2>Gérer les collections</h2><button class="btn primary uniform-close" onclick="this.closest('dialog').close()">Fermer</button></div><div id="collectionsList"></div><button class="btn primary" id="newCollection">＋ Nouvelle collection</button></dialog><dialog id="vinylShareCollections"><div class="dialogtop"><h2>Partager une collection</h2><button class="btn uniform-close" id="vinylShareCollectionsClose">Fermer</button></div><div id="vinylShareCollectionsList"></div></dialog><dialog id="vinylImportShare"><div class="dialogtop"><h2 id="vinylImportTitle">Importer</h2><button class="btn uniform-close" id="vinylImportClose">Fermer</button></div><div id="vinylImportBody"></div></dialog><dialog id="importMode"><div class="dialogtop"><h2>Importer une sauvegarde</h2><button class="btn uniform-close" id="importModeClose">Fermer</button></div><button class="btn backup-choice" id="restoreMode"><span><strong>Restaurer ma collection</strong><small>Remplacer toutes les collections</small></span></button><button class="btn backup-choice" id="mergeMode"><span><strong>Fusionner les collections</strong><small>Ajouter les exemplaires absents, sans écraser les autres</small></span></button></dialog><dialog id="mergeDialog"><div class="dialogtop"><h2>Fusion des collections</h2><button class="btn uniform-close" id="mergeClose">Fermer</button></div><div id="mergeSummary"></div><button class="btn primary" id="mergeConfirm">Confirmer la fusion</button></dialog><dialog id="duplicatesDialog"><div class="dialogtop"><h2>Vérification des doublons</h2><button class="btn uniform-close" id="duplicatesClose">Fermer</button></div><div id="duplicatesBody"></div></dialog><dialog id="backupMenu"><div class="dialogtop"><h2>Gestion de ma collection</h2><button class="btn uniform-close" id="backupMenuClose" aria-label="Fermer">Fermer</button></div><button class="btn backup-choice" id="backupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span><strong>Sauvegarder ma collection</strong><small>Enregistrer la sauvegarde JSON</small></span></button><button class="btn backup-choice" id="importBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><span><strong>Importer</strong><small>Sauvegarde, collection ou disque (JSON ou TXT)</small></span></button><button class="btn primary backup-choice" id="shareBackupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3z M3 5l9 8 9-8"/></svg><span><strong>Envoyer ma sauvegarde</strong><small>Partager la sauvegarde complète</small></span></button><button class="btn backup-choice" id="shareAppBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg><span><strong>Partager l’application</strong><small>Partager le lien de la Vinylothèque</small></span></button><hr class="erase-separator"><button type="button" class="btn backup-choice" id="eraseCollectionBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span><strong>Effacer ma collection</strong></span></button></dialog><dialog id="eraseCollectionDialog" aria-labelledby="eraseCollectionTitle"><div class="dialogtop"><h2 id="eraseCollectionTitle">Effacer ma collection ?</h2></div><p id="eraseCollectionMessage"></p><p>Pense à effectuer une sauvegarde avant de continuer.</p><div class="erase-actions"><button type="button" class="btn" id="eraseCollectionCancel" autofocus>Annuler</button><button type="button" class="btn primary" id="eraseCollectionConfirm">Tout effacer</button></div></dialog>
 <dialog id="shareAppDialog"><div class="dialogtop"><h2>Partager la <span style="color:white">Vinyl</span><span style="color:#e53945">othèque</span></h2><button class="btn uniform-close" id="shareAppClose" aria-label="Fermer">Fermer</button></div><p class="hint">Ce lien ouvre la Vinylothèque. Ta collection reste sur ton appareil.</p><p id="shareAppUrl" style="overflow-wrap:anywhere"></p><button class="btn primary" id="shareLinkBtn" style="width:100%">Copier ou partager le lien</button></dialog><dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="btn vinyl-share-icon" id="detailShare" type="button" aria-label="Partager ce disque" title="Partager ce disque"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg></button><button class="btn primary" id="detailDelete" aria-label="Supprimer le vinyle" title="Supprimer le vinyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button><button class="btn primary uniform-close" id="detailClose">Fermer</button></div><div id="detailBody"></div></dialog>
 <dialog id="addChoice" style="width:min(440px,92vw);box-sizing:border-box"><div class="dialogtop"><h2>Ajouter un disque</h2><select id="voiceLanguage" aria-label="Langue de reconnaissance"><option value="fr-FR">FR</option><option value="en-US">EN</option></select><button class="btn primary uniform-close" id="addChoiceClose" autofocus>Fermer</button></div><div class="add-choice-layout"><div class="add-search-area"><div class="add-search-row"><input id="addChoiceTerm" placeholder="Artiste ou album" aria-label="Artiste ou album"><button type="button" class="btn primary" id="voiceSearch" title="Recherche vocale" aria-label="Recherche vocale"><svg class="voice-mic-icon" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg><svg aria-hidden="true" class="voice-stop-icon" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span id="voiceSearchLabel" class="add-voice-label">🎙️ Recherche vocale</span></button><button type="button" class="btn primary" id="addChoiceSearch" aria-label="Valider la recherche" title="Valider la recherche"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></button></div><span id="voiceStatus" role="status" aria-live="polite"></span></div><div class="add-scan-row"><button type="button" class="btn primary" id="scanBtn"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="14" r="3"/></svg><span>Scanner une<br>pochette</span></button><button type="button" class="btn primary" id="refScanBtn"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5v14M7 5v14M11 5v14M14 5v14M18 5v14M21 5v14"/></svg><span>Scanner une<br>référence</span></button></div><button type="button" class="btn primary" id="guidedAdd">🎙️ Ajouter par dictée guidée</button><button class="btn" id="addChoiceManual">Saisie manuelle sans recherche</button></div></dialog><dialog id="queryDialog"><h2>Recherche de vinyles</h2><label for="queryText">Artiste / Album</label><input id="queryText" placeholder="Artiste ou album"><details id="queryRaw" hidden><summary>Texte brut reconnu</summary><pre id="queryRawText"></pre></details><p>Afficher les résultats de recherche ?</p><div class="toolbar"><button class="btn primary" id="queryYes" autofocus>Oui</button><button class="btn" id="queryNo">Non</button></div></dialog><dialog id="unifiedResults"><div id="unifiedFixed"><div class="dialogtop"><h2>Résultats de recherche</h2><button class="btn primary uniform-close" id="unifiedClose" autofocus>Fermer</button></div><div class="coverSearch"><input id="unifiedTerm" aria-label="Recherche"><button class="btn" id="lookupRefresh" title="Actualiser">↻</button><button type="button" class="btn primary" id="lookupVoice" aria-label="Recherche vocale">🎙️</button></div><select id="searchSources" aria-label="Moteur de recherche" hidden><option value="Toutes">Toutes</option><option value="Discogs" id="dgTab" hidden disabled>Discogs</option><option value="iTunes">iTunes</option><option value="MusicBrainz">MusicBrainz</option><option value="Deezer">Deezer</option></select><div id="dgNoticeSearch" class="dg-notice" hidden><span>Un compte Discogs connecté peut améliorer la précision des recherches, notamment les pressages.</span><button class="btn" id="dgConfigureSearch" type="button">Configurer Discogs</button></div><p class="hint" id="searchSummary" aria-live="polite"></p><div class="toolbar" id="multiActions" style="display:none"><button class="btn primary" type="button" id="addSelectedBtn">Ajouter les disques (0)</button><button class="btn small" type="button" id="addSelectedWishBtn">♥ Ajouter aux recherchés (0)</button></div><div id="continuePhotoRow" hidden><button class="btn" type="button" id="continuePhotoBtn">Continuer avec la photo</button><img id="continuePhotoThumb" alt="Photo scannée"></div></div><div class="results" id="results"></div></dialog><dialog id="scanner"><div id="scanFixedHeader"><div class="toolbar"><h2>Scanner une pochette</h2><button class="btn primary uniform-close" id="scanClose">Fermer</button></div><div class="toolbar" id="scanModes"><button class="btn" data-mode="ocr">OCR pochette</button><button class="btn" data-mode="label">OCR étiquette</button></div></div><div id="scanScroll"><div id="scanStage" data-camera="starting"><div id="scanCameraMessage" role="status">Ouverture de la caméra…</div><video id="scanVideo" autoplay muted playsinline></video><img id="scanPreview" hidden alt="Photo capturée"><svg id="scanFrames" viewBox="0 0 320 320"><rect id="scanFrame" x="12" y="12" width="296" height="296" fill="none" stroke="#378bff" stroke-width="3"/><text id="scanFrameLabel" x="160" y="29" text-anchor="middle" fill="#378bff" font-weight="bold"></text><g id="labelFrame" style="display:none"><path id="labelShade" fill="black" fill-opacity=".55" fill-rule="evenodd"/><circle id="labelCircle" cx="160" cy="160" r="120" fill="none" stroke="#ef4444" stroke-width="3"/></g></svg><div id="visionQuotaOverlay"><p id="visionQuota" aria-live="polite">Quota : connexion requise</p><div style="height:10px;background:#22c55e;border-radius:8px;overflow:hidden" id="visionGauge" hidden><div id="visionUsed" style="height:100%;width:0;background:#dc2626"></div></div></div></div><p class="hint" id="scanHint" hidden></p><label id="circleControl" hidden>Diamètre du cadre <input id="circleSize" type="range" min="80" max="150" value="120"></label><div id="ocrCrop" hidden><p>Glisse la photo · poignées rouges pour recadrer le texte</p><div id="ocrSliders"><div id="scanPhotoWrap"><canvas id="ocrPreview" aria-label="Cadre de recadrage interactif"></canvas><div id="scanProgress" hidden><div class="scan-progress-panel"><p>Analyse en cours…</p><div id="scanTrack" role="progressbar" aria-label="Analyse" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="scanFill"></div></div><div id="scanPercent">0 %</div></div></div></div></div><button class="btn" id="cropReset" type="button">Réinitialiser</button></div><p id="scanStatus" aria-live="polite"></p><div class="toolbar" id="scanActions"><button class="btn primary" id="scanCapture">● Photographier</button><button class="btn" id="scanImport">Importer une photo</button><input type="file" accept="image/*" id="scanFile" hidden><button class="btn" id="visionLogout" hidden>Déconnexion</button></div><button class="btn primary" id="ocrAnalyze" hidden>Analyser la pochette</button><button class="btn primary" id="visionAnalyze" hidden>Analyser la pochette</button><div id="visionAccount"><button class="btn" id="visionLogin">Se connecter avec Google</button> </div><details id="ocrRaw" hidden><summary>Texte brut reconnu</summary><pre id="ocrRawText"></pre></details><button class="btn" id="scanManual" hidden>Continuer manuellement avec la photo</button><input type="hidden" id="scanQuery"><div id="scanResults"></div></div></dialog>
@@ -772,7 +772,7 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
     <div id="refFrame" data-state="waiting" hidden aria-hidden="true"><span class="ref-crop-handle" data-handle="lt"></span><span class="ref-crop-handle" data-handle="t"></span><span class="ref-crop-handle" data-handle="rt"></span><span class="ref-crop-handle" data-handle="r"></span><span class="ref-crop-handle" data-handle="rb"></span><span class="ref-crop-handle" data-handle="b"></span><span class="ref-crop-handle" data-handle="lb"></span><span class="ref-crop-handle" data-handle="l"></span><span class="ref-crop-handle ref-crop-move" data-handle="move">✥</span></div>
     <button id="refTorch" type="button" class="btn" aria-label="Lampe de poche : caméra arrêtée" aria-pressed="false" title="Lampe de poche : caméra arrêtée" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v5l-3 3v11h-4V10L7 7zM7 6h10M12 14v2"/></svg></button>
   </div>
-  <div id="refOverlay" role="status" aria-live="polite">En attente de lecture</div><p class="hint" id="refHint">Place la référence ou le code-barres dans le cadre rouge.</p><div id="refPhotoControls" class="ref-row" hidden><button type="button" class="btn" id="refZoomOut" aria-label="Dézoomer">−</button><button type="button" class="btn" id="refZoomIn" aria-label="Zoomer">+</button><button type="button" class="btn" id="refPhotoReset">Réinitialiser</button></div><button class="btn primary" type="button" id="refAnalyze" hidden>Analyser la référence</button>
+  <div id="refOverlay" role="status" aria-live="polite">En attente de lecture</div><div id="refElapsed" class="hint" style="text-align:center;margin:0 0 4px;color:#fbbf24;font-variant-numeric:tabular-nums" hidden>0 s</div><p class="hint" id="refHint">Place la référence ou le code-barres dans le cadre rouge.</p><div id="refPhotoControls" class="ref-row" hidden><button type="button" class="btn" id="refZoomOut" aria-label="Dézoomer">−</button><button type="button" class="btn" id="refZoomIn" aria-label="Zoomer">+</button><button type="button" class="btn" id="refPhotoReset">Réinitialiser</button></div><button class="btn primary" type="button" id="refAnalyze" hidden>Analyser la référence</button>
   <div class="ref-row"><button class="btn" type="button" id="refImport">Importer une photo</button><button class="btn primary" type="button" id="refCapture">● Photographier</button><input id="refFile" type="file" accept="image/*" hidden></div>
   <div class="field"><label for="refValue">Référence (saisie manuelle si nécessaire)</label><input id="refValue" placeholder="Ex. SHVL 804" type="text" autocomplete="off" spellcheck="false" maxlength="160" enterkeyhint="search"></div>
   <div class="field"><label for="refKind">Type de référence</label><select id="refKind"><option value="auto">Détection automatique</option><option value="catno">Numéro de catalogue</option><option value="pressing">Numéro de pressage (ex. 2407831-A)</option><option value="barcode">Code-barres</option></select></div>
@@ -822,6 +822,7 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
  </div>
 </dialog>
 <dialog id="iggyDialog" aria-labelledby="iggyTitle"><h2 id="iggyTitle">Le choix d'Iggy 🤘</h2><p id="iggyEmpty" hidden></p><div id="iggyInfo"><img id="iggyCover" alt="Pochette du disque" hidden><div id="iggyPlaceholder" hidden>♫</div><div id="iggyArtist"></div><div id="iggyAlbum"></div><p class="hint" id="iggyMeta"></p></div><button class="btn primary" id="iggyListen" type="button">✓ C'est parti, j'écoute !</button><button class="btn" id="iggyNext" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3-2 4-4m4-4c1-1 2-2 4-2h3m-4-4 4 4-4 4"/></svg> Proposer un autre disque</button><button class="btn uniform-close" id="iggyClose" type="button">Fermer</button></dialog>
+<script src="./ref-barcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script>
 document.getElementById('aboutOpen').addEventListener('click',()=>{document.getElementById('aboutDialog').showModal();});
@@ -1399,10 +1400,22 @@ async function detailEditionSearch(reference=false,append=false){
  try{
   let data=await query(state.params,page);if(!current())return;
   let items=(data.results||[]).map(a4DiscogsItem).filter(Boolean);
+  if(!append&&!items.length&&state.params.catno){
+   const code=String(state.params.catno).replace(/[\s-]/g,'');
+   if(window.vinylBarcode?.valid(code)){
+    const variants=[...new Set([code,code.length===13&&code.startsWith('0')?code.slice(1):code.length===12?'0'+code:code])];
+    for(const barcode of variants){
+     status.textContent='Recherche Discogs par code-barres : '+barcode+'…';
+     const params={barcode};const reply=await query(params,1);if(!current())return;
+     const found=(reply.results||[]).map(a4DiscogsItem).filter(Boolean);
+     if(found.length){state.params=params;data=reply;items=found;break;}
+    }
+   }
+  }
   if(!state.form&&!append&&!items.length&&state.params.catno){
    state.params=detailEditionParams(state.record,false);data=await query(state.params,1);if(!current())return;items=(data.results||[]).map(a4DiscogsItem).filter(Boolean);
   }
-  if(!append&&!items.length&&!state.params.catno&&!state.params.q){
+  if(!append&&!items.length&&!state.params.catno&&!state.params.barcode&&!state.params.q){
    state.params={q:[state.record.artist,state.record.album].filter(Boolean).join(' ')};data=await query(state.params,1);if(!current())return;items=(data.results||[]).map(a4DiscogsItem).filter(Boolean);
   }
   state.page=page;state.pages=Number(data.pagination?.pages)||1;
@@ -1413,9 +1426,9 @@ async function detailEditionSearch(reference=false,append=false){
    b.innerHTML=searchCoverMarkup(x.artworkUrl100,'search-edition-cover')+'<span><strong>'+esc(x.artistName+' — '+x.collectionName)+'</strong><small>'+esc([x.releaseDate||'Année inconnue',x.discogsCountry].filter(Boolean).join(' · '))+'</small>'+editionCatalogMarkup(x.discogsCatalog)+'<small>'+esc([x.discogsLabel,x.discogsPressing].filter(Boolean).join(' · '))+'</small></span>';
    b.onclick=()=>detailEditionSelect(item);$('detailEditionList').append(b);
   }
-  status.textContent=state.items.length?state.items.length+' édition'+(state.items.length>1?'s':'')+' affichée'+(state.items.length>1?'s':'')+(state.params.catno?' — recherche par référence':''):'Aucune édition vinyle trouvée.';
-  more.hidden=state.page>=state.pages;broaden.hidden=!state.params.catno||(state.form&&!state.record.artist.trim()&&!state.record.album.trim());
- }catch(e){if(!current())return;status.textContent='Recherche Discogs impossible. Vérifie la connexion puis réessaie.';more.hidden=!append;broaden.hidden=!state.params?.catno||(state.form&&!state.record.artist.trim()&&!state.record.album.trim());}
+  status.textContent=state.items.length?state.items.length+' édition'+(state.items.length>1?'s':'')+' affichée'+(state.items.length>1?'s':'')+(state.params.barcode?' — recherche par code-barres':state.params.catno?' — recherche par référence':''):'Aucune édition vinyle trouvée.';
+  more.hidden=state.page>=state.pages;broaden.hidden=!(state.params.catno||state.params.barcode)||(state.form&&!state.record.artist.trim()&&!state.record.album.trim());
+ }catch(e){if(!current())return;status.textContent='Recherche Discogs impossible. Vérifie la connexion puis réessaie.';more.hidden=!append;broaden.hidden=!(state.params?.catno||state.params?.barcode)||(state.form&&!state.record.artist.trim()&&!state.record.album.trim());}
 }
 function detailEditionFormat(formats){
  const text=(formats||[]).filter(f=>/vinyl/i.test(f.name||'')).flatMap(f=>f.descriptions||[]).join(' ');
@@ -1465,7 +1478,7 @@ $('detailEditionBack').onclick=()=>{
  ++detailEditionRun;const state=detailEditionState;if(!state)return;
  $('detailEditionCompareView').hidden=true;$('detailEditionSearchView').hidden=false;
  $('detailEditionStatus').textContent=state.items.length+' édition(s) affichée(s)';
- $('detailEditionMore').hidden=state.page>=state.pages;$('detailEditionBroaden').hidden=!state.params?.catno||(state.form&&!state.record.artist.trim()&&!state.record.album.trim());
+ $('detailEditionMore').hidden=state.page>=state.pages;$('detailEditionBroaden').hidden=!(state.params?.catno||state.params?.barcode)||(state.form&&!state.record.artist.trim()&&!state.record.album.trim());
 };
 $('detailEditionApply').onclick=async()=>{
  const state=detailEditionState;if(!state?.proposed)return;
@@ -2148,8 +2161,8 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
  'use strict';
  const el=id=>document.getElementById(id);
  const dialog=el('refScanner'),value=el('refValue'),kind=el('refKind'),video=el('refVideo'),preview=el('refPreview'),results=el('refMatches'),progress=el('refProgress');
- let generation=0,stream=null,worker=null,controller=null,busy=false,page='scan',pendingMatch=null,cameraState='starting';
- let autoEpoch=0,autoTimer=null,autoWorker=null,torchOn=false,torchPending=false;
+ let generation=0,stream=null,controller=null,busy=false,page='scan',pendingMatch=null,cameraState='starting';
+ let autoEpoch=0,autoTimer=null,barcodeTimer=null,refOCRSession=null,readClock=null,readStarted=0,torchOn=false,torchPending=false;
  let catalogOnly=false;
  const frame=el('refFrame'),viewport=el('refViewport'),torch=el('refTorch');
  let photoSource=null,photoLive=false,photoZoom=1,photoPan={x:0,y:0},photoCrop={l:.08,t:.32,r:.92,b:.68};
@@ -2192,7 +2205,62 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   }}
   finally{if(stream?.getVideoTracks()[0]===track){torchPending=false;updateTorch();}}
  }
- function stopAuto(){autoEpoch++;clearTimeout(autoTimer);autoTimer=null;if(autoWorker){const w=autoWorker;autoWorker=null;Promise.resolve(w.terminate()).catch(()=>{});}}
+ function stopReadClock(){clearInterval(readClock);readClock=null;el('refElapsed').hidden=true;}
+ function startReadClock(){
+  stopReadClock();readStarted=Date.now();const node=el('refElapsed');node.hidden=false;
+  const tick=()=>{const sec=Math.floor((Date.now()-readStarted)/1000);node.textContent=sec+' s écoulées'+(sec>=15?' — si besoin, ajuste le cadre ou saisis la référence.':'');};
+  tick();readClock=setInterval(tick,1000);
+ }
+ function deadline(p,ms,message){let timer;return Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(message)),ms);})]).finally(()=>clearTimeout(timer));}
+ function disposeOCR(w){if(w){try{Promise.resolve(w.terminate()).catch(()=>{});}catch(e){}}}
+ function releaseRefOCR(){const s=refOCRSession;refOCRSession=null;if(s){s.cancelled=true;disposeOCR(s.worker);s.worker=null;}}
+ function warmRefOCR(){
+  if(refOCRSession)return refOCRSession;
+  const s={worker:null,cancelled:false,queue:Promise.resolve(),ready:false};refOCRSession=s;
+  const init=Promise.resolve().then(()=>a2OCRWorker()).then(w=>{if(s.cancelled||refOCRSession!==s){disposeOCR(w);throw Error('Lecture annulée');}s.worker=w;s.ready=true;return w;});
+  s.promise=deadline(init,25000,'Préparation OCR trop longue').catch(e=>{if(refOCRSession===s)releaseRefOCR();else s.cancelled=true;throw e;});
+  s.promise.catch(()=>{});return s;
+ }
+ async function runRefOCR(source,variants,active,onStage,quick=false){
+  if(!active())return null;
+  let s=warmRefOCR();
+  const prior=s.queue;
+  const task=(async()=>{
+   await prior.catch(()=>{});if(!active())return null;
+   if(s.cancelled){return runRefOCR(source,variants,active,onStage,quick);}
+   if(!s.ready)onStage('Préparation du moteur OCR…');
+   const w=await s.promise;if(!active()||s.cancelled)return null;
+   const live=()=>active()&&!s.cancelled;
+   try{return await deadline(recognizeReference(w,source,variants,live,onStage,quick),25000,'Lecture OCR trop longue');}
+   catch(e){if(refOCRSession===s)releaseRefOCR();throw e;}
+  })();
+  s.queue=task;return task;
+ }
+ function stopAuto(){autoEpoch++;clearTimeout(autoTimer);clearTimeout(barcodeTimer);autoTimer=barcodeTimer=null;stopReadClock();}
+ function wantBarcode(){return catalogOnly||!['catno','pressing'].includes(kind.value);}
+ async function newBarcodeReader(){
+  const reader={native:null};
+  if('BarcodeDetector' in window){
+   try{
+    let formats=['ean_13','ean_8','upc_a','upc_e','code_128'];
+    if(typeof BarcodeDetector.getSupportedFormats==='function'){const available=await deadline(BarcodeDetector.getSupportedFormats(),800,'Lecteur natif indisponible');formats=formats.filter(f=>available.includes(f));}
+    if(formats.length)reader.native=new BarcodeDetector({formats});
+   }catch(e){}
+  }
+  return reader;
+ }
+ async function readBarcode(reader,canvas,active){
+  if(!wantBarcode()||!active())return '';
+  if(reader.native){
+   try{
+    const codes=await deadline(reader.native.detect(canvas),850,'Lecture native trop longue');
+    if(!active())return '';
+    for(const entry of codes){const raw=barcodeDigits(String(entry.rawValue||''));const code=entry.format==='upc_e'?window.vinylBarcode?.expandUPCE(raw):raw;if(code&&validBarcode(code))return code;}
+   }catch(e){reader.native=null;}
+  }
+  if(!active())return '';
+  try{return window.vinylBarcode?.read(canvas)||'';}catch(e){return '';}
+ }
  function finishPreview(live=true){if(cameraState!=='unavailable')cameraState='retry';video.hidden=true;preview.hidden=false;viewport.dataset.captured=live?'live':'import';frame.hidden=false;el('refCameraPlaceholder').hidden=true;el('refCapture').textContent='Reprendre une photo';el('refHint').textContent='Pince pour zoomer, glisse la photo et ajuste le cadre orange.';updateTorch();drawReferencePhoto();}
  function detectedReference(detected){el('refHint').textContent=detected?(catalogOnly?'Référence catalogue détectée.':'Recherche automatique en cours…'):'Recadre la référence ou saisis-la manuellement.';value.value=detected;frameState(detected?'detected':'waiting');status('refReadState',detected?'✓ Référence détectée : '+detected:'⚠ Aucune référence détectée. Saisis-la ou reprends la photo.',detected?'ok':'error');if(detected)setProgress(100);else progress.hidden=true;}
  const current=g=>dialog.open&&g===generation;
@@ -2207,18 +2275,18 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   }}
   torchOn=false;torchPending=false;updateTorch();video.srcObject=null;video.hidden=true;frame.hidden=true;
  }
- function cancel(){generation++;if(controller)controller.abort();controller=null;if(worker){const w=worker;worker=null;Promise.resolve(w.terminate()).catch(()=>{});}stopCamera();busy=false;progress.hidden=true;}
+ function cancel(){generation++;if(controller)controller.abort();controller=null;stopCamera();releaseRefOCR();busy=false;progress.hidden=true;}
  function close(){cancel();pendingMatch=null;if(dialog.open)dialog.close();}
  function resetResults(){results.replaceChildren();dialog.dataset.matches='false';el('refImportRelease').hidden=true;el('refVerify').hidden=true;el('refDiscogsLink').hidden=true;el('refDiscogsLink').removeAttribute('href');el('refWebFallback').hidden=true;el('refWebShortLink').hidden=true;status('refSearchState','○ Recherche en attente');progress.hidden=true;}
  function resetRead(){value.value='';frameState('waiting');status('refReadState','○ En attente de lecture');resetResults();}
  async function camera(){
   stopCamera();cameraState='starting';delete viewport.dataset.captured;preview.hidden=true;photoSource=null;photoPointers.clear();photoGesture=null;frame.style.cssText='';updateTorch();el('refCameraPlaceholder').hidden=false;el('refCapture').textContent='● Ouvrir la caméra';resetRead();
-  const g=++generation;refresh();el('refHint').textContent=catalogOnly?'Place la référence catalogue dans le cadre rouge. Lecture automatique.':'Place la référence ou le code-barres dans le cadre rouge. Lecture automatique.';
+  const g=++generation;refresh();warmRefOCR();el('refHint').textContent=catalogOnly?'Place la référence catalogue ou le code-barres dans le cadre rouge. Lecture automatique.':'Place la référence ou le code-barres dans le cadre rouge. Lecture automatique.';
   try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
    if(!current(g)||document.hidden){s.getTracks().forEach(t=>t.stop());return;}stream=s;cameraState='active';el('refCapture').textContent='● Photographier';video.srcObject=s;video.hidden=false;frame.hidden=false;el('refCameraPlaceholder').hidden=true;configureTorch();refresh();startAuto(g);
   }catch(e){if(current(g)){cameraState=['NotFoundError','DevicesNotFoundError'].includes(e.name)||!navigator.mediaDevices?.getUserMedia?'unavailable':'retry';el('refHint').textContent='Caméra indisponible : importe une photo ou saisis la référence.';status('refReadState','Caméra indisponible — lecture sur photo possible.','error');frame.hidden=false;refresh();}}
  }
- function barcodeDigits(text){const clean=text.replace(/[\s-]/g,'');return /^\d{8}$|^\d{12,14}$/.test(clean)?clean:'';}
+ function barcodeDigits(text){const clean=String(text||'').replace(/[\s-]/g,'');return /^\d{8}$|^\d{12,14}$/.test(clean)?clean:'';}
  function validBarcode(s){if(!barcodeDigits(s))return false;let sum=0;for(let i=s.length-2,j=0;i>=0;i--,j++)sum+=Number(s[i])*(j%2?1:3);return (10-sum%10)%10===Number(s.at(-1));}
  function normalizeRef(text){return String(text||'').normalize('NFKC').replace(/[‐‑‒–—−]/g,'-').replace(/\s*([./-])\s*/g,'$1').replace(/\s+/g,' ').trim().toUpperCase();}
  function catalogueScore(q){
@@ -2226,7 +2294,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   if(/\b(?:STEREO|MONO|RPM|TOURS?|COPYRIGHT|SIDE|FACE|MADE|RECORDS?|VINYL)\b/.test(q))return 0;
   const digits=(q.match(/\d/g)||[]).length,letters=(q.match(/[A-Z]/g)||[]).length;
   if(digits<3||q.split(' ').length>4||letters>digits+6)return 0;
-  if(/^\d+$/.test(q)){if(q.length<5||q.length>11)return 0;return 34+Math.min(digits,9);}
+  if(/^\d+$/.test(q)){if(q.length<5||q.length>(kind.value==='catno'?14:11))return 0;return 34+Math.min(digits,9);}
   if(!/\d{2,}/.test(q))return 0;
   if(q.split(' ').some(x=>/^[A-Z]{7,}$/.test(x)))return 0;
   return 45+Math.min(digits,10)*3+(q.includes('-')?7:0)+(letters?5:0)-(q.split(' ').length-1)*3;
@@ -2235,9 +2303,9 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   const found=new Map(),add=(raw,bonus=0)=>{
    const q=normalizeRef(raw).replace(/^[./_-]+|[./_-]+$/g,'');if(!q)return;
    const digits=barcodeDigits(q);
-   const barcode=!['catno','pressing'].includes(kind.value)&&digits&&validBarcode(digits);
+   const barcode=wantBarcode()&&digits&&validBarcode(digits);
    if(kind.value==='barcode'&&!barcode)return;
-   if(!barcode&&digits&&digits.length>=12&&!['catno','pressing'].includes(kind.value))return;
+   if(!barcode&&digits&&digits.length>=12&&kind.value==='auto')return;
    const score=barcode?120:catalogueScore(q)+bonus;if(!barcode&&!catalogueScore(q))return;
    const value=barcode?digits:q;
    if(!found.has(value)||found.get(value).score<score)found.set(value,{value,score});
@@ -2259,7 +2327,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
  function ocrCanvas(source,variant){
   const c=document.createElement('canvas'),center=variant!=='wide',factor=center?.72:1;
   const sw=Math.max(1,Math.round(source.width*factor)),sh=Math.max(1,Math.round(source.height*(center?.83:1)));
-  const scale=Math.min(2.4,Math.max(1,1500/sw));c.width=Math.round(sw*scale);c.height=Math.round(sh*scale);
+  const scale=Math.min(2.2,1350/Math.max(sw,sh));c.width=Math.max(1,Math.round(sw*scale));c.height=Math.max(1,Math.round(sh*scale));
   const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(source,(source.width-sw)/2,(source.height-sh)/2,sw,sh,0,0,c.width,c.height);
   if(variant==='raw')return c;
   const im=ctx.getImageData(0,0,c.width,c.height),d=im.data,pixels=c.width*c.height,values=new Uint8Array(pixels),hist=new Uint32Array(256);
@@ -2285,10 +2353,11 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   }
   ctx.putImageData(im,0,0);return c;
  }
- async function recognizeReference(w,source,variants,active){
+ async function recognizeReference(w,source,variants,active,onStage=()=>{},quick=false){
   const found=new Map();
-  for(const variant of variants){
+  for(const [index,variant] of variants.entries()){
    if(!active())return null;
+   onStage('Lecture du texte '+(index+1)+'/'+variants.length+'…');
    // Sparse blocks for a wider image, single line for the focused rectangle.
    await w.setParameters({tessedit_pageseg_mode:variant==='wide'?'11':'7'});
    if(!active())return null;
@@ -2299,7 +2368,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
     info.count++;info.confidence=Math.max(info.confidence,confidence);info.score=Math.max(info.score,candidate.score);found.set(candidate.value,info);
    }
    const top=[...found.values()].sort((a,b)=>(b.score+b.confidence*.25+b.count*16)-(a.score+a.confidence*.25+a.count*16))[0];
-   if(top&&((top.score===120&&top.confidence>=65)||(top.count>=2&&top.confidence>=65)))return top;
+   if(top&&((top.score===120&&top.confidence>=65)||(top.count>=2&&top.confidence>=65)||(quick&&top.confidence>=92&&top.score>=65)))return top;
   }
   return [...found.values()].sort((a,b)=>(b.score+b.confidence*.25+b.count*16)-(a.score+a.confidence*.25+a.count*16))[0]||null;
  }
@@ -2370,46 +2439,52 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   return result&&result.confidence>=65&&result.score>=42?result.value:'';
  }
  async function startAuto(g){
-  const epoch=++autoEpoch,canvas=document.createElement('canvas');
-  let previous='',matches=0,detector=null,ocrFailed=false,nextOCR=0;
-  if('BarcodeDetector' in window){try{detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});}catch(e){}}
+  const epoch=++autoEpoch,ocrCanvasLive=document.createElement('canvas'),barCanvas=document.createElement('canvas');
+  let previous='',matches=0,reader=null;
   const active=()=>current(g)&&epoch===autoEpoch&&!!stream&&!busy&&!document.hidden&&!value.value.trim();
-  const schedule=delay=>{if(active())autoTimer=setTimeout(tick,delay);};
-  function accept(q){
+  const scheduleOCR=ms=>{if(active())autoTimer=setTimeout(ocrTick,ms);};
+  const scheduleBarcode=ms=>{if(active()&&wantBarcode())barcodeTimer=setTimeout(barTick,ms);};
+  const ready=()=>video.videoWidth&&video.readyState>=2;
+  function accept(q,crop,byBarcode=false){
    if(!active())return;
-   try{keepReferencePhoto(video,true);}catch(e){keepReferencePhoto(canvas,false);}
-   stopCamera();finishPreview();detectedReference(q);refresh();search();
+   try{keepReferencePhoto(video,true);}catch(e){keepReferencePhoto(crop,false);}
+   stopCamera();finishPreview();detectedReference(q);
+   if(byBarcode)status('refReadState','✓ Code-barres détecté : '+q,'ok');
+   refresh();search();
   }
-  async function tick(){
-   if(!active())return;
-   if(!video.videoWidth||video.readyState<2){schedule(400);return;}
+  async function barTick(){
+   if(!active()||!wantBarcode())return;
+   if(!ready()){scheduleBarcode(250);return;}
    try{
-    cropPhoto(video,true,canvas,1100);
-    if(detector&&!['catno','pressing'].includes(kind.value)){
-     try{const codes=await detector.detect(canvas);if(!active())return;const code=codes.map(x=>barcodeDigits(x.rawValue)).find(d=>d&&validBarcode(d));if(code){accept(code);return;}}catch(e){}
-    }
-    if(!ocrFailed&&Date.now()>=nextOCR){
-     frameState('reading');status('refReadState','● Lecture de la référence en cours…','busy');
-     try{
-      if(!window.vinylAndroid?.hasOCR()&&!window.Tesseract)throw Error('OCR indisponible');
-      if(!autoWorker){
-       const w=await a2OCRWorker();
-       if(!active()){await w.terminate();return;}
-       autoWorker=w;await w.setParameters({tessedit_pageseg_mode:'6'});
-      }
-      if(!active())return;
-      const result=await recognizeReference(autoWorker,canvas,['wide','contrast'],active);if(!active())return;
-      const q=automaticCandidate(result);
-      if(q&&q===previous){matches++;}else{previous=q;matches=q?1:0;}
-      if(q&&(matches>=2||(result.confidence>=90&&result.score>=65&&result.count>=2))){accept(q);return;}
-      frameState('waiting');status('refReadState',q?'○ Référence possible — garde le cadrage stable.':'○ En attente de lecture');
-     }catch(e){if(!active())return;ocrFailed=true;frameState('waiting');status('refReadState','○ Lecture automatique indisponible — utilise Photographier.');}
-     nextOCR=Date.now()+(window.vinylAndroid?.hasOCR()?250:1400);
-    }
-   }catch(e){if(active())frameState('waiting');}
-   schedule(350);
+    cropPhoto(video,true,barCanvas,1450);
+    if(!reader)reader=await newBarcodeReader();
+    if(!active())return;
+    const code=await readBarcode(reader,barCanvas,active);
+    if(code&&active()){accept(code,barCanvas,true);return;}
+   }catch(e){}
+   scheduleBarcode(300);
   }
-  schedule(350);
+  function stage(message){if(active()){frameState('reading');status('refReadState','● '+message+(wantBarcode()?' · code-barres actif':''),'busy');}}
+  async function ocrTick(){
+   if(!active())return;
+   if(!ready()){scheduleOCR(250);return;}
+   try{
+    cropPhoto(video,true,ocrCanvasLive,1100);
+    const result=await runRefOCR(ocrCanvasLive,['wide','contrast'],active,stage);
+    if(!active())return;
+    const q=automaticCandidate(result);
+    if(q&&q===previous){matches++;}else{previous=q;matches=q?1:0;}
+    if(q&&(matches>=2||(result.confidence>=90&&result.score>=65&&result.count>=2))){accept(q,ocrCanvasLive);return;}
+    frameState('waiting');status('refReadState',q?'○ Référence possible — garde le cadrage stable.':wantBarcode()?'○ Recherche du code-barres ou du texte…':'○ En attente de lecture');
+   }catch(e){
+    if(!active())return;
+    frameState('waiting');status('refReadState',wantBarcode()?'⚠ OCR indisponible — lecture du code-barres toujours active.':'⚠ '+e.message+' — utilise Photographier.','error');
+    if(!wantBarcode())stopReadClock();return;
+   }
+   scheduleOCR(600);
+  }
+  startReadClock();status('refReadState',wantBarcode()?'● Recherche de code-barres et de texte…':'● Préparation de la lecture…','busy');
+  scheduleBarcode(0);scheduleOCR(700);
  }
  async function readPhoto(source,live){
   const g=++generation;stopAuto();resetRead();
@@ -2418,20 +2493,25 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
  }
  async function analyzeReference(){
   if(busy||!photoSource||preview.hidden)return;let crop;try{crop=referenceCropCanvas();}catch(e){status('refReadState','⚠ '+e.message,'error');return;}
-  const g=++generation;resetRead();busy=true;refresh();frameState('reading');status('refReadState','● Lecture de la référence en cours…','busy');
+  const g=++generation;resetRead();busy=true;refresh();frameState('reading');startReadClock();
+  const active=()=>current(g);
   try{
-   let detected='',uncertain='';
-   if('BarcodeDetector' in window&&!['catno','pressing'].includes(kind.value)){try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});const codes=await detector.detect(crop);detected=codes.map(x=>barcodeDigits(x.rawValue)).find(d=>d&&validBarcode(d))||'';}catch(e){}}
-   if(!current(g))return;
-   if(!detected){const w=await a2OCRWorker();if(!current(g)){await w.terminate();return;}worker=w;
-    try{const r=await recognizeReference(w,crop,['wide','contrast','binary','raw'],()=>current(g));if(r){if(r.confidence>=65&&(r.count>=2||r.score===120||r.confidence>=88))detected=r.value;else uncertain=r.value;}}
-    finally{if(worker===w){worker=null;await w.terminate().catch(()=>{});}}
+   let detected='',uncertain='',byBarcode=false;
+   if(wantBarcode()){
+    status('refReadState','● Recherche du code-barres…','busy');
+    const reader=await newBarcodeReader();if(!active())return;
+    detected=await readBarcode(reader,crop,active);byBarcode=!!detected;
    }
-   if(!current(g))return;
+   if(!active())return;
+   if(!detected){
+    const r=await runRefOCR(crop,['wide','contrast','binary','raw'],active,message=>{if(active())status('refReadState','● '+message,'busy');},true);
+    if(r){if(r.confidence>=65&&(r.count>=2||r.score===120||r.confidence>=88))detected=r.value;else uncertain=r.value;}
+   }
+   if(!active())return;
    if(uncertain&&!detected){value.value=uncertain;frameState('reading');status('refReadState','⚠ Lecture incertaine : '+uncertain+' — vérifie ou corrige la référence.','error');}
-   else{detectedReference(detected);if(catalogOnly&&detected){applyCatalogReference(detected);return;}el('refHint').textContent=detected?'Vérifie la référence, puis lance la recherche.':'Ajuste le cadre ou saisis la référence.';}
-  }catch(e){if(current(g)){frameState('waiting');status('refReadState','⚠ Lecture impossible : '+e.message+' — saisie manuelle possible.','error');}}
-  finally{if(current(g)){busy=false;progress.hidden=true;refresh();}}
+   else{detectedReference(detected);if(byBarcode)status('refReadState','✓ Code-barres détecté : '+detected,'ok');if(catalogOnly&&detected){applyCatalogReference(detected);return;}el('refHint').textContent=detected?'Vérifie la référence, puis lance la recherche.':'Ajuste le cadre ou saisis la référence.';}
+  }catch(e){if(active()){frameState('waiting');status('refReadState','⚠ Lecture impossible : '+e.message+' — saisie manuelle possible.','error');}}
+  finally{if(active()){stopReadClock();busy=false;progress.hidden=true;refresh();}}
  }
  el('refAnalyze').onclick=analyzeReference;
  function refType(q){return kind.value==='auto'?(barcodeDigits(q)&&validBarcode(barcodeDigits(q))?'barcode':/[-/ ]+[AB](?:\d{1,2})?$/i.test(q)?'pressing':'catno'):kind.value;}
@@ -2449,7 +2529,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   const short=normalized.replace(/(?:[-/.\s]+)[AB](?:\d{1,2})?$/i,'').trim();
   return short!==normalized&&(short.match(/\d/g)||[]).length>=4?short:q;
  }
- function referenceVariants(q,type){if(type==='barcode')return [q];const short=simplifiedReference(q,type),out=[q,short];const compact=short.replace(/\s+/g,'');if(/^\d{7}$/.test(compact))out.push(compact.slice(0,2)+' '+compact.slice(2,6)+' '+compact.slice(6));return [...new Set(out)];}
+ function referenceVariants(q,type){if(type==='barcode')return [...new Set([q,q.length===13&&q.startsWith('0')?q.slice(1):q.length===12?'0'+q:q])];const short=simplifiedReference(q,type),out=[q,short];const compact=short.replace(/\s+/g,'');if(/^\d{7}$/.test(compact))out.push(compact.slice(0,2)+' '+compact.slice(2,6)+' '+compact.slice(6));return [...new Set(out)];}
  function webURL(q,short=q){const quote=v=>String.fromCharCode(34)+v+String.fromCharCode(34);return 'https://www.google.com/search?'+new URLSearchParams({q:(short===q?quote(q):'('+quote(q)+' OR '+quote(short)+')')+' vinyl record'});}
  function setFallbackLinks(query,short,showWeb){
   const link=el('refDiscogsLink');link.href='https://www.discogs.com/search/?'+new URLSearchParams({q:short,type:'release',format:'Vinyl'});link.textContent='Rechercher sur Discogs';link.hidden=!dgReady;
@@ -2503,13 +2583,24 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   const errors=new Map(),notes=[],sourcesOK=new Set(),variants=referenceVariants(query,type);
   const label=dgReady?'Discogs puis MusicBrainz':'MusicBrainz';
   async function music(ref){
-   const mbQuery=(type==='barcode'?'barcode':'catno')+':"'+ref.replace(/["\\]/g,'\\$&')+'"';
-   try{const d=await mbJSON('https://musicbrainz.org/ws/2/release/?'+new URLSearchParams({query:mbQuery,fmt:'json',limit:'100'}),active);return (d.releases||[]).filter(x=>x.media?.some(m=>/vinyl/i.test(m.format||''))).map(mbRecord);}
-   catch(e){throw e;}
+   const request=async field=>{
+    const mbQuery=field+':"'+ref.replace(/["\\]/g,'\\$&')+'"';
+    const d=await mbJSON('https://musicbrainz.org/ws/2/release/?'+new URLSearchParams({query:mbQuery,fmt:'json',limit:'100'}),active);
+    return (d.releases||[]).filter(x=>x.media?.some(m=>/vinyl/i.test(m.format||''))).map(mbRecord);
+   };
+   let items=await request(type==='barcode'?'barcode':'catno');if(!active())return [];
+   if(type==='barcode'&&!items.length){status('refSearchState','● MusicBrainz — essai par référence catalogue : '+ref+'…','busy');items=(await request('catno')).map(x=>({...x,matchNote:'Correspondance par référence catalogue — à vérifier'}));}
+   return items;
   }
   async function discogs(ref){
    const request=(field)=>discogsJSON('https://api.discogs.com/database/search?'+new URLSearchParams({[field]:ref,type:'release',format:'Vinyl',per_page:'100'}),signal);
+   const vinyl=d=>(d.results||[]).filter(x=>x.format?.some(f=>/^Vinyl$/i.test(f))).map(dgRecord);
    let d=await request(type==='barcode'?'barcode':'catno');if(!active())return [];
+   if(type==='barcode'&&!vinyl(d).length){
+    status('refSearchState','● Discogs — essai par référence catalogue : '+ref+'…','busy');
+    d=await request('catno');if(!active())return [];
+    return vinyl(d).map(x=>({...x,matchNote:'Correspondance par référence catalogue — à vérifier'}));
+   }
    if(!(d.results||[]).length&&['catno','pressing'].includes(type)){
     // A matrix may not be stored in the catalogue field. Try the general index as well.
     d=await request('q');if(!active())return [];
@@ -2525,7 +2616,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
     try{const items=await (source==='Discogs'?discogs(ref):music(ref));if(active()){sourcesOK.add(source);notes.push(source+' · '+ref+' : '+items.length);status('refSearchState','● '+notes.join(' · '),'busy');}return {source,items};}
     catch(e){if(active()){errors.set(source,e.message);status('refSearchState','● '+source+' indisponible : '+e.message+(notes.length?' · '+notes.join(' · '):''),'busy');}return {source,items:[]};}
    }));
-   return replies.flatMap(r=>r.items.map(x=>simplified?{...x,matchNote:[x.matchNote,'Référence simplifiée '+ref+' — à vérifier'].filter(Boolean).join(' · ')}:x));
+   return replies.flatMap(r=>r.items.map(x=>simplified?{...x,matchNote:[x.matchNote,(type==='barcode'?'Variante EAN/UPC ':'Référence simplifiée ')+ref+' — à vérifier'].filter(Boolean).join(' · ')}:x));
   }
   try{
    let items=[],usedShort=false;
