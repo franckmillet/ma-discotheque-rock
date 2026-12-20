@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.58-catalog-scanner';
+const CACHE='vinylotheque-v25.59-catalog-update';
 const FILES=[
   './',
   './index.html',
