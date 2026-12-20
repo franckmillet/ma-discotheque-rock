@@ -646,6 +646,23 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
 .detail-cover-wrap{min-width:0}.detail-cover-wrap>img{display:block}
 .discogs-cover-badge{position:absolute;z-index:2;top:5px;left:5px;border:1px solid #45a875;border-radius:20px;background:#145735;color:#f1fff5;font-size:10px;font-weight:700;line-height:1.2;padding:3px 6px;pointer-events:none;white-space:nowrap;box-shadow:0 1px 5px #0007}
 .discogs-cover-badge[hidden]{display:none!important}
+</style><style>/* V25.55 — zoom et cadrage indépendant du scanner de référence */
+#refScanner{box-sizing:border-box;max-width:calc(100vw - 12px)}
+#refViewport[data-captured]{touch-action:none;user-select:none;isolation:isolate}
+#refViewport[data-captured] #refPreview{inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill;touch-action:none}
+#refViewport[data-captured] #refFrame{inset:auto;left:8%;top:32%;width:84%;height:36%;box-sizing:border-box;border-color:#f59e0b;box-shadow:0 0 0 180px #0005;z-index:2;pointer-events:none}
+#refViewport[data-captured] #refFrame[data-state=detected]{border-color:#22c55e}
+.ref-crop-handle{display:none;position:absolute;width:18px;height:18px;background:#f59e0b;border:1px solid #fff;border-radius:4px;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none}
+#refViewport[data-captured] .ref-crop-handle{display:block}
+.ref-crop-handle[data-handle=lt]{left:0;top:0}.ref-crop-handle[data-handle=t]{left:50%;top:0}
+.ref-crop-handle[data-handle=rt]{left:100%;top:0}.ref-crop-handle[data-handle=r]{left:100%;top:50%}
+.ref-crop-handle[data-handle=rb]{left:100%;top:100%}.ref-crop-handle[data-handle=b]{left:50%;top:100%}
+.ref-crop-handle[data-handle=lb]{left:0;top:100%}.ref-crop-handle[data-handle=l]{left:0;top:50%}
+.ref-crop-handle[data-handle=move]{left:50%;top:50%;width:24px;height:24px;line-height:22px;text-align:center;color:#111;font-size:19px}
+#refScanner #refOverlay{position:static;background:none;margin:5px 0;padding:0;max-width:100%;color:var(--muted)}
+#refScanner #refOverlay[data-state=busy]{color:#fbbf24}#refScanner #refOverlay[data-state=ok]{color:#4ade80}#refScanner #refOverlay[data-state=error]{color:#fca5a5}
+#refPhotoControls{display:flex;gap:8px}#refPhotoControls .btn{min-height:36px;padding:5px 12px}#refPhotoControls #refPhotoReset{flex:1}
+#refAnalyze{width:100%;min-height:44px;margin:6px 0}
 </style></head>
 <body>
 <header><div class="brand"><button type="button" id="aboutOpen" aria-label="À propos de Vinylothèque" title="À propos de Vinylothèque"><img class="brand-icon" src="./logo-header.png" alt="Logo Vinylothèque"></button><div><h1>Vinyl<span>othèque</span></h1><div class="tag" id="activeCollectionLabel" aria-live="polite">Aucun utilisateur</div></div><section class="stats header-stats" aria-label="Statistiques de la collection">
@@ -691,7 +708,7 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
  
 </section>
 <footer><div id="backupNotice" role="status" aria-live="polite" hidden></div><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div></footer>
-<dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialogtop"><h2 id="aboutTitle">À propos</h2><button type="button" class="btn primary uniform-close" id="aboutClose">Fermer</button></div><div class="about-body"><img class="about-logo" src="./icon-192.png" alt="Logo Vinylothèque"><div><div class="about-name">Vinyl<span>othèque</span></div><div class="about-label">Gestion de collections de vinyles</div></div><div class="about-rule"><div class="about-label">Version de l’application</div><div class="about-value" id="aboutVersion">25.54 Web</div></div><div><div class="about-label">Date de création</div><div class="about-value">10 décembre 2026</div></div><div><div class="about-label">Créateur</div><div class="about-value">Franck Millet</div></div><div class="about-rule"><div class="about-label">Dossier de sauvegarde</div><div id="aboutBackupPath" role="status">Non configuré</div><button type="button" class="btn primary" id="aboutBackupFolder">Modifier le dossier</button></div><div class="about-rule about-label">© 2026 — Vinylothèque</div></div></dialog>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialogtop"><h2 id="aboutTitle">À propos</h2><button type="button" class="btn primary uniform-close" id="aboutClose">Fermer</button></div><div class="about-body"><img class="about-logo" src="./icon-192.png" alt="Logo Vinylothèque"><div><div class="about-name">Vinyl<span>othèque</span></div><div class="about-label">Gestion de collections de vinyles</div></div><div class="about-rule"><div class="about-label">Version de l’application</div><div class="about-value" id="aboutVersion">25.55 Web</div></div><div><div class="about-label">Date de création</div><div class="about-value">10 décembre 2026</div></div><div><div class="about-label">Créateur</div><div class="about-value">Franck Millet</div></div><div class="about-rule"><div class="about-label">Dossier de sauvegarde</div><div id="aboutBackupPath" role="status">Non configuré</div><button type="button" class="btn primary" id="aboutBackupFolder">Modifier le dossier</button></div><div class="about-rule about-label">© 2026 — Vinylothèque</div></div></dialog>
 <dialog id="firstRun"><div class="dialogtop"><h2>Créer un utilisateur</h2><button class="btn primary uniform-close" id="firstRunClose">Fermer</button></div><p>Choisis un nom pour ta première collection, ou restaure une sauvegarde.</p><label for="firstRunName">Nom de l’utilisateur</label><input id="firstRunName" placeholder="Nom" autocomplete="off" maxlength="80"><button class="btn primary" id="firstRunCreate">Créer un utilisateur</button><button class="btn" id="firstRunImport">Importer une sauvegarde</button></dialog><dialog id="collectionsDialog"><div class="dialogtop"><h2>Gérer les collections</h2><button class="btn primary uniform-close" onclick="this.closest('dialog').close()">Fermer</button></div><div id="collectionsList"></div><button class="btn primary" id="newCollection">＋ Nouvelle collection</button></dialog><dialog id="vinylShareCollections"><div class="dialogtop"><h2>Partager une collection</h2><button class="btn uniform-close" id="vinylShareCollectionsClose">Fermer</button></div><div id="vinylShareCollectionsList"></div></dialog><dialog id="vinylImportShare"><div class="dialogtop"><h2 id="vinylImportTitle">Importer</h2><button class="btn uniform-close" id="vinylImportClose">Fermer</button></div><div id="vinylImportBody"></div></dialog><dialog id="importMode"><div class="dialogtop"><h2>Importer une sauvegarde</h2><button class="btn uniform-close" id="importModeClose">Fermer</button></div><button class="btn backup-choice" id="restoreMode"><span><strong>Restaurer ma collection</strong><small>Remplacer toutes les collections</small></span></button><button class="btn backup-choice" id="mergeMode"><span><strong>Fusionner les collections</strong><small>Ajouter les exemplaires absents, sans écraser les autres</small></span></button></dialog><dialog id="mergeDialog"><div class="dialogtop"><h2>Fusion des collections</h2><button class="btn uniform-close" id="mergeClose">Fermer</button></div><div id="mergeSummary"></div><button class="btn primary" id="mergeConfirm">Confirmer la fusion</button></dialog><dialog id="duplicatesDialog"><div class="dialogtop"><h2>Vérification des doublons</h2><button class="btn uniform-close" id="duplicatesClose">Fermer</button></div><div id="duplicatesBody"></div></dialog><dialog id="backupMenu"><div class="dialogtop"><h2>Gestion de ma collection</h2><button class="btn uniform-close" id="backupMenuClose" aria-label="Fermer">Fermer</button></div><button class="btn backup-choice" id="backupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span><strong>Sauvegarder ma collection</strong><small>Enregistrer la sauvegarde JSON</small></span></button><button class="btn backup-choice" id="importBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><span><strong>Importer</strong><small>Sauvegarde, collection ou disque (JSON ou TXT)</small></span></button><button class="btn primary backup-choice" id="shareBackupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3z M3 5l9 8 9-8"/></svg><span><strong>Envoyer ma sauvegarde</strong><small>Partager la sauvegarde complète</small></span></button><button class="btn backup-choice" id="shareAppBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg><span><strong>Partager l’application</strong><small>Partager le lien de la Vinylothèque</small></span></button><hr class="erase-separator"><button type="button" class="btn backup-choice" id="eraseCollectionBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span><strong>Effacer ma collection</strong></span></button></dialog><dialog id="eraseCollectionDialog" aria-labelledby="eraseCollectionTitle"><div class="dialogtop"><h2 id="eraseCollectionTitle">Effacer ma collection ?</h2></div><p id="eraseCollectionMessage"></p><p>Pense à effectuer une sauvegarde avant de continuer.</p><div class="erase-actions"><button type="button" class="btn" id="eraseCollectionCancel" autofocus>Annuler</button><button type="button" class="btn primary" id="eraseCollectionConfirm">Tout effacer</button></div></dialog>
 <dialog id="shareAppDialog"><div class="dialogtop"><h2>Partager la <span style="color:white">Vinyl</span><span style="color:#e53945">othèque</span></h2><button class="btn uniform-close" id="shareAppClose" aria-label="Fermer">Fermer</button></div><p class="hint">Ce lien ouvre la Vinylothèque. Ta collection reste sur ton appareil.</p><p id="shareAppUrl" style="overflow-wrap:anywhere"></p><button class="btn primary" id="shareLinkBtn" style="width:100%">Copier ou partager le lien</button></dialog><dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="btn vinyl-share-icon" id="detailShare" type="button" aria-label="Partager ce disque" title="Partager ce disque"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg></button><button class="btn primary" id="detailDelete" aria-label="Supprimer le vinyle" title="Supprimer le vinyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button><button class="btn primary uniform-close" id="detailClose">Fermer</button></div><div id="detailBody"></div></dialog>
 <dialog id="addChoice" style="width:min(440px,92vw);box-sizing:border-box"><div class="dialogtop"><h2>Ajouter un disque</h2><select id="voiceLanguage" aria-label="Langue de reconnaissance"><option value="fr-FR">FR</option><option value="en-US">EN</option></select><button class="btn primary uniform-close" id="addChoiceClose" autofocus>Fermer</button></div><div class="add-choice-layout"><div class="add-search-area"><div class="add-search-row"><input id="addChoiceTerm" placeholder="Artiste ou album" aria-label="Artiste ou album"><button type="button" class="btn primary" id="voiceSearch" title="Recherche vocale" aria-label="Recherche vocale"><svg class="voice-mic-icon" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg><svg aria-hidden="true" class="voice-stop-icon" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span id="voiceSearchLabel" class="add-voice-label">🎙️ Recherche vocale</span></button><button type="button" class="btn primary" id="addChoiceSearch" aria-label="Valider la recherche" title="Valider la recherche"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></button></div><span id="voiceStatus" role="status" aria-live="polite"></span></div><div class="add-scan-row"><button type="button" class="btn primary" id="scanBtn"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="14" r="3"/></svg><span>Scanner une<br>pochette</span></button><button type="button" class="btn primary" id="refScanBtn"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5v14M7 5v14M11 5v14M14 5v14M18 5v14M21 5v14"/></svg><span>Scanner une<br>référence</span></button></div><button type="button" class="btn primary" id="guidedAdd">🎙️ Ajouter par dictée guidée</button><button class="btn" id="addChoiceManual">Saisie manuelle sans recherche</button></div></dialog><dialog id="queryDialog"><h2>Recherche de vinyles</h2><label for="queryText">Artiste / Album</label><input id="queryText" placeholder="Artiste ou album"><details id="queryRaw" hidden><summary>Texte brut reconnu</summary><pre id="queryRawText"></pre></details><p>Afficher les résultats de recherche ?</p><div class="toolbar"><button class="btn primary" id="queryYes" autofocus>Oui</button><button class="btn" id="queryNo">Non</button></div></dialog><dialog id="unifiedResults"><div id="unifiedFixed"><div class="dialogtop"><h2>Résultats de recherche</h2><button class="btn primary uniform-close" id="unifiedClose" autofocus>Fermer</button></div><div class="coverSearch"><input id="unifiedTerm" aria-label="Recherche"><button class="btn" id="lookupRefresh" title="Actualiser">↻</button><button type="button" class="btn primary" id="lookupVoice" aria-label="Recherche vocale">🎙️</button></div><select id="searchSources" aria-label="Moteur de recherche" hidden><option value="Toutes">Toutes</option><option value="Discogs" id="dgTab" hidden disabled>Discogs</option><option value="iTunes">iTunes</option><option value="MusicBrainz">MusicBrainz</option><option value="Deezer">Deezer</option></select><div id="dgNoticeSearch" class="dg-notice" hidden><span>Un compte Discogs connecté peut améliorer la précision des recherches, notamment les pressages.</span><button class="btn" id="dgConfigureSearch" type="button">Configurer Discogs</button></div><p class="hint" id="searchSummary" aria-live="polite"></p><div class="toolbar" id="multiActions" style="display:none"><button class="btn primary" type="button" id="addSelectedBtn">Ajouter les disques (0)</button><button class="btn small" type="button" id="addSelectedWishBtn">♥ Ajouter aux recherchés (0)</button></div><div id="continuePhotoRow" hidden><button class="btn" type="button" id="continuePhotoBtn">Continuer avec la photo</button><img id="continuePhotoThumb" alt="Photo scannée"></div></div><div class="results" id="results"></div></dialog><dialog id="scanner"><div id="scanFixedHeader"><div class="toolbar"><h2>Scanner une pochette</h2><button class="btn primary uniform-close" id="scanClose">Fermer</button></div><div class="toolbar" id="scanModes"><button class="btn" data-mode="ocr">OCR pochette</button><button class="btn" data-mode="label">OCR étiquette</button></div></div><div id="scanScroll"><div id="scanStage" data-camera="starting"><div id="scanCameraMessage" role="status">Ouverture de la caméra…</div><video id="scanVideo" autoplay muted playsinline></video><img id="scanPreview" hidden alt="Photo capturée"><svg id="scanFrames" viewBox="0 0 320 320"><rect id="scanFrame" x="12" y="12" width="296" height="296" fill="none" stroke="#378bff" stroke-width="3"/><text id="scanFrameLabel" x="160" y="29" text-anchor="middle" fill="#378bff" font-weight="bold"></text><g id="labelFrame" style="display:none"><path id="labelShade" fill="black" fill-opacity=".55" fill-rule="evenodd"/><circle id="labelCircle" cx="160" cy="160" r="120" fill="none" stroke="#ef4444" stroke-width="3"/></g></svg><div id="visionQuotaOverlay"><p id="visionQuota" aria-live="polite">Quota : connexion requise</p><div style="height:10px;background:#22c55e;border-radius:8px;overflow:hidden" id="visionGauge" hidden><div id="visionUsed" style="height:100%;width:0;background:#dc2626"></div></div></div></div><p class="hint" id="scanHint" hidden></p><label id="circleControl" hidden>Diamètre du cadre <input id="circleSize" type="range" min="80" max="150" value="120"></label><div id="ocrCrop" hidden><p>Glisse la photo · poignées rouges pour recadrer le texte</p><div id="ocrSliders"><div id="scanPhotoWrap"><canvas id="ocrPreview" aria-label="Cadre de recadrage interactif"></canvas><div id="scanProgress" hidden><div class="scan-progress-panel"><p>Analyse en cours…</p><div id="scanTrack" role="progressbar" aria-label="Analyse" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="scanFill"></div></div><div id="scanPercent">0 %</div></div></div></div></div><button class="btn" id="cropReset" type="button">Réinitialiser</button></div><p id="scanStatus" aria-live="polite"></p><div class="toolbar" id="scanActions"><button class="btn primary" id="scanCapture">● Photographier</button><button class="btn" id="scanImport">Importer une photo</button><input type="file" accept="image/*" id="scanFile" hidden><button class="btn" id="visionLogout" hidden>Déconnexion</button></div><button class="btn primary" id="ocrAnalyze" hidden>Analyser la pochette</button><button class="btn primary" id="visionAnalyze" hidden>Analyser la pochette</button><div id="visionAccount"><button class="btn" id="visionLogin">Se connecter avec Google</button> </div><details id="ocrRaw" hidden><summary>Texte brut reconnu</summary><pre id="ocrRawText"></pre></details><button class="btn" id="scanManual" hidden>Continuer manuellement avec la photo</button><input type="hidden" id="scanQuery"><div id="scanResults"></div></div></dialog>
@@ -717,10 +734,10 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
     <video id="refVideo" autoplay muted playsinline hidden></video>
     <canvas id="refPreview" hidden></canvas>
     <div id="refCameraPlaceholder">Caméra / photo</div>
-    <div id="refFrame" data-state="waiting" hidden aria-hidden="true"></div><div id="refOverlay" role="status" aria-live="polite">En attente de lecture</div>
+    <div id="refFrame" data-state="waiting" hidden aria-hidden="true"><span class="ref-crop-handle" data-handle="lt"></span><span class="ref-crop-handle" data-handle="t"></span><span class="ref-crop-handle" data-handle="rt"></span><span class="ref-crop-handle" data-handle="r"></span><span class="ref-crop-handle" data-handle="rb"></span><span class="ref-crop-handle" data-handle="b"></span><span class="ref-crop-handle" data-handle="lb"></span><span class="ref-crop-handle" data-handle="l"></span><span class="ref-crop-handle ref-crop-move" data-handle="move">✥</span></div>
     <button id="refTorch" type="button" class="btn" aria-label="Lampe de poche : caméra arrêtée" aria-pressed="false" title="Lampe de poche : caméra arrêtée" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2h10v5l-3 3v11h-4V10L7 7zM7 6h10M12 14v2"/></svg></button>
   </div>
-  <p class="hint" id="refHint">Place la référence ou le code-barres dans le cadre rouge.</p>
+  <div id="refOverlay" role="status" aria-live="polite">En attente de lecture</div><p class="hint" id="refHint">Place la référence ou le code-barres dans le cadre rouge.</p><div id="refPhotoControls" class="ref-row" hidden><button type="button" class="btn" id="refZoomOut" aria-label="Dézoomer">−</button><button type="button" class="btn" id="refZoomIn" aria-label="Zoomer">+</button><button type="button" class="btn" id="refPhotoReset">Réinitialiser</button></div><button class="btn primary" type="button" id="refAnalyze" hidden>Analyser la référence</button>
   <div class="ref-row"><button class="btn" type="button" id="refImport">Importer une photo</button><button class="btn primary" type="button" id="refCapture">● Photographier</button><input id="refFile" type="file" accept="image/*" hidden></div>
   <div class="field"><label for="refValue">Référence (saisie manuelle si nécessaire)</label><input id="refValue" placeholder="Ex. SHVL 804" type="text" autocomplete="off" spellcheck="false" maxlength="160" enterkeyhint="search"></div>
   <div class="field"><label for="refKind">Type de référence</label><select id="refKind"><option value="auto">Détection automatique</option><option value="catno">Numéro de catalogue</option><option value="pressing">Numéro de pressage (ex. 2407831-A)</option><option value="barcode">Code-barres</option></select></div>
@@ -1941,6 +1958,8 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
  let generation=0,stream=null,worker=null,controller=null,busy=false,page='scan',pendingMatch=null,cameraState='starting';
  let autoEpoch=0,autoTimer=null,autoWorker=null,torchOn=false,torchPending=false;
  const frame=el('refFrame'),viewport=el('refViewport'),torch=el('refTorch');
+ let photoSource=null,photoLive=false,photoZoom=1,photoPan={x:0,y:0},photoCrop={l:.08,t:.32,r:.92,b:.68};
+ const photoPointers=new Map();let photoGesture=null;
  function frameState(state){frame.dataset.state=state;}
  function showPage(next){
   page=next;dialog.dataset.page=next;dialog.dataset.matches=String(next==='results'&&results.children.length>0);
@@ -1952,7 +1971,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
  function updateTorch(){
   const track=stream?.getVideoTracks()[0],available=!!track&&typeof track.applyConstraints==='function';
   const label=!track?'Lampe de poche : caméra arrêtée':!available?'Lampe non disponible dans ce navigateur':torchOn?'Éteindre la lampe de poche':'Allumer la lampe de poche';
-  torch.hidden=false;torch.setAttribute('aria-pressed',String(torchOn));torch.setAttribute('aria-label',label);torch.title=label;torch.disabled=!available||torchPending;
+  torch.hidden=!preview.hidden;torch.setAttribute('aria-pressed',String(torchOn));torch.setAttribute('aria-label',label);torch.title=label;torch.disabled=!available||torchPending;
  }
  function torchSupported(track){try{const c=track?.getCapabilities?.().torch;return c===true||(Array.isArray(c)&&c.includes(true));}catch(e){return false;}}
  function configureTorch(){torchOn=false;torchPending=false;updateTorch();}
@@ -1980,12 +1999,12 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   finally{if(stream?.getVideoTracks()[0]===track){torchPending=false;updateTorch();}}
  }
  function stopAuto(){autoEpoch++;clearTimeout(autoTimer);autoTimer=null;if(autoWorker){const w=autoWorker;autoWorker=null;Promise.resolve(w.terminate()).catch(()=>{});}}
- function finishPreview(live=true){if(cameraState!=='unavailable')cameraState='retry';video.hidden=true;preview.hidden=false;viewport.dataset.captured=live?'live':'import';frame.hidden=false;el('refCameraPlaceholder').hidden=true;el('refCapture').textContent='Reprendre une photo';el('refHint').textContent='Centre la référence dans le rectangle.';}
+ function finishPreview(live=true){if(cameraState!=='unavailable')cameraState='retry';video.hidden=true;preview.hidden=false;viewport.dataset.captured=live?'live':'import';frame.hidden=false;el('refCameraPlaceholder').hidden=true;el('refCapture').textContent='Reprendre une photo';el('refHint').textContent='Pince pour zoomer, glisse la photo et ajuste le cadre orange.';updateTorch();drawReferencePhoto();}
  function detectedReference(detected){el('refHint').textContent=detected?'Recherche automatique en cours…':'Recadre la référence ou saisis-la manuellement.';value.value=detected;frameState(detected?'detected':'waiting');status('refReadState',detected?'✓ Référence détectée : '+detected:'⚠ Aucune référence détectée. Saisis-la ou reprends la photo.',detected?'ok':'error');if(detected)setProgress(100);else progress.hidden=true;}
  const current=g=>dialog.open&&g===generation;
  function status(id,message,state=''){const node=el(id);node.textContent=message;node.dataset.state=state;if(id==='refReadState'){el('refOverlay').textContent=message;el('refOverlay').dataset.state=state;}}
  function setProgress(n){progress.hidden=false;if(n==null)progress.removeAttribute('value');else progress.value=Math.round(n);}
- function refresh(){const cap=el('refCapture');cap.hidden=cameraState==='unavailable';cap.textContent=!preview.hidden?'Reprendre une photo':cameraState==='active'?'● Photographier':cameraState==='starting'?'Caméra en préparation…':'Réessayer la caméra';el('refSearch').disabled=busy||!value.value.trim();el('refCapture').disabled=busy||cameraState==='starting';el('refImport').disabled=busy;value.disabled=busy;kind.disabled=busy;el('refManual').disabled=busy;el('refImportRelease').disabled=busy;}
+ function refresh(){const cap=el('refCapture');cap.hidden=cameraState==='unavailable';cap.textContent=!preview.hidden?'Reprendre une photo':cameraState==='active'?'● Photographier':cameraState==='starting'?'Caméra en préparation…':'Réessayer la caméra';el('refSearch').disabled=busy||!value.value.trim();el('refCapture').disabled=busy||cameraState==='starting';el('refImport').disabled=busy;value.disabled=busy;kind.disabled=busy;el('refManual').disabled=busy;el('refImportRelease').disabled=busy;const captured=!!photoSource&&!preview.hidden;el('refPhotoControls').hidden=!captured;el('refAnalyze').hidden=!captured;for(const id of ['refAnalyze','refZoomIn','refZoomOut','refPhotoReset'])el(id).disabled=busy;}
  function stopCamera(){
   stopAuto();const old=stream;stream=null;if(cameraState==='active'||cameraState==='starting')cameraState='retry';
   if(old){for(const track of old.getTracks()){
@@ -1999,7 +2018,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
  function resetResults(){results.replaceChildren();dialog.dataset.matches='false';el('refImportRelease').hidden=true;el('refVerify').hidden=true;el('refDiscogsLink').hidden=true;el('refDiscogsLink').removeAttribute('href');el('refWebFallback').hidden=true;el('refWebShortLink').hidden=true;status('refSearchState','○ Recherche en attente');progress.hidden=true;}
  function resetRead(){value.value='';frameState('waiting');status('refReadState','○ En attente de lecture');resetResults();}
  async function camera(){
-  stopCamera();cameraState='starting';delete viewport.dataset.captured;preview.hidden=true;el('refCameraPlaceholder').hidden=false;el('refCapture').textContent='● Ouvrir la caméra';resetRead();
+  stopCamera();cameraState='starting';delete viewport.dataset.captured;preview.hidden=true;photoSource=null;photoPointers.clear();photoGesture=null;frame.style.cssText='';updateTorch();el('refCameraPlaceholder').hidden=false;el('refCapture').textContent='● Ouvrir la caméra';resetRead();
   const g=++generation;refresh();el('refHint').textContent='Place la référence ou le code-barres dans le cadre rouge. Lecture automatique.';
   try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
    if(!current(g)||document.hidden){s.getTracks().forEach(t=>t.stop());return;}stream=s;cameraState='active';el('refCapture').textContent='● Photographier';video.srcObject=s;video.hidden=false;frame.hidden=false;el('refCameraPlaceholder').hidden=true;configureTorch();refresh();startAuto(g);
@@ -2096,17 +2115,63 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   if(live){const box=el('refViewport').getBoundingClientRect(),scale=Math.max(box.width/w,box.height/h);if(!scale)throw Error('Cadre indisponible');const visibleW=box.width/scale,visibleH=box.height/scale;sw=visibleW*.84;sh=visibleH*.36;sx=(w-sw)/2;sy=(h-sh)/2;}
   const ratio=Math.min(1,maxSize/Math.max(sw,sh));target.width=Math.max(1,Math.round(sw*ratio));target.height=Math.max(1,Math.round(sh*ratio));target.getContext('2d').drawImage(source,sx,sy,sw,sh,0,0,target.width,target.height);
  }
- function focusedImport(source){
-  // Map the visible rectangle back to the original photo (object-fit: contain).
-  const box=viewport.getBoundingClientRect(),r=frame.getBoundingClientRect();
-  const scale=Math.min(box.width/source.width,box.height/source.height);
-  if(!scale)return source;
-  const left=box.left+(box.width-source.width*scale)/2,top=box.top+(box.height-source.height*scale)/2;
-  const x=Math.max(0,(r.left-left)/scale),y=Math.max(0,(r.top-top)/scale);
-  const endX=Math.min(source.width,(r.right-left)/scale),endY=Math.min(source.height,(r.bottom-top)/scale);
-  if(endX-x<8||endY-y<8)return source;
-  const c=document.createElement('canvas');c.width=Math.round(endX-x);c.height=Math.round(endY-y);c.getContext('2d').drawImage(source,x,y,endX-x,endY-y,0,0,c.width,c.height);return c;
+ function clampRef(v,min,max){return Math.max(min,Math.min(max,v));}
+ function referenceGeometry(){
+  if(!photoSource)return null;const bw=viewport.clientWidth,bh=viewport.clientHeight;if(!bw||!bh)return null;
+  const scale=(photoLive?Math.max:Math.min)(bw/photoSource.width,bh/photoSource.height)*photoZoom;
+  const w=photoSource.width*scale,h=photoSource.height*scale;
+  photoPan.x=clampRef(photoPan.x,-Math.max(0,(w-bw)/2),Math.max(0,(w-bw)/2));
+  photoPan.y=clampRef(photoPan.y,-Math.max(0,(h-bh)/2),Math.max(0,(h-bh)/2));
+  return {bw,bh,scale,w,h,x:(bw-w)/2+photoPan.x,y:(bh-h)/2+photoPan.y};
  }
+ function drawReferencePhoto(){
+  const m=referenceGeometry();if(!m||preview.hidden)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(m.bw*dpr),h=Math.round(m.bh*dpr);
+  if(preview.width!==w)preview.width=w;if(preview.height!==h)preview.height=h;
+  const ctx=preview.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#111';ctx.fillRect(0,0,m.bw,m.bh);ctx.drawImage(photoSource,m.x,m.y,m.w,m.h);
+  Object.assign(frame.style,{left:photoCrop.l*100+'%',top:photoCrop.t*100+'%',width:(photoCrop.r-photoCrop.l)*100+'%',height:(photoCrop.b-photoCrop.t)*100+'%'});
+ }
+ function resetReferencePhoto(){photoZoom=1;photoPan={x:0,y:0};photoCrop={l:.08,t:.32,r:.92,b:.68};drawReferencePhoto();}
+ function keepReferencePhoto(source,live){
+  const w=source.videoWidth||source.naturalWidth||source.width,h=source.videoHeight||source.naturalHeight||source.height;if(!w||!h)throw Error('Image non disponible');
+  const ratio=Math.min(1,3200/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*ratio));c.height=Math.max(1,Math.round(h*ratio));c.getContext('2d').drawImage(source,0,0,c.width,c.height);photoSource=c;photoLive=live;photoPointers.clear();photoGesture=null;resetReferencePhoto();
+ }
+ function referenceCropCanvas(){
+  const m=referenceGeometry();if(!m)throw Error('Photo indisponible');
+  const x=clampRef((photoCrop.l*m.bw-m.x)/m.scale,0,photoSource.width),y=clampRef((photoCrop.t*m.bh-m.y)/m.scale,0,photoSource.height);
+  const r=clampRef((photoCrop.r*m.bw-m.x)/m.scale,0,photoSource.width),b=clampRef((photoCrop.b*m.bh-m.y)/m.scale,0,photoSource.height);
+  if(r-x<8||b-y<8)throw Error('Place le cadre sur la référence.');
+  const c=document.createElement('canvas'),ratio=Math.min(1,1800/Math.max(r-x,b-y));c.width=Math.max(1,Math.round((r-x)*ratio));c.height=Math.max(1,Math.round((b-y)*ratio));c.getContext('2d').drawImage(photoSource,x,y,r-x,b-y,0,0,c.width,c.height);return c;
+ }
+ function zoomReference(z,atX,atY){
+  const m=referenceGeometry();if(!m)return;const x=atX??m.bw/2,y=atY??m.bh/2,px=(x-m.x)/m.scale,py=(y-m.y)/m.scale;
+  photoZoom=clampRef(z,1,12);const scale=(photoLive?Math.max:Math.min)(m.bw/photoSource.width,m.bh/photoSource.height)*photoZoom;
+  photoPan={x:x-px*scale-(m.bw-photoSource.width*scale)/2,y:y-py*scale-(m.bh-photoSource.height*scale)/2};drawReferencePhoto();
+ }
+ function refPoint(e){const r=viewport.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+ function refPinch(){const [a,b]=[...photoPointers.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};}
+ function refInvalidateRead(){if(!value.value.trim()&&frame.dataset.state==='waiting')return;value.value='';resetResults();frameState('waiting');status('refReadState','○ Recadrage modifié — analyse la référence.');refresh();}
+ viewport.addEventListener('pointerdown',e=>{
+  if(!photoSource||preview.hidden||busy||e.target.closest('button'))return;
+  e.preventDefault();const p=refPoint(e);photoPointers.set(e.pointerId,p);viewport.setPointerCapture(e.pointerId);
+  if(photoPointers.size>=2){photoGesture={type:'pinch',...refPinch(),zoom:photoZoom};}
+  else photoGesture={type:e.target.dataset.handle||'pan',p,pan:{...photoPan},crop:{...photoCrop}};
+ });
+ viewport.addEventListener('pointermove',e=>{
+  if(!photoPointers.has(e.pointerId)||!photoGesture||busy)return;e.preventDefault();const p=refPoint(e);photoPointers.set(e.pointerId,p);const g=photoGesture,m=referenceGeometry();if(!m)return;
+  if(photoPointers.size>=2){const next=refPinch();if(g.type!=='pinch'){photoGesture={type:'pinch',...next,zoom:photoZoom};return;}zoomReference(photoZoom*next.d/g.d,g.x,g.y);photoPan.x+=next.x-g.x;photoPan.y+=next.y-g.y;drawReferencePhoto();photoGesture={type:'pinch',...next,zoom:photoZoom};refInvalidateRead();return;}
+  if(g.type==='pinch')return;const dx=p.x-g.p.x,dy=p.y-g.p.y;if(Math.abs(dx)+Math.abs(dy)<2)return;
+  if(g.type==='pan'){photoPan={x:g.pan.x+dx,y:g.pan.y+dy};}
+  else {const q=g.crop,k=g.type,x=dx/m.bw,y=dy/m.bh;photoCrop={...q};if(k==='move'){const l=clampRef(q.l+x,.01,.99-(q.r-q.l)),t=clampRef(q.t+y,.01,.99-(q.b-q.t));photoCrop={l,t,r:l+q.r-q.l,b:t+q.b-q.t};}else{if(k.includes('l'))photoCrop.l=clampRef(q.l+x,.01,q.r-.08);if(k.includes('r'))photoCrop.r=clampRef(q.r+x,q.l+.08,.99);if(k.includes('t'))photoCrop.t=clampRef(q.t+y,.01,q.b-.08);if(k.includes('b'))photoCrop.b=clampRef(q.b+y,q.t+.08,.99);}}
+  drawReferencePhoto();refInvalidateRead();
+ });
+ function endReferencePointer(e){photoPointers.delete(e.pointerId);if(photoPointers.size===1){const p=[...photoPointers.values()][0];photoGesture={type:'pan',p,pan:{...photoPan},crop:{...photoCrop}};}else if(!photoPointers.size)photoGesture=null;}
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(name,endReferencePointer);
+ viewport.addEventListener('wheel',e=>{if(!photoSource||preview.hidden||busy)return;e.preventDefault();const p=refPoint(e);zoomReference(photoZoom*Math.exp(-e.deltaY*.002),p.x,p.y);refInvalidateRead();},{passive:false});
+ el('refZoomIn').onclick=()=>{zoomReference(photoZoom*1.35);refInvalidateRead();};
+ el('refZoomOut').onclick=()=>{zoomReference(photoZoom/1.35);refInvalidateRead();};
+ el('refPhotoReset').onclick=()=>{resetReferencePhoto();refInvalidateRead();};
+ new ResizeObserver(()=>drawReferencePhoto()).observe(viewport);
  function automaticCandidate(result){
   return result&&result.confidence>=65&&result.score>=42?result.value:'';
  }
@@ -2118,7 +2183,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   const schedule=delay=>{if(active())autoTimer=setTimeout(tick,delay);};
   function accept(q){
    if(!active())return;
-   preview.width=canvas.width;preview.height=canvas.height;preview.getContext('2d').drawImage(canvas,0,0);
+   try{keepReferencePhoto(video,true);}catch(e){keepReferencePhoto(canvas,false);}
    stopCamera();finishPreview();detectedReference(q);refresh();search();
   }
   async function tick(){
@@ -2153,23 +2218,28 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
   schedule(350);
  }
  async function readPhoto(source,live){
-  const g=++generation;stopAuto();resetRead();busy=true;refresh();let confirmed=false;
+  const g=++generation;stopAuto();resetRead();
+  try{keepReferencePhoto(source,live);stopCamera();finishPreview(live);status('refReadState','○ Photo prête — ajuste le cadre puis analyse.');refresh();}
+  catch(e){if(current(g)){status('refReadState','⚠ Photo illisible.','error');refresh();}}
+ }
+ async function analyzeReference(){
+  if(busy||!photoSource||preview.hidden)return;let crop;try{crop=referenceCropCanvas();}catch(e){status('refReadState','⚠ '+e.message,'error');return;}
+  const g=++generation;resetRead();busy=true;refresh();frameState('reading');status('refReadState','● Lecture de la référence en cours…','busy');
   try{
-   cropPhoto(source,live);stopCamera();finishPreview(live);frameState('reading');
-   status('refReadState','● Lecture de la référence en cours…','busy');setProgress(null);
    let detected='',uncertain='';
-   if('BarcodeDetector' in window&&!['catno','pressing'].includes(kind.value)){try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});const codes=await detector.detect(preview);detected=codes.map(x=>barcodeDigits(x.rawValue)).find(d=>d&&validBarcode(d))||'';}catch(e){}}
+   if('BarcodeDetector' in window&&!['catno','pressing'].includes(kind.value)){try{const detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});const codes=await detector.detect(crop);detected=codes.map(x=>barcodeDigits(x.rawValue)).find(d=>d&&validBarcode(d))||'';}catch(e){}}
    if(!current(g))return;
-   if(!detected){
-    const w=await a2OCRWorker();
-    if(!current(g)){await w.terminate();return;}worker=w;
-    try{let r=await recognizeReference(w,live?preview:focusedImport(preview),['wide','contrast'],()=>current(g));if(current(g)&&(!r||r.confidence<65||r.count<2&&r.score!==120&&r.confidence<88)){const backup=await recognizeReference(w,preview,['wide','contrast','binary','raw'],()=>current(g));if(backup&&(!r||backup.confidence>=r.confidence||backup.count>=2))r=backup;}if(r){if(r.confidence>=65&&(r.count>=2||r.score===120||r.confidence>=88))detected=r.value;else uncertain=r.value;}}
+   if(!detected){const w=await a2OCRWorker();if(!current(g)){await w.terminate();return;}worker=w;
+    try{const r=await recognizeReference(w,crop,['wide','contrast','binary','raw'],()=>current(g));if(r){if(r.confidence>=65&&(r.count>=2||r.score===120||r.confidence>=88))detected=r.value;else uncertain=r.value;}}
     finally{if(worker===w){worker=null;await w.terminate().catch(()=>{});}}
    }
-   if(!current(g))return;if(uncertain&&!detected){el('refHint').textContent='Vérifie la lecture incertaine.';value.value=uncertain;frameState('reading');status('refReadState','⚠ Lecture incertaine : '+uncertain+' — vérifie ou corrige la référence.','error');progress.hidden=true;}else{detectedReference(detected);confirmed=!!detected;}
-  }catch(e){if(current(g)){frameState('waiting');status('refReadState','⚠ Lecture impossible : '+e.message+' — saisie manuelle possible.','error');progress.hidden=true;}}
-  finally{if(current(g)){busy=false;refresh();if(confirmed)search();}}
+   if(!current(g))return;
+   if(uncertain&&!detected){value.value=uncertain;frameState('reading');status('refReadState','⚠ Lecture incertaine : '+uncertain+' — vérifie ou corrige la référence.','error');}
+   else{detectedReference(detected);el('refHint').textContent=detected?'Vérifie la référence, puis lance la recherche.':'Ajuste le cadre ou saisis la référence.';}
+  }catch(e){if(current(g)){frameState('waiting');status('refReadState','⚠ Lecture impossible : '+e.message+' — saisie manuelle possible.','error');}}
+  finally{if(current(g)){busy=false;progress.hidden=true;refresh();}}
  }
+ el('refAnalyze').onclick=analyzeReference;
  function refType(q){return kind.value==='auto'?(barcodeDigits(q)&&validBarcode(barcodeDigits(q))?'barcode':/[-/ ]+[AB](?:\d{1,2})?$/i.test(q)?'pressing':'catno'):kind.value;}
  function list(x){return Array.isArray(x)?x.filter(Boolean).join(' / '):'';}
  function mbRecord(x){const li=x['label-info']||[],media=(x.media||[]).map(m=>m.format).filter(Boolean);return {source:'MusicBrainz',artist:(x['artist-credit']||[]).map(a=>(a.name||a.artist?.name||'')+(a.joinphrase||'')).join(''),album:x.title||'',year:(x.date||'').slice(0,4),country:x.country||'',catalog:list(li.map(z=>z['catalog-number'])),labelName:list(li.map(z=>z.label?.name)),pressing:list(media),cover:x.id?'https://coverartarchive.org/release/'+encodeURIComponent(x.id)+'/front-500':''};}
@@ -2320,7 +2390,7 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
  el('refScanBtn').onclick=()=>{el('addChoice').close();kind.value='auto';dialog.showModal();a4SyncDiscogsUI();showPage('scan');camera();el('refClose').focus({preventScroll:true});};
  el('refClose').onclick=close;dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.addEventListener('close',()=>{cancel();});
  torch.onclick=toggleTorch;
- el('refImport').onclick=()=>{stopCamera();if(preview.hidden)el('refCameraPlaceholder').hidden=false;el('refCapture').textContent='● Ouvrir la caméra';refresh();el('refFile').click();};
+ el('refImport').onclick=()=>{stopCamera();if(preview.hidden)el('refCameraPlaceholder').hidden=false;else frame.hidden=false;el('refCapture').textContent='● Ouvrir la caméra';refresh();el('refFile').click();};
  el('refFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||busy)return;const g=++generation,url=URL.createObjectURL(f);try{const image=await loadScanImage(url);if(current(g))await readPhoto(image,false);}catch(e){if(current(g))status('refReadState','⚠ Photo illisible.','error');}finally{URL.revokeObjectURL(url);}};
  el('refCapture').onclick=()=>{if(!preview.hidden||!stream){camera();return;}if(video.videoWidth)readPhoto(video,true);else status('refReadState','Caméra en préparation…','busy');};
  value.addEventListener('input',()=>{stopAuto();frameState('waiting');resetResults();status('refReadState',value.value.trim()?'✓ Référence saisie : '+value.value.trim():'○ En attente de lecture',value.value.trim()?'ok':'');refresh();});
