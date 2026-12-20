@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.54-discogs-badge';
+const CACHE='vinylotheque-v25.55-reference-zoom';
 const FILES=[
   './',
   './index.html',
