@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.55-reference-zoom';
+const CACHE='vinylotheque-v25.56-discogs-editions';
 const FILES=[
   './',
   './index.html',
