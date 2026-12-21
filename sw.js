@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.60-fast-reference-scan';
+const CACHE='vinylotheque-v25.61-focus-sharp-scan';
 const FILES=[
   './',
   './index.html',
@@ -10,6 +10,7 @@ const FILES=[
   './discogs-vault.js',
   './discogs-web.js',
   './ref-barcode.js',
+  './scan-camera.js',
   './web-layout.css'
 ];
 self.addEventListener('install', event => {
