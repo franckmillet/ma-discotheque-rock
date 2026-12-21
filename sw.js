@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.61-focus-sharp-scan';
+const CACHE='vinylotheque-v25.62-editions-grouped';
 const FILES=[
   './',
   './index.html',
