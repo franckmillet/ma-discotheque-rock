@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.64-estimation-vg';
+const CACHE='vinylotheque-v25.65-association-diagnostic-vg';
 const FILES=[
   './',
   './index.html',
