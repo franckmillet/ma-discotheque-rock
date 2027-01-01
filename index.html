@@ -736,7 +736,7 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
 #vgCollectionDialog .vg-controls{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
 #vgCollectionDialog .vg-controls .btn{flex:1 1 43%;min-height:40px;white-space:normal}
 #vgCollectionDialog .vg-controls #vgRefresh{flex:1 1 100%}
-#vgAssocStop[hidden],#vgDiagSource[hidden],#vgAccessNotice[hidden],#vgDiagServerMessage[hidden]{display:none!important}
+#vgAssocStop[hidden],#vgAssocSkip[hidden],#vgDiagSource[hidden],#vgAccessNotice[hidden],#vgDiagServerMessage[hidden]{display:none!important}
 #vgAccessNotice,#vgDiagServerMessage{border:1px solid #51423a;border-radius:8px;padding:8px 10px;color:var(--gold);overflow-wrap:anywhere}
 #vgTotals{display:grid;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
 #vgTotals strong{font-size:clamp(23px,6vw,32px);color:var(--gold);line-height:1.15}
@@ -799,7 +799,7 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
  
 </section>
 <footer><div id="backupNotice" role="status" aria-live="polite" hidden></div><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div></footer>
-<dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialogtop"><h2 id="aboutTitle">À propos</h2><button type="button" class="btn primary uniform-close" id="aboutClose">Fermer</button></div><div class="about-body"><img class="about-logo" src="./icon-192.png" alt="Logo Vinylothèque"><div><div class="about-name">Vinyl<span>othèque</span></div><div class="about-label">Gestion de collections de vinyles</div></div><div class="about-rule"><div class="about-label">Version de l’application</div><div class="about-value" id="aboutVersion">25.66 Web</div></div><div><div class="about-label">Date de création</div><div class="about-value">10 décembre 2026</div></div><div><div class="about-label">Créateur</div><div class="about-value">Franck Millet</div></div><div class="about-rule"><div class="about-label">Dossier de sauvegarde</div><div id="aboutBackupPath" role="status">Non configuré</div><button type="button" class="btn primary" id="aboutBackupFolder">Modifier le dossier</button></div><div class="about-rule about-label">© 2026 — Vinylothèque</div></div></dialog>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialogtop"><h2 id="aboutTitle">À propos</h2><button type="button" class="btn primary uniform-close" id="aboutClose">Fermer</button></div><div class="about-body"><img class="about-logo" src="./icon-192.png" alt="Logo Vinylothèque"><div><div class="about-name">Vinyl<span>othèque</span></div><div class="about-label">Gestion de collections de vinyles</div></div><div class="about-rule"><div class="about-label">Version de l’application</div><div class="about-value" id="aboutVersion">25.67 Web</div></div><div><div class="about-label">Date de création</div><div class="about-value">10 décembre 2026</div></div><div><div class="about-label">Créateur</div><div class="about-value">Franck Millet</div></div><div class="about-rule"><div class="about-label">Dossier de sauvegarde</div><div id="aboutBackupPath" role="status">Non configuré</div><button type="button" class="btn primary" id="aboutBackupFolder">Modifier le dossier</button></div><div class="about-rule about-label">© 2026 — Vinylothèque</div></div></dialog>
 <dialog id="firstRun"><div class="dialogtop"><h2>Créer un utilisateur</h2><button class="btn primary uniform-close" id="firstRunClose">Fermer</button></div><p>Choisis un nom pour ta première collection, ou restaure une sauvegarde.</p><label for="firstRunName">Nom de l’utilisateur</label><input id="firstRunName" placeholder="Nom" autocomplete="off" maxlength="80"><button class="btn primary" id="firstRunCreate">Créer un utilisateur</button><button class="btn" id="firstRunImport">Importer une sauvegarde</button></dialog><dialog id="collectionsDialog"><div class="dialogtop"><h2>Gérer les collections</h2><button class="btn primary uniform-close" onclick="this.closest('dialog').close()">Fermer</button></div><div id="collectionsList"></div><button class="btn primary" id="newCollection">＋ Nouvelle collection</button></dialog><dialog id="vinylShareCollections"><div class="dialogtop"><h2>Partager une collection</h2><button class="btn uniform-close" id="vinylShareCollectionsClose">Fermer</button></div><div id="vinylShareCollectionsList"></div></dialog><dialog id="vinylImportShare"><div class="dialogtop"><h2 id="vinylImportTitle">Importer</h2><button class="btn uniform-close" id="vinylImportClose">Fermer</button></div><div id="vinylImportBody"></div></dialog><dialog id="importMode"><div class="dialogtop"><h2>Importer une sauvegarde</h2><button class="btn uniform-close" id="importModeClose">Fermer</button></div><button class="btn backup-choice" id="restoreMode"><span><strong>Restaurer ma collection</strong><small>Remplacer toutes les collections</small></span></button><button class="btn backup-choice" id="mergeMode"><span><strong>Fusionner les collections</strong><small>Ajouter les exemplaires absents, sans écraser les autres</small></span></button></dialog><dialog id="mergeDialog"><div class="dialogtop"><h2>Fusion des collections</h2><button class="btn uniform-close" id="mergeClose">Fermer</button></div><div id="mergeSummary"></div><button class="btn primary" id="mergeConfirm">Confirmer la fusion</button></dialog><dialog id="duplicatesDialog"><div class="dialogtop"><h2>Vérification des doublons</h2><button class="btn uniform-close" id="duplicatesClose">Fermer</button></div><div id="duplicatesBody"></div></dialog><dialog id="backupMenu"><div class="dialogtop"><h2>Gestion de ma collection</h2><button class="btn uniform-close" id="backupMenuClose" aria-label="Fermer">Fermer</button></div><button class="btn backup-choice" id="backupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span><strong>Sauvegarder ma collection</strong><small>Enregistrer la sauvegarde JSON</small></span></button><button class="btn backup-choice" id="importBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><span><strong>Importer</strong><small>Sauvegarde, collection ou disque (JSON ou TXT)</small></span></button><button class="btn primary backup-choice" id="shareBackupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3z M3 5l9 8 9-8"/></svg><span><strong>Envoyer ma sauvegarde</strong><small>Partager la sauvegarde complète</small></span></button><button class="btn backup-choice" id="shareAppBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg><span><strong>Partager l’application</strong><small>Partager le lien de la Vinylothèque</small></span></button><hr class="erase-separator"><button type="button" class="btn backup-choice" id="eraseCollectionBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span><strong>Effacer ma collection</strong></span></button></dialog><dialog id="eraseCollectionDialog" aria-labelledby="eraseCollectionTitle"><div class="dialogtop"><h2 id="eraseCollectionTitle">Effacer ma collection ?</h2></div><p id="eraseCollectionMessage"></p><p>Pense à effectuer une sauvegarde avant de continuer.</p><div class="erase-actions"><button type="button" class="btn" id="eraseCollectionCancel" autofocus>Annuler</button><button type="button" class="btn primary" id="eraseCollectionConfirm">Tout effacer</button></div></dialog>
 <dialog id="shareAppDialog"><div class="dialogtop"><h2>Partager la <span style="color:white">Vinyl</span><span style="color:#e53945">othèque</span></h2><button class="btn uniform-close" id="shareAppClose" aria-label="Fermer">Fermer</button></div><p class="hint">Ce lien ouvre la Vinylothèque. Ta collection reste sur ton appareil.</p><p id="shareAppUrl" style="overflow-wrap:anywhere"></p><button class="btn primary" id="shareLinkBtn" style="width:100%">Copier ou partager le lien</button></dialog><dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="btn vinyl-share-icon" id="detailShare" type="button" aria-label="Partager ce disque" title="Partager ce disque"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg></button><button class="btn primary" id="detailDelete" aria-label="Supprimer le vinyle" title="Supprimer le vinyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button><button class="btn primary uniform-close" id="detailClose">Fermer</button></div><div id="detailBody"></div></dialog>
 <dialog id="addChoice" style="width:min(440px,92vw);box-sizing:border-box"><div class="dialogtop"><h2>Ajouter un disque</h2><select id="voiceLanguage" aria-label="Langue de reconnaissance"><option value="fr-FR">FR</option><option value="en-US">EN</option></select><button class="btn primary uniform-close" id="addChoiceClose" autofocus>Fermer</button></div><div class="add-choice-layout"><div class="add-search-area"><div class="add-search-row"><input id="addChoiceTerm" placeholder="Artiste ou album" aria-label="Artiste ou album"><button type="button" class="btn primary" id="voiceSearch" title="Recherche vocale" aria-label="Recherche vocale"><svg class="voice-mic-icon" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg><svg aria-hidden="true" class="voice-stop-icon" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span id="voiceSearchLabel" class="add-voice-label">🎙️ Recherche vocale</span></button><button type="button" class="btn primary" id="addChoiceSearch" aria-label="Valider la recherche" title="Valider la recherche"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></button></div><span id="voiceStatus" role="status" aria-live="polite"></span></div><div class="add-scan-row"><button type="button" class="btn primary" id="scanBtn"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="14" r="3"/></svg><span>Scanner une<br>pochette</span></button><button type="button" class="btn primary" id="refScanBtn"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5v14M7 5v14M11 5v14M14 5v14M18 5v14M21 5v14"/></svg><span>Scanner une<br>référence</span></button></div><button type="button" class="btn primary" id="guidedAdd">🎙️ Ajouter par dictée guidée</button><button class="btn" id="addChoiceManual">Saisie manuelle sans recherche</button></div></dialog><dialog id="queryDialog"><h2>Recherche de vinyles</h2><label for="queryText">Artiste / Album</label><input id="queryText" placeholder="Artiste ou album"><details id="queryRaw" hidden><summary>Texte brut reconnu</summary><pre id="queryRawText"></pre></details><p>Afficher les résultats de recherche ?</p><div class="toolbar"><button class="btn primary" id="queryYes" autofocus>Oui</button><button class="btn" id="queryNo">Non</button></div></dialog><dialog id="unifiedResults"><div id="unifiedFixed"><div class="dialogtop"><h2>Résultats de recherche</h2><button class="btn primary uniform-close" id="unifiedClose" autofocus>Fermer</button></div><div class="coverSearch"><input id="unifiedTerm" aria-label="Recherche"><button class="btn" id="lookupRefresh" title="Actualiser">↻</button><button type="button" class="btn primary" id="lookupVoice" aria-label="Recherche vocale">🎙️</button></div><select id="searchSources" aria-label="Moteur de recherche" hidden><option value="Toutes">Toutes</option><option value="Discogs" id="dgTab" hidden disabled>Discogs</option><option value="iTunes">iTunes</option><option value="MusicBrainz">MusicBrainz</option><option value="Deezer">Deezer</option></select><div id="dgNoticeSearch" class="dg-notice" hidden><span>Un compte Discogs connecté peut améliorer la précision des recherches, notamment les pressages.</span><button class="btn" id="dgConfigureSearch" type="button">Configurer Discogs</button></div><p class="hint" id="searchSummary" aria-live="polite"></p><div class="toolbar" id="multiActions" style="display:none"><button class="btn primary" type="button" id="addSelectedBtn">Ajouter les disques (0)</button><button class="btn small" type="button" id="addSelectedWishBtn">♥ Ajouter aux recherchés (0)</button></div><div id="continuePhotoRow" hidden><button class="btn" type="button" id="continuePhotoBtn">Continuer avec la photo</button><img id="continuePhotoThumb" alt="Photo scannée"></div></div><div class="results" id="results"></div></dialog><dialog id="scanner"><div id="scanFixedHeader"><div class="toolbar"><h2>Scanner une pochette</h2><button class="btn primary uniform-close" id="scanClose">Fermer</button></div><div class="toolbar" id="scanModes"><button class="btn" data-mode="ocr">OCR pochette</button><button class="btn" data-mode="label">OCR étiquette</button></div></div><div id="scanScroll"><div id="scanStage" data-camera="starting"><div id="scanCameraMessage" role="status">Ouverture de la caméra…</div><video id="scanVideo" autoplay muted playsinline></video><img id="scanPreview" hidden alt="Photo capturée"><svg id="scanFrames" viewBox="0 0 320 320"><rect id="scanFrame" x="12" y="12" width="296" height="296" fill="none" stroke="#378bff" stroke-width="3"/><text id="scanFrameLabel" x="160" y="29" text-anchor="middle" fill="#378bff" font-weight="bold"></text><g id="labelFrame" style="display:none"><path id="labelShade" fill="black" fill-opacity=".55" fill-rule="evenodd"/><circle id="labelCircle" cx="160" cy="160" r="120" fill="none" stroke="#ef4444" stroke-width="3"/></g></svg><div id="visionQuotaOverlay"><p id="visionQuota" aria-live="polite">Quota : connexion requise</p><div style="height:10px;background:#22c55e;border-radius:8px;overflow:hidden" id="visionGauge" hidden><div id="visionUsed" style="height:100%;width:0;background:#dc2626"></div></div></div></div><p class="hint" id="scanHint" hidden></p><label id="circleControl" hidden>Diamètre du cadre <input id="circleSize" type="range" min="80" max="150" value="120"></label><div id="ocrCrop" hidden><p>Glisse la photo · poignées rouges pour recadrer le texte</p><div id="ocrSliders"><div id="scanPhotoWrap"><canvas id="ocrPreview" aria-label="Cadre de recadrage interactif"></canvas><div id="scanProgress" hidden><div class="scan-progress-panel"><p>Analyse en cours…</p><div id="scanTrack" role="progressbar" aria-label="Analyse" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="scanFill"></div></div><div id="scanPercent">0 %</div></div></div></div></div><button class="btn" id="cropReset" type="button">Réinitialiser</button></div><p id="scanStatus" aria-live="polite"></p><div class="toolbar" id="scanActions"><button class="btn primary" id="scanCapture">● Photographier</button><button class="btn" id="scanImport">Importer une photo</button><input type="file" accept="image/*" id="scanFile" hidden><button class="btn" id="visionLogout" hidden>Déconnexion</button></div><button class="btn primary" id="ocrAnalyze" hidden>Analyser la pochette</button><button class="btn primary" id="visionAnalyze" hidden>Analyser la pochette</button><div id="visionAccount"><button class="btn" id="visionLogin">Se connecter avec Google</button> </div><details id="ocrRaw" hidden><summary>Texte brut reconnu</summary><pre id="ocrRawText"></pre></details><button class="btn" id="scanManual" hidden>Continuer manuellement avec la photo</button><input type="hidden" id="scanQuery"><div id="scanResults"></div></div></dialog>
@@ -892,9 +892,9 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
  <p class="hint">Les correspondances uniques et suffisamment précises sont associées automatiquement, sans modifier tes fiches. Les autres restent à confirmer.</p>
  <p id="vgAssocStats" class="hint"></p><progress id="vgAssocProgress" value="0" max="1" aria-label="Progression des associations"></progress>
  <p id="vgAssocStatus" class="hint" role="status" aria-live="polite"></p>
- <div class="toolbar"><button class="btn primary" type="button" id="vgAssocStart">Lancer l’association</button><button class="btn" type="button" id="vgAssocStop" hidden>Arrêter</button></div>
- <h3 id="vgAssocReviewTitle">À vérifier (0)</h3><div id="vgAssocReviewList"></div>
- <p class="hint">Les associations validées sont enregistrées par lots. La recherche peut durer plusieurs minutes.</p>
+ <div class="toolbar"><button class="btn primary" type="button" id="vgAssocStart">Lancer l’association</button><button class="btn" type="button" id="vgAssocStop" hidden>Arrêter</button><button class="btn" type="button" id="vgAssocSkip" hidden>Mettre cette fiche à vérifier</button></div>
+ <h3 id="vgAssocReviewTitle">À vérifier (0)</h3><div id="vgAssocReviewList"></div><p id="vgAssocCheckpointNote" class="hint"></p>
+ <p class="hint">Les demandes sont espacées et réessayées automatiquement si Discogs est temporairement indisponible. La recherche peut durer plusieurs minutes.</p>
 </dialog>
 <dialog id="vgDiagDialog" aria-labelledby="vgDiagTitle">
  <div class="dialogtop"><h2 id="vgDiagTitle">Diagnostic VG</h2><button class="btn uniform-close" type="button" id="vgDiagClose">Fermer</button></div>
@@ -1184,7 +1184,8 @@ function vgParsePrice(raw){
 function vgMoney(p){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:p.currency}).format(p.value);}
 function vgPriceLabel(p){return p.kind==='vg'?'Estimation VG':'Prix minimum en vente (état non précisé)';}
 async function vgRateJSON(url,epoch){
- const wait=Math.max(0,1250-(Date.now()-vgLastRequest));
+ const spacing=vgTask==='associate'?2300:1250;
+ const wait=Math.max(0,spacing-(Date.now()-vgLastRequest));
  if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
  if(!dgReady||dgEpoch!==epoch||vgStop)throw Error('Actualisation interrompue.');
  vgLastRequest=Date.now();
@@ -1303,10 +1304,107 @@ function vgSetup(){
 }
 
 /* Associate legacy records without guessing a release from an album title alone.
-   Catalog search results and review state stay in memory; confirmed release IDs
-   are saved transactionally with the original metadata and collection unchanged. */
+   Confirmed release IDs are saved transactionally and review markers are checkpointed.
+   Actual API result lists stay temporary and are rebuilt when needed. */
 const vgAssocReviews=new Map();
 let vgAssocState=null,vgTask='',vgDiagState=null;
+/* Local workflow checkpoints: only record IDs, identity signatures and review
+   markers are retained. Catalog candidates and marketplace prices are not persisted. */
+const vgAssocCheckpointKey='vinylotheque-association-checkpoint-v1';
+const vgAssocMarks=new Map();
+let vgAssocLoaded=false,vgAssocPersistError=false,vgAssocCooldownUntil=0;
+const vgAssocReviewReasons=new Set(['Référence catalogue manquante','Aucune édition trouvée','Résultats supplémentaires à vérifier','Plusieurs pressages possibles','Correspondance à confirmer','Artiste ou album manquant','Référence non confirmée — vérifie le pressage','Recherche interrompue — vérification manuelle']);
+function vgAssocSafeReason(v){
+ return vgAssocReviewReasons.has(v)||/^Recherche refusée \(HTTP (?:400|404|405|410|422)\)$/.test(String(v||''))?v:'Correspondance à confirmer';
+}
+function vgAssocLoadCheckpoint(){
+ if(vgAssocLoaded)return;vgAssocLoaded=true;
+ try{
+  const raw=localStorage.getItem(vgAssocCheckpointKey);if(!raw)return;
+  const data=JSON.parse(raw);if(data?.version!==1||!Array.isArray(data.marks))throw Error('Format de progression inconnu');
+  for(const p of data.marks){
+   if(typeof p?.id!=='string'||!p.id||p.id.length>256||typeof p.signature!=='string'||p.signature.length>8192)continue;
+   vgAssocMarks.set(p.id,{signature:p.signature,reason:vgAssocSafeReason(p.reason)});
+  }
+  if(Number.isFinite(data.cooldownUntil)&&data.cooldownUntil>Date.now())vgAssocCooldownUntil=data.cooldownUntil;
+ }catch(e){vgAssocPersistError=true;}
+}
+function vgAssocWriteCheckpoint(){
+ vgAssocLoadCheckpoint();
+ try{
+  const current=new Map(allRecords.map(r=>[String(r.id),r]));
+  for(const [id,p] of vgAssocMarks){const r=current.get(id);if(!r||vgReleaseId(r.discogsId)||p.signature!==vgAssocSignature(r))vgAssocMarks.delete(id);}
+  localStorage.setItem(vgAssocCheckpointKey,JSON.stringify({version:1,marks:[...vgAssocMarks].map(([id,p])=>({id,signature:p.signature,reason:p.reason})),cooldownUntil:vgAssocCooldownUntil>Date.now()?vgAssocCooldownUntil:0}));
+  vgAssocPersistError=false;return true;
+ }catch(e){vgAssocPersistError=true;return false;}
+}
+function vgAssocMark(r){
+ vgAssocLoadCheckpoint();const key=String(r.id),mark=vgAssocMarks.get(key);
+ if(mark&&mark.signature===vgAssocSignature(r))return mark;
+ if(mark)vgAssocMarks.delete(key);return null;
+}
+function vgAssocSetReview(r,result,epoch){
+ const entry={...result,signature:vgAssocSignature(r),epoch,at:Date.now()};
+ vgAssocReviews.set(r.id,entry);
+ vgAssocMarks.set(String(r.id),{signature:entry.signature,reason:vgAssocSafeReason(entry.reason)});
+}
+function vgAssocForgetReview(id){vgAssocReviews.delete(id);return vgAssocMarks.delete(String(id));}
+function vgAssocGlobal(){
+ const unlinked=records.filter(r=>!vgReleaseId(r.discogsId)),review=unlinked.map(r=>({r,result:vgAssocFresh(r)})).filter(x=>x.result);
+ const linked=records.length-unlinked.length,waiting=unlinked.length-review.length;
+ return {unlinked,review,linked,waiting,examined:linked+review.length,total:records.length};
+}
+/* Retry the failing GET only, not the previous successful steps of a search.
+   At most 3 attempts; respect Retry-After when exposed, and back off even when
+   a browser hides a 429 behind a network/CORS error. */
+function vgAssocTransient(e){const n=Number(e?.status);return !n||n===408||n===429||n>=500;}
+function vgAssocRetryDelay(e,attempt){
+ const fallback=e?.status===429?60000:attempt===1?30000:60000;
+ return Math.max(fallback,Number.isFinite(e?.retryAfterMs)?e.retryAfterMs:0);
+}
+function vgAssocInterrupted(epoch){return vgStop||!dgReady||dgEpoch!==epoch;}
+function vgAssocPauseMessage(until){
+ const remaining=Math.max(0,until-Date.now());
+ if(!remaining)return 'Reprise possible maintenant.';
+ return 'Discogs demande une pause. Reprise possible '+(remaining>=86400000?'le '+new Date(until).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):remaining>=120000?'à '+new Date(until).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'dans '+Math.ceil(remaining/1000)+' s')+'.';
+}
+async function vgAssocWait(until,epoch,prefix){
+ while(Date.now()<until){
+  if(vgAssocInterrupted(epoch))throw Error('Recherche interrompue.');
+  const left=Math.ceil((until-Date.now())/1000);
+  const msg=prefix+' · nouvel essai dans '+left+' s';
+  if(vgAssocState){vgAssocState.message=msg;$('vgAssocStatus').textContent=msg;}
+  await new Promise(resolve=>setTimeout(resolve,Math.min(1000,Math.max(1,until-Date.now()))));
+ }
+ if(vgAssocInterrupted(epoch))throw Error('Recherche interrompue.');
+}
+async function vgAssocLookup(url,epoch){
+ // The manual review path uses the normal edition dialog; this retry loop is only
+ // for the expressly-started batch.
+ if(vgTask!=='associate')return vgRateJSON(url,epoch);
+ vgAssocLoadCheckpoint();
+ for(let attempt=1;attempt<=3;attempt++){
+  if(vgAssocInterrupted(epoch))throw Error('Recherche interrompue.');
+  if(vgAssocCooldownUntil>Date.now()){
+   const until=vgAssocCooldownUntil;
+   if(until-Date.now()>120000){const e=Error('Pause demandée par Discogs.');e.assocPaused=true;throw e;}
+   await vgAssocWait(until,epoch,'Pause Discogs');
+  }
+  if(vgAssocState){const msg=vgAssocState.currentLabel||'Recherche Discogs en cours…';vgAssocState.message=msg;$('vgAssocStatus').textContent=msg;}
+  try{
+   const data=await vgRateJSON(url,epoch);
+   if(vgAssocCooldownUntil){vgAssocCooldownUntil=0;vgAssocWriteCheckpoint();}
+   return data;
+  }catch(e){
+   if(vgAssocInterrupted(epoch)||!vgAssocTransient(e))throw e;
+   vgAssocCooldownUntil=Date.now()+vgAssocRetryDelay(e,attempt);vgAssocWriteCheckpoint();
+   if(attempt===3||vgAssocCooldownUntil-Date.now()>120000){e.assocPaused=true;throw e;}
+   const why=e.status===429?'Limite de requêtes Discogs':'Discogs temporairement inaccessible';
+   await vgAssocWait(vgAssocCooldownUntil,epoch,why+' ('+attempt+'/2 réessais)');
+  }
+ }
+}
+
 function vgAssocNorm(v){return String(v??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');}
 function vgAssocArtist(v){return vgAssocNorm(String(v??'').replace(/\s*\(\d+\)\s*$/,''));}
 function vgAssocTokens(v){return String(v??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);}
@@ -1351,7 +1449,7 @@ function vgAssocDecide(r,raw,pagination){
 async function vgAssocSearch(r,epoch){
  const basic={artist:String(r.artist||'').trim(),release_title:String(r.album||'').trim()};
  const refs=vgAssocRefs(r.catalog),catalog=String(r.catalog||'').trim().split(/\s+\/\s+|;/)[0].trim();
- const lookup=async params=>vgRateJSON('https://api.discogs.com/database/search?'+new URLSearchParams({...params,type:'release',format:'Vinyl',per_page:'100',page:'1'}),epoch);
+ const lookup=async params=>vgAssocLookup('https://api.discogs.com/database/search?'+new URLSearchParams({...params,type:'release',format:'Vinyl',per_page:'100',page:'1'}),epoch);
  if(!basic.artist||!basic.release_title)return {choice:null,items:[],pages:1,params:basic,reason:'Artiste ou album manquant'};
  let params=refs.length?{...basic,catno:catalog}:basic,data=await lookup(params);
  // A barcode may also be used as the stored catalog reference. A broad search
@@ -1368,25 +1466,26 @@ async function vgAssocSearch(r,epoch){
  return {...result,params};
 }
 function vgAssocFresh(r){
- const x=vgAssocReviews.get(r.id);
+ const mark=vgAssocMark(r),x=vgAssocReviews.get(r.id);
  if(x&&x.epoch===dgEpoch&&Date.now()-x.at<vgLifetime&&x.signature===vgAssocSignature(r))return x;
- if(x)vgAssocReviews.delete(r.id);return null;
+ if(x)vgAssocReviews.delete(r.id);
+ return mark?{...mark,items:[],pages:1,previous:true}:null;
 }
 function vgAssocPaint(){
  for(const [id,p] of vgAssocReviews)if(p.epoch!==dgEpoch||Date.now()-p.at>=vgLifetime)vgAssocReviews.delete(id);
  if(!$('vgAssocDialog').open)return;
- const unlinked=records.filter(r=>!vgReleaseId(r.discogsId));
- const review=unlinked.map(r=>({r,result:vgAssocFresh(r)})).filter(x=>x.result);
- const isRunning=vgBusy&&vgTask==='associate';
- const s=vgAssocState;
- $('vgAssocScope').textContent=(active==='all'?'Toutes les collections':collectionName(active))+' · '+unlinked.length+' pressage(s) à associer';
- $('vgAssocStats').textContent=s?s.processed+' / '+s.total+' examinés · '+s.saved+' associés · '+s.review+' à vérifier'+(s.errors?' · '+s.errors+' erreur(s)':''):'Aucun examen en cours.';
- $('vgAssocProgress').max=Math.max(1,s?.total||1);$('vgAssocProgress').value=s?.processed||0;
- $('vgAssocStatus').textContent=s?.message||'Lance l’examen des fiches non associées.';
+ const {unlinked,review,linked,waiting,examined,total}=vgAssocGlobal();
+ const isRunning=vgBusy&&vgTask==='associate',s=vgAssocState;
+ $('vgAssocScope').textContent=(active==='all'?'Toutes les collections':collectionName(active))+' · '+waiting+' restant(s) à rechercher';
+ $('vgAssocStats').textContent=examined+' / '+total+' examinés · '+linked+' associés · '+review.length+' à vérifier';
+ $('vgAssocProgress').max=Math.max(1,total);$('vgAssocProgress').value=examined;
+ $('vgAssocStatus').textContent=s?.paused&&!isRunning?(s.pauseReason+' '+vgAssocPauseMessage(vgAssocCooldownUntil)):s?.message||((waiting&&vgAssocCooldownUntil>Date.now())?vgAssocPauseMessage(vgAssocCooldownUntil):waiting?'Lance ou reprends l’examen des fiches restantes.':'Examen terminé. Vérifie les pressages incertains.');
+ $('vgAssocCheckpointNote').textContent=vgAssocPersistError?'Attention : la progression des vérifications n’a pas pu être mémorisée dans ce navigateur. Les pressages associés sont enregistrés séparément.':'Progression enregistrée sur cet appareil. Après fermeture, reprends la recherche sans recommencer les fiches examinées.';
  $('vgAssocStart').disabled=vgBusy||!dgReady||!unlinked.length;
- $('vgAssocStart').textContent=unlinked.length&&review.length===unlinked.length?'Rechercher à nouveau':s?'Reprendre l’association':'Lancer l’association';
+ $('vgAssocStart').textContent=!waiting&&review.length?'Relancer les recherches à vérifier':examined?'Reprendre l’association':'Lancer l’association';
  $('vgAssocStop').hidden=!isRunning;$('vgAssocStop').disabled=vgStop;
  $('vgAssocClose').disabled=isRunning;
+ $('vgAssocSkip').hidden=isRunning||!s?.failedGroup?.length||!s.paused;$('vgAssocSkip').disabled=vgBusy;
  $('vgAssocReviewTitle').textContent='À vérifier ('+review.length+')';
  const host=$('vgAssocReviewList'),scroll=host.scrollTop;host.replaceChildren();
  for(const {r,result} of review){
@@ -1394,7 +1493,7 @@ function vgAssocPaint(){
   const info=document.createElement('div');info.className='vg-record-open';
   const name=document.createElement('strong');name.textContent=r.album||'Disque';
   const meta=document.createElement('small');meta.textContent=[r.artist,r.catalog,r.year].filter(Boolean).join(' · ');
-  const hint=document.createElement('small');hint.textContent=result.reason+(result.items.length?' · '+result.items.length+' résultat(s)':'');
+  const hint=document.createElement('small');hint.textContent=result.reason+(result.items.length?' · '+result.items.length+' résultat(s)':result.previous?' · déjà examiné':'');
   info.append(name,meta,hint);
   const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Vérifier';b.disabled=vgBusy||!dgReady;b.onclick=()=>vgAssocReviewOpen(r.id);row.append(info,b);host.append(row);
  }
@@ -1407,7 +1506,7 @@ function vgAssocReviewOpen(id){
  detailEditionInitialize({id:r.id,record:{...r},form:false,associationReview:true,cached:result?.items.length?result:null});
 }
 function vgAssocReviewDone(id){
- const removed=vgAssocReviews.delete(id);if(removed&&vgAssocState?.scope===active&&vgAssocState.review>0)vgAssocState.review--;vgAssocPaint();vgPaintCollection();
+ const removed=vgAssocForgetReview(id);if(removed&&vgAssocState?.scope===active&&vgAssocState.review>0)vgAssocState.review--;vgAssocWriteCheckpoint();vgAssocPaint();vgPaintCollection();
 }
 async function vgAssocSave(pending,state){
  if(!pending.size)return true;
@@ -1422,14 +1521,14 @@ async function vgAssocSave(pending,state){
  try{
   if(!await storeMulti()){state.message='Enregistrement impossible. Les précédentes associations restent conservées.';return false;}
  }catch(e){allRecords=before;refreshScope();state.message='Enregistrement impossible. Réessaie.';return false;}
- state.saved+=count;for(const id of updates.keys())vgAssocReviews.delete(id);
+ state.saved+=count;for(const id of updates.keys())vgAssocForgetReview(id);vgAssocWriteCheckpoint();
  refreshScope();vgAssocPaint();return true;
 }
 async function vgAssocRun(){
  if(vgBusy||!dgReady)return;
  const unlinked=records.filter(r=>!vgReleaseId(r.discogsId));
  let list=unlinked.filter(r=>!vgAssocFresh(r));
- if(!list.length){list=unlinked;for(const r of list)vgAssocReviews.delete(r.id);}
+ if(!list.length){list=unlinked;/* Explicit retry of reviews keeps their checkpoints until replaced. */}
  if(!list.length)return;
  const groups=new Map();
  for(const r of list){const key=vgAssocSignature(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push({...r});}
@@ -1438,25 +1537,31 @@ async function vgAssocRun(){
  try{
   for(const group of groups.values()){
    if(vgStop||dgEpoch!==epoch||!dgReady)break;
-   const r=group[0];s.message='Recherche '+(s.processed+1)+' / '+s.total+' : '+[r.artist,r.album].filter(Boolean).join(' — ');vgAssocPaint();
+   const r=group[0],current=vgAssocGlobal();
+   s.currentLabel='Recherche : '+[r.artist,r.album].filter(Boolean).join(' — ')+' · '+current.examined+' / '+current.total+' examinés';s.message=s.currentLabel;vgAssocPaint();
    let result;
    try{result=await vgAssocSearch(r,epoch);}
    catch(e){
     if(vgStop||dgEpoch!==epoch||!dgReady)break;
-    if(e.status===429){s.message='Limite Discogs atteinte. Réessaie plus tard pour reprendre.';break;}
-    if(!e.status||e.status>=500){s.message='Discogs inaccessible. Réessaie pour reprendre.';break;}
+    if(e.assocPaused||vgAssocTransient(e)){
+     s.paused=true;if(e.status!==429)s.failedGroup=group;s.pauseReason=e.status===429?'Limite Discogs atteinte.':'Discogs temporairement inaccessible.';s.message=s.pauseReason+' '+vgAssocPauseMessage(vgAssocCooldownUntil||Date.now());break;
+    }
+    if(![400,404,405,410,422].includes(Number(e.status))){s.message='Recherche suspendue (HTTP '+e.status+'). Vérifie la connexion Discogs.';break;}
     s.errors+=group.length;result={choice:null,items:[],pages:1,reason:'Recherche refusée (HTTP '+e.status+')'};
    }
    if(vgStop||dgEpoch!==epoch||!dgReady)break;
    if(result.choice){for(const x of group)pending.set(x.id,{id:result.choice.data.discogsId,signature:vgAssocSignature(x)});}
-   else{for(const x of group)vgAssocReviews.set(x.id,{...result,signature:vgAssocSignature(x),epoch,at:Date.now()});s.review+=group.length;}
+   else{for(const x of group)vgAssocSetReview(x,result,epoch);s.review+=group.length;vgAssocWriteCheckpoint();}
    s.processed+=group.length;
-   if(pending.size>=8){writeOK=await vgAssocSave(pending,s);if(!writeOK)break;}
+   // Checkpoint every successful group immediately, so a browser close does not
+   // lose previously identified pressages.
+   if(pending.size){writeOK=await vgAssocSave(pending,s);if(!writeOK)break;}
    vgAssocPaint();
   }
   finished=s.processed===s.total;
  }finally{
   if(writeOK)writeOK=await vgAssocSave(pending,s);
+  vgAssocWriteCheckpoint();
   if(writeOK){
    if(finished)s.message='Examen terminé. Vérifie les pressages incertains, puis actualise les prix.';
    else if(vgStop)s.message='Examen arrêté. Les associations déjà trouvées sont enregistrées.';
@@ -1520,6 +1625,14 @@ function vgAssocSetup(){
  $('vgAssocClose').onclick=()=>{if(!vgBusy)$('vgAssocDialog').close();};
  $('vgAssocDialog').addEventListener('cancel',e=>{if(vgBusy)e.preventDefault();});
  $('vgAssocStart').onclick=()=>vgAssocRun();
+ $('vgAssocSkip').onclick=()=>{
+  const s=vgAssocState;if(vgBusy||!s?.paused||!s.failedGroup?.length)return;
+  for(const old of s.failedGroup){
+   const r=records.find(r=>r.id===old.id);
+   if(r&&!vgReleaseId(r.discogsId)&&vgAssocSignature(r)===vgAssocSignature(old))vgAssocSetReview(r,{choice:null,items:[],pages:1,reason:'Recherche interrompue — vérification manuelle'},dgEpoch);
+  }
+  s.failedGroup=null;vgAssocWriteCheckpoint();vgAssocPaint();
+ };
  $('vgAssocStop').onclick=()=>{vgStop=true;if(vgAssocState)vgAssocState.message='Arrêt après la requête en cours…';vgAssocPaint();};
  $('vgDiagOpen').onclick=vgDiagOpen;$('vgDiagClose').onclick=()=>{if(!vgBusy)$('vgDiagDialog').close();};
  $('vgDiagDialog').addEventListener('cancel',e=>{if(vgBusy)e.preventDefault();});

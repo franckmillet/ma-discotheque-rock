@@ -58,6 +58,16 @@
    const r=await fetch(u.href,{method:'GET',headers:{Accept:'application/json',Authorization:'Discogs token='+secret},signal:c.signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
    if(!r.ok){
     const e=Error('Discogs : HTTP '+r.status);e.status=r.status;
+    // Respect rate-limit/service retry hints when CORS exposes the response header.
+    if(r.status===429||r.status===503){
+     try{
+      const hint=r.headers?.get('Retry-After');
+      if(hint&&hint.trim()){
+       const n=Number(hint),ms=Number.isFinite(n)&&n>=0?n*1000:Date.parse(hint)-Date.now();
+       if(Number.isFinite(ms)&&ms>0)e.retryAfterMs=ms;
+      }
+     }catch(_){/* Fallback to client backoff. */}
+    }
     if(/^\/marketplace\/price_suggestions\//.test(u.pathname)){
      try{Object.assign(e,suggestionErrorHint(await r.json()));}catch(_){/* Keep the HTTP status even when no JSON is available. */}
     }
