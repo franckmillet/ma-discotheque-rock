@@ -36,6 +36,18 @@
   const ciphertext=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(DB)},key,enc.encode(token));
   await transaction('readwrite',s=>s.put({key,iv,ciphertext},RECORD));
  }
+ // Interpret only recognized service messages; never expose or store raw error bodies,
+ // credentials, account identifiers, or arbitrary server text.
+ function suggestionErrorHint(data){
+  const msg=typeof data?.message==='string'?data.message.trim():'';
+  const norm=msg.toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+  if(norm==='you must fill out your seller settings first')return {discogsCode:'seller-settings',discogsMessage:'You must fill out your seller settings first.'};
+  if(/^(?:you (?:must|need to|have to) (?:fill out|complete|configure|set up) your seller settings(?: first)?|seller settings (?:are required|must be (?:filled out|completed|configured|set up)))$/.test(norm))return {discogsCode:'seller-settings'};
+  if(norm==='release not found')return {discogsCode:'release-not-found',discogsMessage:'Release not found.'};
+  if(norm==='that release does not exist or may have been deleted')return {discogsCode:'release-not-found',discogsMessage:'That release does not exist or may have been deleted.'};
+  if(norm==='you must be authenticated to access this resource')return {discogsCode:'authentication-required',discogsMessage:'You must be authenticated to access this resource.'};
+  return {};
+ }
  async function request(url,token){
   const u=new URL(url);
   if(u.origin!=='https://api.discogs.com'||u.username||u.password||!(/^(\/oauth\/identity|\/database\/search|\/releases\/\d+|\/marketplace\/(?:price_suggestions|stats)\/[1-9]\d{0,14})$/.test(u.pathname))||u.searchParams.has('token')||u.searchParams.has('secret')||u.searchParams.has('key'))throw Error('Adresse Discogs refusée.');
@@ -44,7 +56,13 @@
   const c=new AbortController(),timeout=setTimeout(()=>c.abort(),18000);
   try{
    const r=await fetch(u.href,{method:'GET',headers:{Accept:'application/json',Authorization:'Discogs token='+secret},signal:c.signal,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
-   if(!r.ok){const e=Error('Discogs : HTTP '+r.status);e.status=r.status;throw e;}
+   if(!r.ok){
+    const e=Error('Discogs : HTTP '+r.status);e.status=r.status;
+    if(/^\/marketplace\/price_suggestions\//.test(u.pathname)){
+     try{Object.assign(e,suggestionErrorHint(await r.json()));}catch(_){/* Keep the HTTP status even when no JSON is available. */}
+    }
+    throw e;
+   }
    return await r.json();
   }catch(e){if(e.name==='AbortError')throw Error('Discogs : délai dépassé.');if(e instanceof TypeError)throw Error('Discogs inaccessible depuis ce navigateur (réseau ou CORS).');throw e;}
   finally{clearTimeout(timeout);}
