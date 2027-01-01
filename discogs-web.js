@@ -38,7 +38,7 @@
  }
  async function request(url,token){
   const u=new URL(url);
-  if(u.origin!=='https://api.discogs.com'||u.username||u.password||!(/^(\/oauth\/identity|\/database\/search|\/releases\/\d+)$/.test(u.pathname))||u.searchParams.has('token')||u.searchParams.has('secret')||u.searchParams.has('key'))throw Error('Adresse Discogs refusée.');
+  if(u.origin!=='https://api.discogs.com'||u.username||u.password||!(/^(\/oauth\/identity|\/database\/search|\/releases\/\d+|\/marketplace\/(?:price_suggestions|stats)\/[1-9]\d{0,14})$/.test(u.pathname))||u.searchParams.has('token')||u.searchParams.has('secret')||u.searchParams.has('key'))throw Error('Adresse Discogs refusée.');
   const secret=token||await read();
   if(!valid(secret))throw Error('Jeton Discogs non renseigné.');
   const c=new AbortController(),timeout=setTimeout(()=>c.abort(),18000);

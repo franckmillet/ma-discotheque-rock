@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.63-edition-group-covers';
+const CACHE='vinylotheque-v25.64-estimation-vg';
 const FILES=[
   './',
   './index.html',
