@@ -1,4 +1,4 @@
-const CACHE='vinylotheque-v25.67-reprise-associations';
+const CACHE='vinylotheque-v25.75-recherche-reference';
 const FILES=[
   './',
   './index.html',

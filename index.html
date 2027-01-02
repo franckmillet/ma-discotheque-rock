@@ -799,7 +799,7 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
  
 </section>
 <footer><div id="backupNotice" role="status" aria-live="polite" hidden></div><div class="last-added"><span class="last-added-label">Dernier disque ajouté : </span><span class="last-added-value" id="lastAdded" aria-live="polite"></span></div></footer>
-<dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialogtop"><h2 id="aboutTitle">À propos</h2><button type="button" class="btn primary uniform-close" id="aboutClose">Fermer</button></div><div class="about-body"><img class="about-logo" src="./icon-192.png" alt="Logo Vinylothèque"><div><div class="about-name">Vinyl<span>othèque</span></div><div class="about-label">Gestion de collections de vinyles</div></div><div class="about-rule"><div class="about-label">Version de l’application</div><div class="about-value" id="aboutVersion">25.67 Web</div></div><div><div class="about-label">Date de création</div><div class="about-value">10 décembre 2026</div></div><div><div class="about-label">Créateur</div><div class="about-value">Franck Millet</div></div><div class="about-rule"><div class="about-label">Dossier de sauvegarde</div><div id="aboutBackupPath" role="status">Non configuré</div><button type="button" class="btn primary" id="aboutBackupFolder">Modifier le dossier</button></div><div class="about-rule about-label">© 2026 — Vinylothèque</div></div></dialog>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle"><div class="dialogtop"><h2 id="aboutTitle">À propos</h2><button type="button" class="btn primary uniform-close" id="aboutClose">Fermer</button></div><div class="about-body"><img class="about-logo" src="./icon-192.png" alt="Logo Vinylothèque"><div><div class="about-name">Vinyl<span>othèque</span></div><div class="about-label">Gestion de collections de vinyles</div></div><div class="about-rule"><div class="about-label">Version de l’application</div><div class="about-value" id="aboutVersion">25.75 Web</div></div><div><div class="about-label">Date de création</div><div class="about-value">10 décembre 2026</div></div><div><div class="about-label">Créateur</div><div class="about-value">Franck Millet</div></div><div class="about-rule"><div class="about-label">Dossier de sauvegarde</div><div id="aboutBackupPath" role="status">Non configuré</div><button type="button" class="btn primary" id="aboutBackupFolder">Modifier le dossier</button></div><div class="about-rule about-label">© 2026 — Vinylothèque</div></div></dialog>
 <dialog id="firstRun"><div class="dialogtop"><h2>Créer un utilisateur</h2><button class="btn primary uniform-close" id="firstRunClose">Fermer</button></div><p>Choisis un nom pour ta première collection, ou restaure une sauvegarde.</p><label for="firstRunName">Nom de l’utilisateur</label><input id="firstRunName" placeholder="Nom" autocomplete="off" maxlength="80"><button class="btn primary" id="firstRunCreate">Créer un utilisateur</button><button class="btn" id="firstRunImport">Importer une sauvegarde</button></dialog><dialog id="collectionsDialog"><div class="dialogtop"><h2>Gérer les collections</h2><button class="btn primary uniform-close" onclick="this.closest('dialog').close()">Fermer</button></div><div id="collectionsList"></div><button class="btn primary" id="newCollection">＋ Nouvelle collection</button></dialog><dialog id="vinylShareCollections"><div class="dialogtop"><h2>Partager une collection</h2><button class="btn uniform-close" id="vinylShareCollectionsClose">Fermer</button></div><div id="vinylShareCollectionsList"></div></dialog><dialog id="vinylImportShare"><div class="dialogtop"><h2 id="vinylImportTitle">Importer</h2><button class="btn uniform-close" id="vinylImportClose">Fermer</button></div><div id="vinylImportBody"></div></dialog><dialog id="importMode"><div class="dialogtop"><h2>Importer une sauvegarde</h2><button class="btn uniform-close" id="importModeClose">Fermer</button></div><button class="btn backup-choice" id="restoreMode"><span><strong>Restaurer ma collection</strong><small>Remplacer toutes les collections</small></span></button><button class="btn backup-choice" id="mergeMode"><span><strong>Fusionner les collections</strong><small>Ajouter les exemplaires absents, sans écraser les autres</small></span></button></dialog><dialog id="mergeDialog"><div class="dialogtop"><h2>Fusion des collections</h2><button class="btn uniform-close" id="mergeClose">Fermer</button></div><div id="mergeSummary"></div><button class="btn primary" id="mergeConfirm">Confirmer la fusion</button></dialog><dialog id="duplicatesDialog"><div class="dialogtop"><h2>Vérification des doublons</h2><button class="btn uniform-close" id="duplicatesClose">Fermer</button></div><div id="duplicatesBody"></div></dialog><dialog id="backupMenu"><div class="dialogtop"><h2>Gestion de ma collection</h2><button class="btn uniform-close" id="backupMenuClose" aria-label="Fermer">Fermer</button></div><button class="btn backup-choice" id="backupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span><strong>Sauvegarder ma collection</strong><small>Enregistrer la sauvegarde JSON</small></span></button><button class="btn backup-choice" id="importBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></svg><span><strong>Importer</strong><small>Sauvegarde, collection ou disque (JSON ou TXT)</small></span></button><button class="btn primary backup-choice" id="shareBackupBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3z M3 5l9 8 9-8"/></svg><span><strong>Envoyer ma sauvegarde</strong><small>Partager la sauvegarde complète</small></span></button><button class="btn backup-choice" id="shareAppBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg><span><strong>Partager l’application</strong><small>Partager le lien de la Vinylothèque</small></span></button><hr class="erase-separator"><button type="button" class="btn backup-choice" id="eraseCollectionBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span><strong>Effacer ma collection</strong></span></button></dialog><dialog id="eraseCollectionDialog" aria-labelledby="eraseCollectionTitle"><div class="dialogtop"><h2 id="eraseCollectionTitle">Effacer ma collection ?</h2></div><p id="eraseCollectionMessage"></p><p>Pense à effectuer une sauvegarde avant de continuer.</p><div class="erase-actions"><button type="button" class="btn" id="eraseCollectionCancel" autofocus>Annuler</button><button type="button" class="btn primary" id="eraseCollectionConfirm">Tout effacer</button></div></dialog>
 <dialog id="shareAppDialog"><div class="dialogtop"><h2>Partager la <span style="color:white">Vinyl</span><span style="color:#e53945">othèque</span></h2><button class="btn uniform-close" id="shareAppClose" aria-label="Fermer">Fermer</button></div><p class="hint">Ce lien ouvre la Vinylothèque. Ta collection reste sur ton appareil.</p><p id="shareAppUrl" style="overflow-wrap:anywhere"></p><button class="btn primary" id="shareLinkBtn" style="width:100%">Copier ou partager le lien</button></dialog><dialog id="detail"><div class="dialogtop"><h2>Détail du vinyle</h2><button class="btn vinyl-share-icon" id="detailShare" type="button" aria-label="Partager ce disque" title="Partager ce disque"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/></svg></button><button class="btn primary" id="detailDelete" aria-label="Supprimer le vinyle" title="Supprimer le vinyle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button><button class="btn primary uniform-close" id="detailClose">Fermer</button></div><div id="detailBody"></div></dialog>
 <dialog id="addChoice" style="width:min(440px,92vw);box-sizing:border-box"><div class="dialogtop"><h2>Ajouter un disque</h2><select id="voiceLanguage" aria-label="Langue de reconnaissance"><option value="fr-FR">FR</option><option value="en-US">EN</option></select><button class="btn primary uniform-close" id="addChoiceClose" autofocus>Fermer</button></div><div class="add-choice-layout"><div class="add-search-area"><div class="add-search-row"><input id="addChoiceTerm" placeholder="Artiste ou album" aria-label="Artiste ou album"><button type="button" class="btn primary" id="voiceSearch" title="Recherche vocale" aria-label="Recherche vocale"><svg class="voice-mic-icon" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg><svg aria-hidden="true" class="voice-stop-icon" width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span id="voiceSearchLabel" class="add-voice-label">🎙️ Recherche vocale</span></button><button type="button" class="btn primary" id="addChoiceSearch" aria-label="Valider la recherche" title="Valider la recherche"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></button></div><span id="voiceStatus" role="status" aria-live="polite"></span></div><div class="add-scan-row"><button type="button" class="btn primary" id="scanBtn"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="14" r="3"/></svg><span>Scanner une<br>pochette</span></button><button type="button" class="btn primary" id="refScanBtn"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5v14M7 5v14M11 5v14M14 5v14M18 5v14M21 5v14"/></svg><span>Scanner une<br>référence</span></button></div><button type="button" class="btn primary" id="guidedAdd">🎙️ Ajouter par dictée guidée</button><button class="btn" id="addChoiceManual">Saisie manuelle sans recherche</button></div></dialog><dialog id="queryDialog"><h2>Recherche de vinyles</h2><label for="queryText">Artiste / Album</label><input id="queryText" placeholder="Artiste ou album"><details id="queryRaw" hidden><summary>Texte brut reconnu</summary><pre id="queryRawText"></pre></details><p>Afficher les résultats de recherche ?</p><div class="toolbar"><button class="btn primary" id="queryYes" autofocus>Oui</button><button class="btn" id="queryNo">Non</button></div></dialog><dialog id="unifiedResults"><div id="unifiedFixed"><div class="dialogtop"><h2>Résultats de recherche</h2><button class="btn primary uniform-close" id="unifiedClose" autofocus>Fermer</button></div><div class="coverSearch"><input id="unifiedTerm" aria-label="Recherche"><button class="btn" id="lookupRefresh" title="Actualiser">↻</button><button type="button" class="btn primary" id="lookupVoice" aria-label="Recherche vocale">🎙️</button></div><select id="searchSources" aria-label="Moteur de recherche" hidden><option value="Toutes">Toutes</option><option value="Discogs" id="dgTab" hidden disabled>Discogs</option><option value="iTunes">iTunes</option><option value="MusicBrainz">MusicBrainz</option><option value="Deezer">Deezer</option></select><div id="dgNoticeSearch" class="dg-notice" hidden><span>Un compte Discogs connecté peut améliorer la précision des recherches, notamment les pressages.</span><button class="btn" id="dgConfigureSearch" type="button">Configurer Discogs</button></div><p class="hint" id="searchSummary" aria-live="polite"></p><div class="toolbar" id="multiActions" style="display:none"><button class="btn primary" type="button" id="addSelectedBtn">Ajouter les disques (0)</button><button class="btn small" type="button" id="addSelectedWishBtn">♥ Ajouter aux recherchés (0)</button></div><div id="continuePhotoRow" hidden><button class="btn" type="button" id="continuePhotoBtn">Continuer avec la photo</button><img id="continuePhotoThumb" alt="Photo scannée"></div></div><div class="results" id="results"></div></dialog><dialog id="scanner"><div id="scanFixedHeader"><div class="toolbar"><h2>Scanner une pochette</h2><button class="btn primary uniform-close" id="scanClose">Fermer</button></div><div class="toolbar" id="scanModes"><button class="btn" data-mode="ocr">OCR pochette</button><button class="btn" data-mode="label">OCR étiquette</button></div></div><div id="scanScroll"><div id="scanStage" data-camera="starting"><div id="scanCameraMessage" role="status">Ouverture de la caméra…</div><video id="scanVideo" autoplay muted playsinline></video><img id="scanPreview" hidden alt="Photo capturée"><svg id="scanFrames" viewBox="0 0 320 320"><rect id="scanFrame" x="12" y="12" width="296" height="296" fill="none" stroke="#378bff" stroke-width="3"/><text id="scanFrameLabel" x="160" y="29" text-anchor="middle" fill="#378bff" font-weight="bold"></text><g id="labelFrame" style="display:none"><path id="labelShade" fill="black" fill-opacity=".55" fill-rule="evenodd"/><circle id="labelCircle" cx="160" cy="160" r="120" fill="none" stroke="#ef4444" stroke-width="3"/></g></svg><div id="visionQuotaOverlay"><p id="visionQuota" aria-live="polite">Quota : connexion requise</p><div style="height:10px;background:#22c55e;border-radius:8px;overflow:hidden" id="visionGauge" hidden><div id="visionUsed" style="height:100%;width:0;background:#dc2626"></div></div></div></div><p class="hint" id="scanHint" hidden></p><label id="circleControl" hidden>Diamètre du cadre <input id="circleSize" type="range" min="80" max="150" value="120"></label><div id="ocrCrop" hidden><p>Glisse la photo · poignées rouges pour recadrer le texte</p><div id="ocrSliders"><div id="scanPhotoWrap"><canvas id="ocrPreview" aria-label="Cadre de recadrage interactif"></canvas><div id="scanProgress" hidden><div class="scan-progress-panel"><p>Analyse en cours…</p><div id="scanTrack" role="progressbar" aria-label="Analyse" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="scanFill"></div></div><div id="scanPercent">0 %</div></div></div></div></div><button class="btn" id="cropReset" type="button">Réinitialiser</button></div><p id="scanStatus" aria-live="polite"></p><div class="toolbar" id="scanActions"><button class="btn primary" id="scanCapture">● Photographier</button><button class="btn" id="scanImport">Importer une photo</button><input type="file" accept="image/*" id="scanFile" hidden><button class="btn" id="visionLogout" hidden>Déconnexion</button></div><button class="btn primary" id="ocrAnalyze" hidden>Analyser la pochette</button><button class="btn primary" id="visionAnalyze" hidden>Analyser la pochette</button><div id="visionAccount"><button class="btn" id="visionLogin">Se connecter avec Google</button> </div><details id="ocrRaw" hidden><summary>Texte brut reconnu</summary><pre id="ocrRawText"></pre></details><button class="btn" id="scanManual" hidden>Continuer manuellement avec la photo</button><input type="hidden" id="scanQuery"><div id="scanResults"></div></div></dialog>
@@ -868,6 +868,8 @@ footer .last-added{display:block;width:100%;min-width:0;font-size:10px;line-heig
  <p class="hint" id="detailEditionStatus" role="status" aria-live="polite"></p>
  <div id="detailEditionSearchView">
   <button class="btn" type="button" id="detailEditionBroaden" hidden>Rechercher toutes les éditions</button>
+  <button class="btn" type="button" id="detailEditionById">Rechercher par ID Discogs</button>
+  <details id="detailEditionDiagnostic" hidden><summary>Diagnostic de recherche</summary><p class="hint" id="detailEditionDiagnosticText" style="white-space:pre-wrap;overflow-wrap:anywhere"></p></details>
   <div id="detailEditionList"></div>
   <button class="btn" type="button" id="detailEditionMore" hidden>Afficher plus d’éditions</button>
  </div>
@@ -1689,15 +1691,79 @@ async function a4DiscogsJSON(url,signal){
  try{const data=await window.vinylWebDiscogs.discogsRequest(url);if(signal?.aborted||epoch!==dgEpoch)throw Error('Recherche annulée');return data;}
  catch(e){if(e.status===401&&epoch===dgEpoch){dgReady=false;dgStatus='Jeton refusé — reconfigure Discogs';cachedTerm='';a4SyncDiscogsUI();}throw e;}
 }
+// Recherche catalogue manuelle : traiter les graphies sans dépendre de l'artiste ni du titre.
+function dgReferenceKey(value){return String(value??'').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+function dgReferenceMatches(value,reference){
+ const wanted=dgReferenceKey(reference);return !!wanted&&String(value??'').split(/\s+\/\s+|;|,\s*/).some(v=>dgReferenceKey(v)===wanted);
+}
+function dgLooksLikeReference(value){
+ const s=String(value??'').trim(),key=dgReferenceKey(s);
+ return /^[A-Z0-9][A-Z0-9 .\/\-‐‑‒–—−]{3,30}$/i.test(s)&&(/^\d{6,14}$/.test(key)||(/[A-Z]/.test(key)&&(key.match(/\d/g)||[]).length>=4&&s.split(/\s+/).every(w=>!/[A-Z]{6,}/i.test(w))));
+}
+function dgReferenceVariants(value){
+ const raw=String(value??'').trim(),norm=raw.normalize('NFKC').toUpperCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s*([./-])\s*/g,'$1').replace(/\s+/g,' '),key=dgReferenceKey(norm),out=[raw];
+ const emi=key.match(/^([0-9][A-Z])(\d{3})(\d{6})$/);
+ if(emi){const [,a,b,c]=emi;out.push(a+' '+b+'-'+c,a+' '+b+'-'+c.slice(0,3)+'.'+c.slice(3),key,c,c.slice(0,3)+'.'+c.slice(3));}
+ else if(/^[A-Z]{1,5}\d{3,10}$/.test(key)){const [,a,b]=key.match(/^([A-Z]+)(\d+)$/);out.push(a+' '+b,a+'-'+b,key);}
+ else out.push(norm,key);
+ return [...new Set(out.filter(Boolean))].slice(0,6);
+}
+function dgUniqueReleaseItems(items){const seen=new Set();return items.filter(x=>{const id=String(x?.data?.discogsId||'');if(!id||seen.has(id))return false;seen.add(id);return true;});}
+function dgReferenceResultItems(data,ref,barcode=false){
+ return dgUniqueReleaseItems((data.results||[]).map(a4DiscogsItem).filter(x=>x&&(barcode||dgReferenceMatches(x.data.discogsCatalog,ref))));
+}
+function dgSearchUrl(params,page=1,serverVinyl=true){
+ return 'https://api.discogs.com/database/search?'+new URLSearchParams({...params,type:'release',...(serverVinyl?{format:'Vinyl'}:{}),per_page:'100',page:String(page)});
+}
+async function dgFindCatalogue(reference,{signal,current=()=>true,onAttempt=()=>{},onReply=()=>{}}={}){
+ const ref=String(reference??'').trim(), variants=dgReferenceVariants(ref),code=dgReferenceKey(ref);
+ const barcode=!!window.vinylBarcode?.valid(code),plan=[];
+ if(barcode)for(const v of [...new Set([code,code.length===12?'0'+code:code.length===13&&code.startsWith('0')?code.slice(1):code])])plan.push({params:{barcode:v},barcode:true});
+ for(const v of variants)plan.push({params:{catno:v}});
+ // Le champ catno et l'index texte ne donnent pas toujours les mêmes résultats.
+ for(const v of variants.slice(0,4))plan.push({params:{q:v}});
+ const seen=new Set();let requests=0,total=0;
+ for(const entry of plan){
+  const k=JSON.stringify(entry.params);if(seen.has(k))continue;seen.add(k);
+  for(let page=1;page<=2&&requests<14;page++){
+   if(!current()||signal?.aborted)throw Error('Recherche annulée');
+   const {params}=entry;onAttempt(params,page);requests++;
+   // Ne pas confier l'exclusion des CD au moteur distant : vérification locale ensuite.
+   const data=await a4DiscogsJSON(dgSearchUrl(params,page,false),signal);
+   if(!current()||signal?.aborted)throw Error('Recherche annulée');
+   const raw=Array.isArray(data.results)?data.results:[],items=dgReferenceResultItems(data,ref,entry.barcode);
+   total+=raw.length;onReply(params,page,raw.length,items.length,Number(data.pagination?.pages)||1);
+   if(items.length)return {items,params,page,pages:Number(data.pagination?.pages)||1,reference:ref,barcode:!!entry.barcode,requests,total};
+   if(page>=Number(data.pagination?.pages||1))break;
+  }
+  if(requests>=14)break;
+ }
+ return {items:[],requests,total,reference:ref};
+}
+function dgParseReleaseId(value){
+ const s=String(value??'').trim(),id=s.match(/^(?:(?:discogs|id)\s*:\s*)?([1-9]\d{0,14})$/i);
+ if(id)return id[1];
+ try{const u=new URL(s);return u.protocol==='https:'&&['discogs.com','www.discogs.com'].includes(u.hostname)?(u.pathname.match(/\/release\/([1-9]\d{0,14})(?:[-/]|$)/)?.[1]||''):'';}catch(e){return '';}
+}
+async function dgLoadRelease(id,signal){
+ const d=await a4DiscogsJSON('https://api.discogs.com/releases/'+id,signal);
+ const formats=(d.formats||[]).flatMap(f=>[f.name,...(f.descriptions||[])]),labels=d.labels||[];
+ return a4DiscogsItem({id:d.id||id,title:(d.artists||[]).map(a=>a.name+(a.join?' '+a.join+' ':'')).join('')+' - '+String(d.title||''),format:formats,catno:labels.map(x=>x.catno).filter(Boolean).join(' / '),label:labels.map(x=>x.name).filter(Boolean),year:d.year,country:d.country,cover_image:(d.images||[]).find(x=>/^https:\/\//.test(x.uri||''))?.uri});
+}
 function a4DiscogsItem(x){
  const title=String(x.title||''),split=title.indexOf(' - ');
+ if(x.type&&x.type!=='release')return null;
  if(split<1||!Array.isArray(x.format)||!x.format.some(f=>/^Vinyl$/i.test(f)))return null;
  const safeImage=[x.cover_image,x.thumb].find(u=>typeof u==='string'&&/^https:\/\//.test(u))||'';
- return {source:'Discogs',data:{artistName:title.slice(0,split),collectionName:title.slice(split+3),releaseDate:String(x.year||''),artworkUrl100:safeImage,discogsId:String(x.id||''),discogsLabel:(x.label||[]).join(' / '),discogsCatalog:String(x.catno||''),discogsPressing:(x.format||[]).join(' / '),discogsCountry:String(x.country||'')}};
+ return {source:'Discogs',data:{artistName:title.slice(0,split),collectionName:title.slice(split+3),releaseDate:String(x.year||''),artworkUrl100:safeImage,discogsId:String(x.id||''),discogsLabel:(x.label||[]).join(' / '),discogsCatalog:Array.isArray(x.catno)?x.catno.join(' / '):String(x.catno||''),discogsPressing:(x.format||[]).join(' / '),discogsCountry:String(x.country||'')}};
 }
 async function a4DiscogsSearch(term,draft=null,signal){
  if(!dgReady)return [];
- const query=params=>'https://api.discogs.com/database/search?'+new URLSearchParams({...params,type:'release',format:'Vinyl',per_page:'100'});
+ const query=params=>dgSearchUrl(params);
+ if(!draft?.artist&&!draft?.album&&dgLooksLikeReference(term)){
+  const found=await dgFindCatalogue(term,{signal});
+  return found.items.map(x=>({...x,referenceSearchMatched:true}));
+ }
  let data=await a4DiscogsJSON(query(draft?.artist&&draft?.album?{artist:draft.artist,release_title:draft.album}:{q:term}),signal);
  if(!data.results?.length&&draft?.artist&&draft?.album)data=await a4DiscogsJSON(query({q:term}),signal);
  return (data.results||[]).map(a4DiscogsItem).filter(Boolean);
@@ -1775,6 +1841,7 @@ function a3SearchRank(item,term){
  return 300*qcov+110*acov+110*tcov+(acov===1&&tcov>0?60:0);
 }
 function a4DiscogsRelevant(item,term){
+ if(item.referenceSearchMatched||dgReferenceMatches(item.data?.discogsCatalog,term))return true;
  const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const words=v=>norm(v).split(' ').filter(Boolean);
  const x=item.data,artist=words(x.artistName),title=words(x.collectionName),q=words(term);
@@ -1788,7 +1855,7 @@ function a4DiscogsRelevant(item,term){
  if(!missing.length)return true;
  return required.length>1&&missing.length===1&&[...candidates].some(w=>oneEdit(missing[0],w));
 }
-function a4ResultRank(item,term){const score=a3SearchRank(item,term);return score+(item.source==='Discogs'&&score>=500?100:0);}
+function a4ResultRank(item,term){if(item.source==='Discogs'&&(item.referenceSearchMatched||dgReferenceMatches(item.data?.discogsCatalog,term)))return 2000;const score=a3SearchRank(item,term);return score+(item.source==='Discogs'&&score>=500?100:0);}
 async function lookup(force=false){
  await dgInitPromise;
  const term=$('lookup').value.trim();if(!term){await appAlert('Entre un album ou un artiste.');return}
@@ -1952,7 +2019,7 @@ function detailEditionInitialize(options){
  $('detailEditionAlbum').textContent=[r.artist,r.album].filter(Boolean).join(' — ')+(options.form?' · Réf. : '+options.reference:'');
  $('detailEditionApply').textContent=options.form?'Appliquer à la fiche':'Mettre à jour';
  $('detailEditionSearchView').hidden=false;$('detailEditionCompareView').hidden=true;
- $('detailEditionBroaden').hidden=true;$('detailEditionMore').hidden=true;
+ $('detailEditionBroaden').hidden=true;$('detailEditionMore').hidden=true; $('detailEditionDiagnostic').hidden=true;$('detailEditionDiagnostic').open=false;$('detailEditionDiagnosticText').textContent='';
  $('detailEditionList').replaceChildren();$('detailEditionCompare').replaceChildren();
  $('detailEditionsDialog').showModal();
  if(options.associationReview&&options.cached){
@@ -1963,7 +2030,7 @@ function detailEditionInitialize(options){
 }
 function detailEditionParams(r,reference){
  const p={artist:String(r.artist||'').trim(),release_title:String(r.album||'').trim()};
- if(reference)p.catno=String(r.catalog||'').trim();
+ if(reference)return {catno:String(r.catalog||'').trim()};
  return p;
 }
 function detailEditionCatalogKey(value){
@@ -2019,43 +2086,60 @@ function detailEditionRender(state){
 }
 async function detailEditionSearch(reference=false,append=false){
  const state=detailEditionState;if(!state||!$('detailEditionsDialog').open)return;
- const run=++detailEditionRun;
- const current=()=>run===detailEditionRun&&$('detailEditionsDialog').open;
+ const run=++detailEditionRun,current=()=>run===detailEditionRun&&$('detailEditionsDialog').open;
  const status=$('detailEditionStatus'),more=$('detailEditionMore'),broaden=$('detailEditionBroaden');
+ const diag=$('detailEditionDiagnostic'),report=$('detailEditionDiagnosticText');
  more.hidden=true;broaden.hidden=true;status.textContent='Recherche Discogs en cours…';
- if(!append){state.page=1;state.items=[];state.ids=new Set();state.params=state.form&&reference?{catno:state.reference}:detailEditionParams(state.record,reference);$('detailEditionList').replaceChildren();}
- const page=append?state.page+1:1;
- const query=async(params,n)=>a4DiscogsJSON('https://api.discogs.com/database/search?'+new URLSearchParams({...params,type:'release',format:'Vinyl',per_page:'100',page:String(n)}));
+ if(!append){state.page=1;state.items=[];state.ids=new Set();state.referenceMode=false;state.catalogueMiss=false;state.params=state.form&&reference?{catno:state.reference}:detailEditionParams(state.record,reference);$('detailEditionList').replaceChildren();diag.hidden=true;report.textContent='';}
+ let page=append?state.page+1:1,items=[],pages=1;
+ const note=(params,n,raw,accepted,pages)=>{diag.hidden=false;report.textContent+=Object.entries(params).map(([k,v])=>k+'='+v).join(' · ')+' · page '+n+'/'+pages+' : '+raw+' reçus, '+accepted+' retenus\n';};
+ const search=async(params,n,local=false)=>{
+  const data=await a4DiscogsJSON(dgSearchUrl(params,n,!local));if(!current())return null;
+  const found=local?dgReferenceResultItems(data,state.referenceValue,state.barcodeMode):(data.results||[]).map(a4DiscogsItem).filter(Boolean);
+  note(params,n,(data.results||[]).length,found.length,Number(data.pagination?.pages)||1);
+  return {items:found,pages:Number(data.pagination?.pages)||1};
+ };
  try{
-  let data=await query(state.params,page);if(!current())return;
-  let items=(data.results||[]).map(a4DiscogsItem).filter(Boolean);
-  if(!append&&!items.length&&state.params.catno){
-   const code=String(state.params.catno).replace(/[\s-]/g,'');
-   if(window.vinylBarcode?.valid(code)){
-    const variants=[...new Set([code,code.length===13&&code.startsWith('0')?code.slice(1):code.length===12?'0'+code:code])];
-    for(const barcode of variants){
-     status.textContent='Recherche Discogs par code-barres : '+barcode+'…';
-     const params={barcode};const reply=await query(params,1);if(!current())return;
-     const found=(reply.results||[]).map(a4DiscogsItem).filter(Boolean);
-     if(found.length){state.params=params;data=reply;items=found;break;}
-    }
+  if(!append&&state.params.catno){
+   state.referenceValue=state.params.catno;
+   const hit=await dgFindCatalogue(state.referenceValue,{current,onAttempt:(p,n)=>{status.textContent='Recherche Discogs : '+Object.values(p).join(' ')+' (page '+n+')…';},onReply:note});
+   if(!current())return;
+   if(hit.items.length){state.params=hit.params;state.referenceMode=true;state.barcodeMode=hit.barcode;items=hit.items;page=hit.page;pages=hit.pages;}
+   else{
+    state.catalogueMiss=true;
+    // Si la référence est absente dans les réponses, ne pas présenter le secours comme une correspondance exacte.
+    if(!state.form){state.params=detailEditionParams(state.record,false);const fallback=await search(state.params,1);if(!fallback)return;items=fallback.items;pages=fallback.pages;}
    }
+  }else{
+   const result=await search(state.params,page,state.referenceMode);if(!result)return;items=result.items;pages=result.pages;
   }
-  if(!state.form&&!append&&!items.length&&state.params.catno){
-   state.params=detailEditionParams(state.record,false);data=await query(state.params,1);if(!current())return;items=(data.results||[]).map(a4DiscogsItem).filter(Boolean);
+  if(!append&&!items.length&&!state.params.catno&&!state.params.barcode&&!state.params.q&&!state.referenceMode){
+   const q=[state.record.artist,state.record.album].filter(Boolean).join(' ');
+   if(q){state.params={q};const result=await search(state.params,1);if(!result)return;items=result.items;pages=result.pages;}
   }
-  if(!append&&!items.length&&!state.params.catno&&!state.params.barcode&&!state.params.q){
-   state.params={q:[state.record.artist,state.record.album].filter(Boolean).join(' ')};data=await query(state.params,1);if(!current())return;items=(data.results||[]).map(a4DiscogsItem).filter(Boolean);
-  }
-  state.page=page;state.pages=Number(data.pagination?.pages)||1;
-  for(const item of items){
-   const x=item.data;if(!x.discogsId||state.ids.has(x.discogsId))continue;
-   state.ids.add(x.discogsId);state.items.push(item);
-  }
+  if(!current())return;
+  state.page=page;state.pages=pages;
+  for(const item of items){const x=item.data;if(!x.discogsId||state.ids.has(x.discogsId))continue;state.ids.add(x.discogsId);state.items.push(item);}
+  if(state.catalogueMiss&&state.referenceValue)state.items.sort((a,b)=>Number(dgReferenceMatches(b.data.discogsCatalog,state.referenceValue))-Number(dgReferenceMatches(a.data.discogsCatalog,state.referenceValue)));
   detailEditionRender(state);
-  status.textContent=state.items.length?state.items.length+' édition'+(state.items.length>1?'s':'')+' affichée'+(state.items.length>1?'s':'')+(state.params.barcode?' — recherche par code-barres':state.params.catno?' — recherche par référence':''):'Aucune édition vinyle trouvée.';
-  more.hidden=state.page>=state.pages;broaden.hidden=!(state.params.catno||state.params.barcode)||(state.form&&!state.record.artist.trim()&&!state.record.album.trim());
- }catch(e){if(!current())return;status.textContent='Recherche Discogs impossible. Vérifie la connexion puis réessaie.';more.hidden=!append;broaden.hidden=!(state.params?.catno||state.params?.barcode)||(state.form&&!state.record.artist.trim()&&!state.record.album.trim());}
+  const exact=state.catalogueMiss&&state.items.some(x=>dgReferenceMatches(x.data.discogsCatalog,state.referenceValue));
+  status.textContent=(state.items.length?state.items.length+' édition(s) affichée(s)':'Aucune édition vinyle trouvée')+(state.referenceMode?(state.barcodeMode?' — code-barres':' — référence exacte'):state.catalogueMiss?(exact?' — référence retrouvée dans la recherche élargie':' — référence non retrouvée'+(state.items.length?' ; autres éditions proposées':'')):'');
+  more.hidden=state.page>=state.pages;broaden.hidden=!(state.referenceMode||state.params.catno||state.params.barcode)||(state.form&&!state.record.artist.trim()&&!state.record.album.trim());
+ }catch(e){if(!current())return;status.textContent='Recherche Discogs interrompue : '+(e.message||'erreur inconnue')+'.';more.hidden=!append;broaden.hidden=!(state.referenceMode||state.params?.catno||state.params?.barcode)||(state.form&&!state.record.artist.trim()&&!state.record.album.trim());}
+}
+async function detailEditionDirect(){
+ const state=detailEditionState;if(!state||!dgReady||!$('detailEditionsDialog').open)return;
+ const raw=await appPrompt('Entre le numéro de pressage Discogs ou le lien de la fiche (ex. 647709).','');
+ if(raw==null||state!==detailEditionState||!$('detailEditionsDialog').open)return;
+ const id=dgParseReleaseId(raw);if(!id){await appAlert('Identifiant ou lien Discogs invalide.');return;}
+ const run=++detailEditionRun,current=()=>run===detailEditionRun&&$('detailEditionsDialog').open;
+ const status=$('detailEditionStatus');status.textContent='Chargement direct du pressage Discogs '+id+'…';
+ try{
+  const item=await dgLoadRelease(id);if(!current())return;
+  if(!item){status.textContent='Ce pressage ne correspond pas à un vinyle.';return;}
+  if(!state.ids.has(item.data.discogsId)){state.ids.add(item.data.discogsId);state.items.unshift(item);}else state.items.sort((a,b)=>Number(b.data.discogsId===id)-Number(a.data.discogsId===id));
+  detailEditionRender(state);status.textContent='Pressage Discogs '+id+' retrouvé par accès direct — vérifie avant de mettre à jour.';
+ }catch(e){if(current())status.textContent='Accès direct impossible : '+(e.message||'erreur inconnue');}
 }
 function detailEditionFormat(formats){
  const text=(formats||[]).filter(f=>/vinyl/i.test(f.name||'')).flatMap(f=>f.descriptions||[]).join(' ');
@@ -2100,6 +2184,7 @@ async function detailEditionSelect(item){
 $('detailEditionsClose').onclick=()=>$('detailEditionsDialog').close();
 $('detailEditionsDialog').addEventListener('close',()=>{++detailEditionRun;detailEditionState=null;});
 $('detailEditionBroaden').onclick=()=>detailEditionSearch(false);
+$('detailEditionById').onclick=detailEditionDirect;
 $('detailEditionMore').onclick=()=>detailEditionSearch(false,true);
 $('detailEditionBack').onclick=()=>{
  ++detailEditionRun;const state=detailEditionState;if(!state)return;
@@ -3256,7 +3341,13 @@ $('iggyListen').onclick=$('iggyClose').onclick=()=>$('iggyDialog').close();
    if(type==='barcode'&&!items.length){status('refSearchState','● MusicBrainz — essai par référence catalogue : '+ref+'…','busy');items=(await request('catno')).map(x=>({...x,matchNote:'Correspondance par référence catalogue — à vérifier'}));}
    return items;
   }
+  let catalogueAttempted=false;
   async function discogs(ref){
+   if(type==='catno'&&dgLooksLikeReference(query)){
+    if(catalogueAttempted)return [];catalogueAttempted=true;
+    const hit=await dgFindCatalogue(query,{signal,current:active,onAttempt:(p,n)=>status('refSearchState','● Discogs — '+Object.values(p).join(' ')+' · page '+n+'…','busy')});
+    return hit.items.map(({data:x})=>({source:'Discogs',artist:x.artistName,album:x.collectionName,year:x.releaseDate,country:x.discogsCountry,catalog:x.discogsCatalog,labelName:x.discogsLabel,pressing:x.discogsPressing,cover:x.artworkUrl100,releaseId:x.discogsId}));
+   }
    const request=(field)=>discogsJSON('https://api.discogs.com/database/search?'+new URLSearchParams({[field]:ref,type:'release',format:'Vinyl',per_page:'100'}),signal);
    const vinyl=d=>(d.results||[]).filter(x=>x.format?.some(f=>/^Vinyl$/i.test(f))).map(dgRecord);
    let d=await request(type==='barcode'?'barcode':'catno');if(!active())return [];

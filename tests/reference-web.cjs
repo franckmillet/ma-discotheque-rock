@@ -1,0 +1,32 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const h=fs.readFileSync('index.html','utf8'),slice=(a,b)=>{let i=h.indexOf(a),j=h.indexOf(b,i);assert(i>=0&&j>i,[a,b]);return h.slice(i,j);};
+const bowie={id:647709,title:"David Bowie - Let's Dance",format:['Vinyl','LP'],year:1983,catno:'2C 070-400165',label:['EMI America'],country:'France'};
+const next={...bowie,id:25236013,catno:'2C 070-400.165'},cd={...bowie,id:1,format:['CD']},wrong={...bowie,id:2,catno:'DB 83881',year:2018};
+let mode='page2',calls=[];const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{open:true,hidden:false,textContent:'',replaceChildren(){}});return nodes.get(id);};
+const ctx=vm.createContext({URL,URLSearchParams,window:{vinylBarcode:{valid:()=>false}},dgReady:true,$,detailEditionState:null,detailEditionRun:0,detailEditionRender(){},appPrompt:async()=> 'https://www.discogs.com/release/647709-David-Bowie-Lets-Dance',appAlert:async()=>{},a4DiscogsJSON:async url=>{
+ const u=new URL(url),q=Object.fromEntries(u.searchParams);calls.push({path:u.pathname,...q});
+ if(mode==='rate')throw Object.assign(Error('Discogs : HTTP 429'),{status:429});
+ if(u.pathname==='/releases/647709')return {id:647709,artists:[{name:'David Bowie'}],title:"Let's Dance",year:1983,country:'France',formats:[{name:'Vinyl',descriptions:['LP']}],labels:[{name:'EMI America',catno:'2C 070-400165'}]};
+ if(mode==='page2'&&q.catno==='2C 070-400165')return {results:q.page==='2'?[bowie,bowie,next,cd,wrong]:[cd,wrong],pagination:{pages:3}};
+ if(mode==='text'&&q.q==='2C 070-400.165')return {results:[bowie],pagination:{pages:1}};
+ if(mode==='broad'&&q.artist)return {results:[wrong],pagination:{pages:1}};
+ return {results:[],pagination:{pages:1}};
+}});
+vm.runInContext(slice('function dgReferenceKey(','async function a4DiscogsDetails(')+slice('function a4DiscogsRelevant(','function a4ResultRank(')+slice('function detailEditionParams(','function detailEditionGroups(')+slice('async function detailEditionSearch(','function detailEditionFormat('),ctx);
+const e=s=>vm.runInContext(s,ctx);
+const ids=items=>Array.from(items,x=>x.data.discogsId);
+(async()=>{
+ assert(e("dgReferenceVariants('2c070400165').includes('2C 070-400.165')"));
+ assert(e("dgReferenceMatches('2C 070-400.165, 2C 070-400165','2c070400165')"));
+ let r=await ctx.dgFindCatalogue('2c070400165');assert.deepEqual(ids(r.items),['647709','25236013']);assert.equal(r.page,2);assert.equal(r.pages,3);
+ assert(calls.every(q=>!q.artist&&!q.release_title&&!q.format));assert(calls.every(q=>q.type==='release'));
+ calls=[];mode='text';r=await ctx.dgFindCatalogue('2c070400165');assert.deepEqual(ids(r.items),['647709']);assert(calls.some(q=>q.q==='2C 070-400.165'));assert(calls.length<=14);
+ calls=[];mode='page2';e("detailEditionState={form:false,record:{artist:'David Bowie',album:\"Let's Dance\",catalog:'2c070400165'},items:[],ids:new Set()}");await ctx.detailEditionSearch(true);
+ assert.deepEqual(ids(ctx.detailEditionState.items),['647709','25236013']);assert.equal(ctx.detailEditionState.page,2);assert.equal($('detailEditionMore').hidden,false);assert.match($('detailEditionStatus').textContent,/référence exacte/);assert.match($('detailEditionDiagnosticText').textContent,/5 reçus, 2 retenus/);
+ mode='broad';calls=[];await ctx.detailEditionSearch(true);assert.deepEqual(ids(ctx.detailEditionState.items),['2']);assert.match($('detailEditionStatus').textContent,/référence non retrouvée/);assert(calls.some(q=>q.artist==='David Bowie'));assert(calls.length<=15);
+ await ctx.detailEditionDirect();assert.equal(ids(ctx.detailEditionState.items)[0],'647709');assert.match($('detailEditionStatus').textContent,/accès direct/);
+ mode='page2';assert.deepEqual(ids(await ctx.a4DiscogsSearch('2c070400165')),['647709','25236013']);assert(ctx.a4DiscogsRelevant({data:{discogsCatalog:bowie.catno}},'2c070400165'));
+ mode='rate';calls=[];await assert.rejects(ctx.dgFindCatalogue('2c070400165'),/429/);assert.equal(calls.length,1);
+ assert.equal(ctx.dgParseReleaseId('https://discogs.com.example.org/release/647709'),'');assert.equal(ctx.dgParseReleaseId('ID:647709'),'647709');
+ console.log('PASS : requêtes sans artiste/titre/format, pagination, recherche texte, dédoublonnage par pressage, rejet CD et référence voisine, diagnostic et secours explicite, accès ID, limite 429.');
+})().catch(err=>{console.error(err);process.exit(1);});
